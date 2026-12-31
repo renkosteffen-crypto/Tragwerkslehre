@@ -32,17 +32,17 @@ button:disabled{opacity:.4;cursor:default}
 .grp{gap:3px}.modes button{width:70px}#test{font-size:14px;min-width:120px;min-height:36px}.sl{grid-template-columns:auto 84px;gap:0 4px;font-size:11px}.sl input{width:84px;margin:0}.sliders{gap:1px 8px}
 @media(max-width:600px){#panel{padding:3px;gap:3px}.box{padding:1px 3px 3px}button{font-size:11px;min-height:27px;padding:2px 5px}.modes button{width:64px}.sl{grid-template-columns:auto 80px}.sl input{width:80px}}
 .price{margin-left:4px;background:#fff1b8;color:#2b333d;border:1px solid #c2a53e;border-radius:9px;padding:0 6px;font-size:10px;font-weight:600}
-#purse{position:absolute;right:8px;top:6px;background:#1c232b;color:#ffe27a;font-weight:900;font-size:22px;border-radius:10px;padding:3px 12px 4px;text-align:right;pointer-events:none;line-height:1.1}#purse small{display:block;font-size:11px;color:#fff;font-weight:700}#purse.over{background:#b51d16;color:#fff}
-#msg{right:222px!important}#purse{width:204px}#env{position:absolute;right:8px;top:62px;width:204px;background:#f7f5efb8;border:1.5px solid #1c232b55;padding:5px 9px 7px;backdrop-filter:blur(3px)}#env .sl{grid-template-columns:62px 1fr;width:100%;min-height:22px;font-size:12px}#env .sl input{width:100%}#env .sliders{width:100%}#env .go{width:100%;margin-top:7px}#env .go .grp{flex-wrap:nowrap;gap:4px}#env #test{flex:1;min-width:0;min-height:40px;font-size:15px;border-radius:9px;box-shadow:0 3px 0 #8d0f0a}#hud{top:240px!important;width:204px!important}@media(max-width:600px){#msg{right:172px!important}#purse{width:156px}#env{width:156px;padding:3px 6px 5px}#env .sl{grid-template-columns:54px 1fr;font-size:11px}#hud{width:156px!important}}
+#purse{position:absolute;right:8px;top:6px;background:#1c232b;color:#fff;font-weight:900;font-size:22px;border-radius:10px;padding:3px 12px 4px;text-align:right;pointer-events:none;line-height:1.1}#purse small{display:block;font-size:11px;color:#fff;font-weight:700}#purse.over{background:#b51d16;color:#fff}
+#msg{right:222px!important}#purse{width:204px}#purse[hidden]{display:none}#env #stress{display:block;width:100%;margin-top:5px;font-size:12px;padding:4px 0;background:#fff;color:#1c232b;border:1.5px solid #1c232b55}#env{position:absolute;right:8px;top:62px;width:204px;background:#f7f5efb8;border:1.5px solid #1c232b55;padding:5px 9px 7px;backdrop-filter:blur(3px)}#env .sl{grid-template-columns:62px 1fr;width:100%;min-height:22px;font-size:12px}#env .sl input{width:100%}#env .sliders{width:100%}#env .go{width:100%;margin-top:7px}#env .go .grp{flex-wrap:nowrap;gap:4px}#env #test{flex:1;min-width:0;min-height:40px;font-size:15px;border-radius:9px;box-shadow:0 3px 0 #8d0f0a}#hud{top:240px!important;width:204px!important}@media(max-width:600px){#msg{right:172px!important}#purse{width:156px}#env{width:156px;padding:3px 6px 5px}#env .sl{grid-template-columns:54px 1fr;font-size:11px}#hud{width:156px!important}}
 #panel{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:6px}
 .side,.right{display:flex;flex-direction:column;gap:4px;justify-content:center}.tools{justify-content:flex-start}.stack{display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center}
-#mats{display:grid;grid-template-columns:auto repeat(4,minmax(62px,auto));gap:2px 4px;align-items:center;text-align:center}
+#mats{display:grid;grid-template-columns:repeat(4,minmax(62px,auto));gap:2px 4px;align-items:center;text-align:center}
 #mats>span{font-size:11px;font-weight:700;color:#4a453a;white-space:nowrap;line-height:1.1}#mats small{font-weight:400;color:#7a7364}.corner b{display:block;font-size:9px;font-weight:600;color:#1667d9}
-#mats button{min-height:23px;padding:0 8px;font-size:12px}#mats .row{text-align:left}#mats .cell{background:#fff1b8;border:1px solid #c2a53e;border-radius:12px;font-weight:600}
+#mats button{min-height:23px;padding:0 8px;font-size:12px}#mats .row{text-align:left}#mats .cell{font-weight:600}
 #mats .cell[aria-pressed="true"]{background:#1c232b;border-color:#1c232b;color:#fff}
 .sliders{display:flex;flex-direction:column;gap:2px}.right .grp{flex-wrap:nowrap}
 @media(max-width:1000px){#panel{flex-wrap:wrap}}
-@media(max-width:600px){#mats{grid-template-columns:auto repeat(4,minmax(44px,auto));gap:2px}#mats>span{font-size:9px}#mats small{display:none}#mats button{font-size:10px;padding:0 4px}}
+@media(max-width:600px){#mats{grid-template-columns:repeat(4,minmax(44px,auto));gap:2px}#mats>span{font-size:9px}#mats small{display:none}#mats button{font-size:10px;padding:0 4px}}
 /* kompakte Leiste, alle Kästen auf einer Höhe */
 #panel{padding:4px;gap:4px;align-items:stretch}
 #panel>.side{justify-content:space-between;gap:4px}#panel>.side .box{flex:1;justify-content:center;padding:1px 5px 3px}
@@ -51,118 +51,271 @@ button:disabled{opacity:.4;cursor:default}
 #panel h4{margin:0 0 1px;line-height:1.15}
 #panel button{min-height:23px}
 #mats{gap:2px 3px}#mats button{min-height:21px}#mats>span{line-height:1}#mats .corner{font-size:10px}
+#hud#hud{top:272px!important}
+#zoombox{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:#f7f5efcc;border:1.5px solid #1c232b55;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:700;touch-action:none}#zoombox input{width:120px;accent-color:#1c232b}#zoombox:has(input:disabled){opacity:.5}
+@media(max-width:600px){#zoombox{bottom:3px;padding:0 7px}#zoombox input{width:80px}}
+#wnote{font-size:10.5px;font-weight:600;color:#24384c;text-align:center;margin-top:4px}#hud#hud{top:290px!important}
+#hud#hud{top:290px!important}
+#help{position:absolute;left:8px;bottom:46px;display:flex;gap:6px}#help[hidden],#hint[hidden]{display:none}#help button{font-weight:700;font-size:13px;background:#fffef8;color:#1c232b;border:2px solid #1c232b;border-radius:9px;padding:6px 11px}#hint{position:absolute;left:8px;bottom:92px;width:min(330px,calc(100% - 196px));z-index:5;background:#fff;border:2px solid #1c232b;border-radius:10px;padding:8px 26px 8px 10px;font-size:13px;line-height:1.35;box-shadow:0 4px 12px #0004}#hintx{position:absolute;right:4px;top:4px;border:0;background:none;font-size:13px;padding:2px 5px;min-height:0;cursor:pointer}#hrank{margin-top:3px;font-size:11px;color:#6a5200}#parts{position:absolute;right:8px;width:204px;background:#fffef8ee;border:2px solid #1c232b;border-radius:10px;padding:5px 6px;font-size:12px;font-weight:700}#parts[hidden]{display:none}#parts h4{margin:0 0 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b6455;text-align:center}.pl.sum{border-top:2px solid #1c232b;margin-top:4px;padding-top:3px;font-size:13px}.pl small{font-weight:500;font-size:10px}#cbar{height:6px;background:#ddd8cc;border-radius:4px;margin:3px 8px;overflow:hidden}#cbar i{display:block;height:100%}#restrow{background:#1c232b;color:#fff;font-size:17px;font-weight:900;border-radius:8px;padding:3px 8px;margin-top:3px;align-items:center}#restrow.over{background:#b51d16;color:#fff}#hud #hbar,#hud #hbud{display:none}#env .modes{display:flex;gap:4px;margin-bottom:5px}#env .modes button{flex:1;min-width:0;padding:3px 0;font-size:12px}#parts #mats{display:flex;flex-direction:column;gap:3px}#parts #mats button{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;min-height:0;padding:3px 7px;font-size:12px;text-align:left}.pr{display:none}#parts .pr{display:flex;gap:6px;align-items:baseline}.pr i{font-style:normal;font-weight:500;font-size:10px;opacity:.75}.pr b{min-width:26px;text-align:right}.pl{display:flex;justify-content:space-between;padding:2px 8px 0}#hdef{font-size:11px;margin-top:2px;color:#1f6b37}#hdef.bad{color:#c01d15}@media(max-width:600px){#parts{width:156px}#parts .pr i{display:none}}.coin{position:absolute;color:#f2b200;font-size:24px;text-shadow:0 0 2px #7a5200,0 1px 3px #0006;pointer-events:none;z-index:9}
+@media(max-width:600px){#help{top:96px;bottom:auto;flex-direction:column;align-items:flex-start}#hint{top:184px;bottom:auto}}
+#prize{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px;text-align:left}#prize[hidden]{display:none}#prize b{display:block;font-size:17px}#prize span{display:block;font-size:13px;font-weight:700;color:#1f6b37;max-width:300px}
+#side{position:absolute;right:6px;top:6px;bottom:6px;width:230px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;overflow-x:hidden;pointer-events:none;z-index:3;scrollbar-width:thin}
+#side>*{pointer-events:auto;flex:none;position:static!important;width:auto!important;margin:0}
+#side>[hidden],#parts [hidden]{display:none!important}
+#side #modebox{background:#f7f5efee;border:1.5px solid #1c232b55;border-radius:9px;padding:4px}#modebox .modes{display:flex;gap:4px}#modebox .modes button{flex:1;width:auto;min-width:0;font-size:12px;padding:2px 0}
+#side #hud{padding:5px 9px}#ptsrow{display:flex;justify-content:space-between;align-items:baseline;background:#eceae5;border-radius:7px;padding:1px 8px;margin:3px 0}#ptsrow b{font-size:19px;font-weight:900}
+#side #parts{padding:5px 7px 6px;background:#fffef8ee;border:2px solid #1c232b;border-radius:10px;font-size:12px;font-weight:700}
+#budrow{display:flex;justify-content:space-between;align-items:center;background:#1c232b;color:#fff;border-radius:8px;padding:2px 9px;font-size:14px}#budrow b{font-size:21px;color:#fff;font-weight:900}#budrow small{font-size:10px;font-weight:500}
+#parts h4{margin:5px 0 3px!important}
+#parts .geo{align-items:center;border:1.5px solid #1c232b55;border-radius:7px;padding:2px 7px;margin-top:3px}.geo .grp{display:flex;align-items:center;gap:5px}.geo .grp button{min-height:22px;min-width:24px;padding:0}.geo b{min-width:30px;text-align:right}
+#parts .acts{display:flex;gap:4px;margin-top:5px}#parts .acts button{flex:1;min-height:26px}
+#side #env{background:#f7f5efee;padding:4px 9px 6px}#side #env .sl{min-height:20px}#side #env #test{min-height:36px}
+#msg{right:244px!important}
+#modebox .modes button{width:auto!important}.geo .grp{flex-wrap:nowrap;width:auto}.geo>span:first-child{flex:1}.geo .grp span{min-width:16px;text-align:center}
+@media(max-height:700px){#side{gap:3px}#side #hrank,#side #env h4,#parts h4{display:none}#side #hud{padding:2px 8px}#ptsrow{margin:1px 0}#ptsrow b{font-size:16px}#budrow b{font-size:17px}#side #parts{padding:3px 6px 4px}#parts #mats{gap:2px}#side #parts #mats button{min-height:21px;padding:0 7px}#restrow{font-size:14px}#parts .acts button{min-height:22px}#side #env{padding:2px 8px 4px}#side #env .sl{min-height:17px}#side #env #test{min-height:28px}#side #env #stress{margin-top:3px;padding:1px 0;min-height:20px}#side #env .go{margin-top:3px}}
+@media(max-width:600px){#side{width:164px;right:4px}#msg{right:172px!important}#budrow small{display:block}}
+#modebox .modes{width:100%;margin:0}#side #modebox .modes button{width:auto!important;flex:1 1 0}#zoombox{position:static;display:flex;align-items:center;gap:5px;margin-top:4px;background:none;border:0;padding:0 2px;font-size:11px;font-weight:700}#zoombox input{flex:1;min-width:0;width:auto;accent-color:#1c232b}#side #zoombox button{min-height:20px;min-width:22px;width:22px;padding:0}
+#parts .crow{display:flex;align-items:center;gap:6px;min-height:28px;margin-top:3px;padding:1px 7px;border:1.5px solid #1c232b;border-radius:7px;background:#fff}#parts .crow .nm{flex:1;text-align:left}.step{display:flex;gap:3px}#parts .step button{min-height:20px;width:22px;padding:0}.step:has(button[hidden]){display:none}
+@media(max-height:700px){#parts .crow{min-height:21px;margin-top:2px;padding:0 7px}#zoombox{margin-top:2px}}
+@media(max-width:600px){#zoombox>span{display:none}}
+#side #help{display:flex;gap:4px}#side #help button{flex:1 1 auto;min-width:0;min-height:26px;font-size:12px;padding:2px 6px}
+#hint{left:auto!important;right:244px!important;top:auto!important;bottom:8px!important;width:250px!important;z-index:6!important;box-sizing:border-box}
+#budrow b,#restrow b{white-space:nowrap}#ptsrow[hidden]{display:none}
+@media(max-height:820px){#side{gap:4px}#side #env h4{display:none}#side #env .sl{min-height:18px}#side #env #test{min-height:30px}#side #env #stress{margin-top:3px;min-height:22px;padding:1px 0}#side #env .go{margin-top:4px}#side #env #wnote{display:none}#parts .crow,#side #parts #mats button{min-height:24px}}
+@media(max-width:600px){#hint{width:164px!important;right:4px!important}#side #help{flex-direction:column}}
+#tip{position:absolute;z-index:20;max-width:250px;background:#14202b;color:#fff;border-radius:8px;padding:9px 11px;font:13px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}#tip b{display:block;margin-bottom:3px}#tip[hidden]{display:none}
+#livev,#snowv,#windv{display:block;text-align:right;font-size:11px;font-weight:700;line-height:1;margin:-2px 0 2px;color:#1c232b}
+#tools button{white-space:nowrap;font-size:12px;padding-left:3px;padding-right:3px}
+#side #modebox #new{display:block;width:100%;margin-top:4px;min-height:26px;font-size:12px;padding:2px 0}
+#windv,#snowv,#livev{display:flex;justify-content:space-between}
+#windv span:first-child,#snowv span:first-child,#livev span:first-child{padding-left:12px}
+#envh{font-size:11px;font-weight:800;text-align:right;line-height:1;margin:0;color:#1c232b}
+/* ruhiges Menü: ein Kastenstil, ein Überschriftenstil, Farbe nur für Zustände */
+#side #modebox,#side #hud,#side #parts,#side #env{background:#fffffff0;border:1px solid #c9ced4;border-radius:10px;padding:7px 9px;backdrop-filter:blur(3px)}
+#side h4.sh,#side #env h4.sh,#side #parts h4.sh{display:flex!important;justify-content:space-between;align-self:stretch;width:100%;margin:0 0 5px!important;padding:0 0 3px;border-bottom:1px solid #c9ced4;font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;color:#1c232b}
+#side button{border:1px solid #aab1b9;font-weight:600}
+#side button[aria-pressed="true"],#side #parts #mats .cell[aria-pressed="true"]{background:#1c232b;border-color:#1c232b;color:#fff}
+#side #env #test{background:#1c232b;border-color:#1c232b;color:#fff;font-weight:800}
+#side #env #stress{border:1px solid #aab1b9}
+#side #parts{font-weight:600}
+#side #parts .crow{border:1px solid #aab1b9;font-weight:600}
+#side #parts .pr b,#side #parts #mats b{font-weight:600}
+#side #budrow{background:none;color:#1c232b;border-top:1px solid #c9ced4;border-radius:0;padding:5px 1px 0;margin-top:7px;font-size:12px}
+#side #budrow b{color:#1c232b;font-size:12px;font-weight:600}
+#side #parts .pl{display:flex;justify-content:space-between;align-items:baseline;background:none;color:#1c232b;border:0;border-radius:0;padding:1px;margin:0;font-size:12px;font-weight:600}
+#side #parts .pl b{color:#1c232b;font-size:12px;font-weight:600}
+#side #parts #restrow,#side #parts #restrow b{font-size:14px;font-weight:800}
+#side #parts #restrow.over,#side #parts #restrow.over b{color:#b51d16}
+#side #parts #hdef{margin-top:3px;font-weight:600}
+#side #env .sl{font-weight:700}
+#side #livev span:first-child,#side #snowv span:first-child,#side #windv span:first-child{font-weight:400;color:#4d5661}
+#side #htitle{font-size:12px;font-weight:800}
+#side #env #test{box-shadow:none}#side #env #wnote{font-weight:400;color:#4d5661}
+#diff small{font-size:9px;font-weight:400;opacity:.75}#diff{display:flex;gap:3px;margin:5px 0}#diff[hidden]{display:none}#side #diff button{flex:1;min-width:0;min-height:22px;font-size:11px;padding:1px 0}
+@media(max-height:820px){#diff{margin:2px 0}#side #hud{padding:4px 9px}#side #ptsrow{margin:0}#side #ptsrow b{font-size:14px}#side #parts .crow,#side #parts #mats button{min-height:21px}#side #env #test{min-height:27px}#side #env,#side #parts{padding:5px 9px}#side h4.sh,#side #env h4.sh,#side #parts h4.sh{margin:0 0 3px!important}}
 </style></head><body>
-<div id="stage"><canvas id="c" aria-label="Bauplatz in der Seitenansicht"></canvas><div id="msg" aria-live="polite"></div><div id="purse"></div><div class="box" id="env"><h4>Einwirkungen</h4><div class="sliders">
-<label class="sl">Schnee<input type="range" id="snow" min="0" max="100" value="30"></label>
-<label class="sl">Wind<input type="range" id="wind" min="0" max="100" value="30"></label>
-<label class="sl">Nutzlast<input type="range" id="live" min="0" max="100" value="40"></label>
-<label class="sl">Erdbeben<input type="range" id="quake" min="0" max="100" value="0"></label></div><div class="go"><div class="grp"><button id="test">▶ Testlauf</button><button id="mute" aria-label="Ton">🔊</button></div></div></div><div id="hud" hidden><div id="htitle"></div><div id="hload"></div><div id="hbar"><i id="hfill"></i></div><div id="hbud"></div></div>
-<div id="result" hidden><h2 id="rh"></h2><p id="rp"></p><button id="again">Weiterbauen</button></div></div>
-<div id="panel">
-<div class="side"><div class="box"><h4>Modus</h4><div class="grp modes"><button data-mode="0" aria-pressed="true">Sandbox</button><button data-mode="1" aria-pressed="false">Spiel</button></div></div>
-<div class="box"><h4>Haus</h4><div class="grp"><button id="minus" aria-label="Geschoss entfernen">−</button><span id="floors"></span><button id="plus" aria-label="Geschoss hinzufügen">+</button><button id="new">Neu</button></div></div></div>
-<div class="box tools"><h4>Werkzeug</h4><div class="stack" id="tools"><button data-t="del">Entfernen</button><small>oder rechte<br>Maustaste</small></div></div>
-<div class="box"><h4>Bauteile · Preise</h4><div id="mats"><span class="corner">Material für<b id="target">ganzes Haus</b></span><span>Stütze</span><span>Wandscheibe <small>je m</small></span><span>Verband</span><span>Rahmenecke</span><button class="row" data-m="beton">Beton</button><button class="cell" data-t="col" data-m="beton" aria-label="Stütze aus Beton"></button><button class="cell" data-t="wall" data-m="beton" aria-label="Wandscheibe aus Beton"></button><button class="cell" data-t="brace" data-m="beton" aria-label="Verband aus Beton"></button><button class="cell" data-t="rigid" data-m="beton" aria-label="Rahmenecke aus Beton"></button><button class="row" data-m="stahl">Stahl</button><button class="cell" data-t="col" data-m="stahl" aria-label="Stütze aus Stahl"></button><button class="cell" data-t="wall" data-m="stahl" aria-label="Wandscheibe aus Stahl"></button><button class="cell" data-t="brace" data-m="stahl" aria-label="Verband aus Stahl"></button><button class="cell" data-t="rigid" data-m="stahl" aria-label="Rahmenecke aus Stahl"></button><button class="row" data-m="holz">Holz</button><button class="cell" data-t="col" data-m="holz" aria-label="Stütze aus Holz"></button><button class="cell" data-t="wall" data-m="holz" aria-label="Wandscheibe aus Holz"></button><button class="cell" data-t="brace" data-m="holz" aria-label="Verband aus Holz"></button><button class="cell" data-t="rigid" data-m="holz" aria-label="Rahmenecke aus Holz"></button></div></div>
-</div>
+<div id="stage"><canvas id="c" aria-label="Bauplatz in der Seitenansicht"></canvas><div id="tip" hidden></div><div id="msg" aria-live="polite"></div><div id="purse" hidden></div><div id="side"><div class="box" id="modebox"><div class="grp modes"><button data-mode="0" aria-pressed="true">Sandbox</button><button data-mode="1" aria-pressed="false">Spiel</button></div><button id="new">Neues Gebäude</button><div id="zoombox"><span>Zoom</span><button id="zout" aria-label="Verkleinern">−</button><input type="range" id="zoom" min="0" max="100" value="50" aria-label="Zoom"><button id="zin" aria-label="Vergrößern">+</button></div></div><div id="hud"><div id="htitle"></div><div id="diff" role="group" aria-label="Schwierigkeit"><button data-diff="0" aria-pressed="false" title="Punkte ×1">Einfach <small>×1</small></button><button data-diff="1" aria-pressed="true" title="Punkte ×1,5">Mittel <small>×1,5</small></button><button data-diff="2" aria-pressed="false" title="Punkte ×2">Schwer <small>×2</small></button></div><div id="ptsrow"><span>Punkte</span><b id="hpts">0</b></div><div id="hload"></div><div id="hbar"><i id="hfill"></i></div><div id="hbud"></div><div id="hrank"></div></div><div id="parts"><h4 class="sh"><span>Bauteile</span><span>Kosten</span></h4><div id="mats"><button class="cell" data-t="col" data-m="beton">Stütze<small class="pr" id="c_col"></small></button><button class="cell" data-t="wall" data-m="beton">Wandscheibe<small class="pr" id="c_wall"></small></button><button class="cell" data-t="rigid" data-m="beton">Rahmenecke<small class="pr" id="c_rigid"></small></button></div><div class="crow"><span class="nm">Geschosse</span><span class="step"><button id="minus" aria-label="Geschoss entfernen">−</button><button id="plus" aria-label="Geschoss hinzufügen">+</button></span><small class="pr"><i><span id="floors"></span> Stück</i><b id="c_slab"></b></small></div><div class="crow"><span class="nm">Fundamente</span><small class="pr"><b id="c_base"></b></small></div><div class="row" id="budrow"><span>Budget <small id="c_carry"></small></span><b id="c_budget"></b></div><div class="pl sum"><span id="c_suml">Summe</span><b id="c_sum"></b></div><div id="cbar"><i id="cfill"></i></div><div class="pl" id="restrow"><span id="c_rl"></span><b id="c_rest"></b></div><div id="hdef"></div><div class="acts" id="tools"><button id="undo" title="Strg + Z" disabled>↶ Zurück</button><button id="redo" title="Strg + Y" disabled>↷ Vor</button><button data-t="del" title="oder rechte Maustaste">Entfernen</button></div></div><div id="help" hidden><button id="hintbtn">💡 Hinweis</button><button id="solve">Lösung vorschlagen</button></div><div class="box" id="env"><h4 class="sh"><span>Einwirkungen</span><span>kN/m²</span></h4><div class="sliders">
+<label class="sl">Schnee<input type="range" id="snow" min="0" max="100" step="5" value="30"></label><output id="snowv" for="snow"></output>
+<label class="sl">Wind<input type="range" id="wind" min="0" max="100" value="30"></label><output id="windv" for="wind"></output>
+<label class="sl">Nutzlast<input type="range" id="live" min="0" max="100" step="6.25" value="37.5"></label><output id="livev" for="live"></output>
+<label class="sl">Erdbeben<input type="range" id="quake" min="0" max="100" value="0"></label></div><div class="go"><div class="grp"><button id="test">▶ Testlauf</button><button id="mute" aria-label="Ton">🔊</button></div><button id="stress">Beanspruchung ausblenden</button><div id="wnote">Zahl im Feld: Durchhang, bis L/300 grün, sonst rot.<br>Kragarm: L = 2,5 × Kraglänge<br>Verformung 2-fach überhöht</div></div></div></div>
+<div id="hint" hidden><button id="hintx" aria-label="Hinweis schließen">✕</button><span id="hinttext"></span></div><div id="result" hidden><h2 id="rh"></h2><div id="prize" hidden></div><p id="rp"></p><button id="again">Weiterbauen</button></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),cv=$("c"),ctx=cv.getContext("2d");
+// Graumodell: Umgebung und Figuren werden beim Zeichnen in helle Grautöne übersetzt, nur das Tragwerk bleibt farbig
+let tone=null;const TONES={env:l=>255-(255-l)*.34,far:l=>255-(255-l)*.2,fig:l=>112+l*.45};
+function grey(v){if(!tone||typeof v!=="string")return v;let r,g,b,a=1,m;
+ if(v[0]==="#"){let h=v.slice(1);if(h.length<6)h=[...h].map(c=>c+c).join("");r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);if(h.length===8)a=parseInt(h.slice(6),16)/255;}
+ else if(m=v.match(/^rgba?\(([^)]+)\)/)){[r,g,b,a=1]=m[1].split(",").map(Number);}else return v;
+ const l=Math.round(TONES[tone](.3*r+.59*g+.11*b));return`rgba(${l},${l},${Math.min(255,l+2)},${a})`;}
+for(const k of["fillStyle","strokeStyle"]){const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,k);Object.defineProperty(ctx,k,{get(){return d.get.call(this);},set(v){d.set.call(this,grey(v));}});}
+{const add=CanvasGradient.prototype.addColorStop;CanvasGradient.prototype.addColorStop=function(o,c){add.call(this,o,grey(c));};}
+const toned=(t,fn)=>{const old=tone;tone=t;try{fn();}finally{tone=old;}};
 const WW=26,H=3,MAXF=10,MCAP=110,NCAP={col:480,wall:1500},EI=1500,G=5;
 const MAT={beton:{n:"Beton",E:1,cap:1,g:1,col:1,v:1,cost:1,slab:"#9aa0a6",cs:"#28303a",wall:"#6d747c",info:"mittelteuer und schwer"},
  stahl:{n:"Stahl",E:1.5,cap:1.5,g:.7,col:1.5,v:1.15,cost:2,slab:"#7f97b3",cs:"#2c68a8",wall:"#5c80a6",info:"sehr fest und eher leicht, aber sehr teuer"},
- holz:{n:"Holz",E:.7,cap:.7,g:.45,col:.6,v:.75,cost:.6,slab:"#c99a62",cs:"#8a5a34",wall:"#b08455",info:"leicht und am günstigsten, aber weniger steif und fest"}};
+ holz:{n:"Holz",E:.7,cap:.7,g:.45,col:.6,v:.75,cost:.6,slab:"#c99a62",cs:"#55606b",wall:"#b08455",info:"leicht und am günstigsten, aber weniger steif und fest"}};
 let mat="beton",sel=null;const mt=o=>MAT[(o&&o.m)||"beton"];
 const ww=e=>e.w||4;
-const solid=e=>e.t!=="brace"; // trägt nach unten
+const hx=e=>e.x2??e.x,tilted=e=>e.t==="col"&&Math.abs(hx(e)-e.x)>=.5; // Stütze: x = Fuß, x2 = Kopf (nur wenn schräg)
+const solid=e=>e.t!=="brace"&&e.t!=="strut"; // trägt nach unten
 const deepZones=f=>{const i=floors.indexOf(f);return[f,floors[i+1]].flatMap(g=>g?g.el.filter(e=>e.t==="wall"&&!e.broken):[]).map(e=>({a:e.x-ww(e)/2,b:e.x+ww(e)/2,g:mt(e).g}));};
 const KS={col:25,rigid:900,wall:4000,brace:2500},VC={col:2,rigid:130,wall:300,brace:260};
 let floors=[],roofPitch=false,tool="move",run=false,dead=false,T=0,ramp=0,dyn=null,res=null,dust=[],muted=false,survived=0,quakeT=0;
 const val=id=>+$(id).value/100;
-const ev=id=>run||dead||id==="live"?val(id):0; // Wetter und Beben wirken erst im Testlauf
+const ev=id=>run||dead||id!=="quake"?val(id):0; // Wetter ist schon beim Bauen zu sehen, das Beben erst im Testlauf
 const snap=x=>Math.round(x*2)/2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const copyS=s=>s.map(e=>({...e}));
 function newFloor(){const b=floors[floors.length-1];if(b){const o=b.b-b.a>=1.2,a=o?b.a:b.l,z=o?b.b:b.r;return{a,b:z,l:a,r:z,d:b.d,m:b.m,el:copyS(b.el.filter(e=>!e.broken))};}return{a:7,b:19,l:7,r:19,d:1,m:mat,el:[7.5,13,18.5].map(x=>({t:"col",x,m:mat}))};}
 function reset(){floors=[];mat="beton";sel=null;floors.push(newFloor());floors.push(newFloor());roofPitch=false;stop();}
 // ---------- Statik (qualitativ) ----------
-function solveLin(A,b){const n=b.length;for(let i=0;i<n;i++){const p=A[i][i];for(let r=i+1;r<Math.min(n,i+4);r++){const f=A[r][i]/p;if(!f)continue;for(let c=i;c<Math.min(n,i+4);c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}
- const x=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<Math.min(n,i+4);c++)s-=A[i][c]*x[c];x[i]=s/A[i][i];}return x;}
-// Decke als Durchlaufträger auf den Stützen darunter
-function slab(f,q,points){
- const sup=[];f.el.forEach(e=>{if(e.broken||e.hang)return;if(e.t==="col")sup.push({x:e.x,e,w:1});else if(e.t==="wall"){const a=clamp(e.x-ww(e)/2,f.l,f.r),b=clamp(e.x+ww(e)/2,f.l,f.r),m=Math.max(1,Math.ceil((b-a)/1.5));for(let k=0;k<=m;k++)sup.push({x:a+(b-a)*k/m,e,w:1/(m+1)});}});
- const Z=deepZones(f),zone=x=>Z.find(z=>x>z.a&&x<z.b);const xs=[f.l,f.r,...sup.map(s=>s.x),...points.map(p=>p.x),...Z.flatMap(z=>[clamp(z.a,f.l,f.r),clamp(z.b,f.l,f.r)])];for(let x=f.l;x<f.r;x+=.5)xs.push(x);
- xs.sort((a,b)=>a-b);const X=xs.filter((x,i)=>!i||x-xs[i-1]>.06);
- const near=x=>{let k=0;X.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(X[k]-x))k=i;});return k;};
- const S=new Set(sup.map(s=>near(s.x)));if(S.size<2)return{fail:"Die Decke liegt nur auf "+(S.size?"einem Punkt":"nichts")+" auf."};
- const n=X.length*2,D=f.d||1,K=Array.from({length:n},()=>new Array(n).fill(0)),F=new Array(n).fill(0);
- for(let i=0;i<X.length-1;i++){const L=X[i+1]-X[i],Zi=zone((X[i]+X[i+1])/2),k=EI*mt(f).E*D**3*(Zi?200:1)/L**3,q2=q+(Zi?2*Zi.g:0),m=[[12,6*L,-12,6*L],[6*L,4*L*L,-6*L,2*L*L],[-12,-6*L,12,-6*L],[6*L,2*L*L,-6*L,4*L*L]];
-  for(let a=0;a<4;a++)for(let b=0;b<4;b++)K[2*i+a][2*i+b]+=k*m[a][b];
-  F[2*i]+=q2*L/2;F[2*i+1]+=q2*L*L/12;F[2*i+2]+=q2*L/2;F[2*i+3]-=q2*L*L/12;}
- for(const p of points){const wl=sup.some(s=>s.e.t==="col"&&Math.abs(s.x-p.x)<.3)?[]:sup.filter(s=>s.e.t==="wall"&&Math.abs(s.e.x-p.x)<=ww(s.e)/2+.06);if(wl.length)wl.forEach(s=>F[2*near(s.x)]+=p.P/wl.length);else F[2*near(p.x)]+=p.P;}
- const K0=K.map(r=>r.slice()),F0=F.slice();for(const i of S){K[2*i][2*i]*=1e7;F[2*i]=0;}
- const u=solveLin(K,F);
- const R={};for(const i of S){let s=-F0[2*i];for(let c=Math.max(0,2*i-3);c<Math.min(n,2*i+4);c++)s+=K0[2*i][c]*u[c];R[i]=-s;}
- let M=0,Mx=f.l,worst=0;const cap=MCAP*mt(f).cap*D**2;for(let i=0;i<X.length-1;i++){const L=X[i+1]-X[i],v1=u[2*i],t1=u[2*i+1],v2=u[2*i+2],t2=u[2*i+3];
-  const Zi=zone((X[i]+X[i+1])/2),EIz=EI*mt(f).E*D**3*(Zi?200:1),q2=q+(Zi?2*Zi.g:0),m1=Math.abs(EIz*((-6*v1+6*v2)/L**2-(4*t1+2*t2)/L)+q2*L*L/12),m2=Math.abs(EIz*((6*v1-6*v2)/L**2+(2*t1+4*t2)/L)+q2*L*L/12),c=cap*(Zi?20:1),m=Math.max(m1,m2),at=m1>m2?X[i]:X[i+1];
-  if(m/c>worst){worst=m/c;M=m;Mx=at;}}
- const share={};sup.forEach(s=>{const i=near(s.x);share[i]=(share[i]||0)+1;});
- f.el.forEach(e=>e.N=0);for(const s of sup){const i=near(s.x);s.e.N+=R[i]/share[i];}
- return{X,w:X.map((_,i)=>u[2*i]),M,Mx,ratio:worst};}
-function loads(k){const lv=val("live")*8*k,sn=ev("snow")*14*k*(roofPitch?.55:1);return floors.map((f,i)=>G*mt(f).g*(f.d||1)+(i===floors.length-1?sn+1:lv));}
+// ---------- Statik: ein ebenes Stabwerk für das ganze Haus ----------
+// Decken sind Balken (mit Dehnsteifigkeit), Stützen Pendelstäbe (mit Rahmenecke: biegesteif), Verbände Diagonalen,
+// die nur an ihren Enden anschließen, Wandscheiben engmaschige Scheiben, die oben und unten durchgehend mit den Decken verbunden sind.
+const EA_D=6e4,EA_C=6e4,EA_B=2.5e4,EA_W=4e4,EI_C=3000,K0=.03;
+let MC=null;
+function build(){const n=floors.length;
+ // gemeinsames Raster aller Geschosse, damit Stäbe oben und unten an Knoten treffen
+ const P=[];for(const f of floors){P.push(f.l,f.r);for(const e of f.el){if(e.broken)continue;if(e.t==="col")P.push(e.x,hx(e));else if(e.t==="wall")P.push(e.x-ww(e)/2,e.x+ww(e)/2);else if(e.t==="strut"){const i=floors.indexOf(f);if(rodOK(i,e)){const q=rodPts(i,e);P.push(q.x1,q.x2);}}else{const r=reach(f,e);if(r)P.push(...r);}}}
+ const G0=[];for(const x of P.sort((a,b)=>a-b))if(!G0.length||x-G0[G0.length-1]>.06)G0.push(x);
+ const end=G0[G0.length-1];for(let x=Math.ceil(G0[0]/.75)*.75;x<end;x+=.75)if(!G0.some(g=>Math.abs(g-x)<.3))G0.push(x);G0.sort((a,b)=>a-b);
+ let N=0;const L=floors.map(f=>{const X=G0.filter(x=>x>f.l-.04&&x<f.r+.04);const id=N;N+=X.length;return{X,id};});
+ const node=(i,x)=>{const X=L[i].X;let k=0;for(let m=1;m<X.length;m++)if(Math.abs(X[m]-x)<Math.abs(X[k]-x))k=m;return Math.abs(X[k]-x)<.4?{d:3*(L[i].id+k),x:X[k],z:-(i+1)*H}:null;};
+ const foot=(i,x)=>i<0?{d:-1,x,z:0}:node(i,x); // Geschoss -1: das Fundament, unverschieblich
+ const M=[],add=(dofs,k,info)=>M.push({dofs,k,...info});
+ const truss=(a,b,EA,info)=>{if(!a||!b)return;const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),c=dx/l,s=dz/l,q=EA/l,v=[-c,-s,c,s];
+  add([a.d<0?-1:a.d,a.d<0?-1:a.d+1,b.d<0?-1:b.d,b.d<0?-1:b.d+1],v.map(p=>v.map(r=>q*p*r)),{v,q,s:Math.abs(s),...info});};
+ const beamK=(l,EI)=>{const k=EI/l**3;return[[12,6*l,-12,6*l],[6*l,4*l*l,-6*l,2*l*l],[-12,-6*l,12,-6*l],[6*l,2*l*l,-6*l,4*l*l]].map(r=>r.map(v=>v*k));};
+ const walls=[];floors.forEach((f,i)=>{for(const e of f.el)if(e.t==="wall"&&!e.broken&&!e.hang)walls.push({i,e,a:e.x-ww(e)/2,b:e.x+ww(e)/2});});
+ const slabs=floors.map((f,i)=>{const X=L[i].X,D=f.d||1,Z=walls.filter(w=>w.i===i||w.i===i+1),seg=[];
+  for(let k=0;k<X.length-1;k++){const l=X[k+1]-X[k],mid=(X[k]+X[k+1])/2,z=Z.find(w=>mid>w.a&&mid<w.b),EIs=EI*mt(f).E*D**3*(z?30:1),a=3*(L[i].id+k),b=a+3;
+   add([a+1,a+2,b+1,b+2],beamK(l,EIs));const q=EA_D*D/l;add([a,b],[[q,-q],[-q,q]]);seg.push({a,b,l,EI:EIs,z});}
+  return seg;});
+ floors.forEach((f,i)=>{for(const e of f.el){if(e.broken||e.hang)continue;const info={i,e};
+  if(e.t==="col"){const t=node(i,hx(e)),b=foot(i-1,e.x);if(!t||!b)continue;const k2=(e.k||1)**2;truss(b,t,EA_C*k2*H/H,{...info,main:true});
+   if(e.rigid){const K=beamK(H,EI_C*k2*mt(e).E);add([b.d<0?-1:b.d,b.d<0?-1:b.d+2,t.d,t.d+2],K,{});}
+   else if(e.fb&&e.ft){const K=beamK(H,EI_C*k2*mt(e).E);add([b.d<0?-1:b.d,b.d<0?-1:b.d+2,t.d,t.d+2],K,{});}
+   else if(e.fb){const c=3*EI_C*k2*mt(e).E/H**3;add([b.d<0?-1:b.d,b.d<0?-1:b.d+2,t.d],[[c,c*H,-c],[c*H,c*H*H,-c*H],[-c,-c*H,c]],{});} /* nur Fuß eingespannt */
+   else if(e.ft){const c=3*EI_C*k2*mt(e).E/H**3;add([b.d<0?-1:b.d,t.d,t.d+2],[[c,-c,c*H],[-c,c,-c*H],[c*H,-c*H,c*H*H]],{});} /* nur Kopf eingespannt */}
+  else if(e.t==="wall"){const a=e.x-ww(e)/2,z=e.x+ww(e)/2,xs=L[i].X.filter(x=>x>a-.05&&x<z+.05&&(i===0||node(i-1,x))),cut=[xs[0]];
+   for(const x of xs)if(x-cut[cut.length-1]>=1.4||x===xs[xs.length-1]&&x>cut[cut.length-1])cut.push(x);
+   for(const x of xs)truss(foot(i-1,x),node(i,x),EA_W*.5,info);
+   for(let k=1;k<cut.length;k++){truss(foot(i-1,cut[k-1]),node(i,cut[k]),EA_W,info);truss(foot(i-1,cut[k]),node(i,cut[k-1]),EA_W,info);}}
+  else if(e.t==="strut"){if(rodOK(i,e)){const q=rodPts(i,e);truss(foot(i-1,q.x1),node(i+e.up-1,q.x2),EA_B,info);}}
+  else{const r=bay(f,e),k=!r&&strut(f,e);
+   if(r){truss(foot(i-1,r[0]),node(i,r[1]),EA_B,info);truss(foot(i-1,r[1]),node(i,r[0]),EA_B,info);}
+   else if(k){truss(foot(i-1,k.foot),node(i,k.tip),EA_B,info);const lo=i>0&&node(i-1,k.tip);if(lo){truss(lo,node(i,k.tip),EA_B,info);truss(lo,node(i,k.foot),EA_B,info);}}}}});
+ // Steifigkeitsmatrix als Band, Cholesky-Zerlegung
+ const n3=3*N;let bw=0;for(const m of M){const d=m.dofs.filter(v=>v>=0);bw=Math.max(bw,Math.max(...d)-Math.min(...d));}
+ const w=bw+1,A=new Float64Array(n3*w);
+ for(const m of M)m.dofs.forEach((r,p)=>{if(r<0)return;m.dofs.forEach((c,q)=>{if(c<0||c>r)return;A[r*w+r-c]+=m.k[p][q];});});
+ for(let i=0;i<n3;i+=3){A[i*w]+=K0;A[(i+1)*w]+=1e-3;A[(i+2)*w]+=1e-3;}
+ for(let j=0;j<n3;j++){let s=A[j*w];for(let k=Math.max(0,j-bw);k<j;k++)s-=A[j*w+j-k]**2;const d=Math.sqrt(Math.max(s,1e-9));A[j*w]=d;
+  for(let i=j+1;i<Math.min(n3,j+w);i++){let t=A[i*w+i-j];for(let k=Math.max(0,i-bw);k<j;k++)t-=A[i*w+i-k]*A[j*w+j-k];A[i*w+i-j]=t/d;}}
+ return{L,M,slabs,A,n3,w,bw};}
+function solveBand({A,n3,w,bw},F){const u=Float64Array.from(F);
+ for(let i=0;i<n3;i++){let s=u[i];for(let k=Math.max(0,i-bw);k<i;k++)s-=A[i*w+i-k]*u[k];u[i]=s/A[i*w];}
+ for(let i=n3-1;i>=0;i--){let s=u[i];for(let k=i+1;k<Math.min(n3,i+w);k++)s-=A[k*w+k-i]*u[k];u[i]=s/A[i*w];}return u;}
+// Lösung für die Deckenlasten q; setzt f.s (Biegelinie, Auslastung, Felder) und die Kräfte e.N
+function solveHouse(q){const key=JSON.stringify(floors.map(f=>[f.l,f.r,f.d,f.m,f.el.map(e=>[e.t,e.x,e.x2,e.up,!!e.fb,!!e.ft,e.w,e.k,!!e.rigid,!!e.broken,!!e.hang,e.m])]));
+ const els=floors.flatMap(f=>f.el);if(!MC||MC.key!==key||els.some((e,i)=>e!==MC.els[i]))MC={key,els,...build()}; /* Kräfte gehören zu genau diesen Bauteilen */const{L,M,slabs,n3}=MC,F=new Float64Array(n3),load=[];
+ slabs.forEach((seg,i)=>seg.forEach((s,k)=>{const q2=q[i]+(s.z?2*mt(s.z.e).g:0),l=s.l;load[i]=load[i]||[];load[i][k]=q2;
+  F[s.a+1]+=q2*l/2;F[s.a+2]+=q2*l*l/12;F[s.b+1]+=q2*l/2;F[s.b+2]-=q2*l*l/12;}));
+ const u=solveBand(MC,F),at=d=>d<0?0:u[d];
+ floors.forEach(f=>f.el.forEach(e=>e.N=0));
+ for(const m of M){if(!m.e)continue;const T=m.q*m.v.reduce((s,c,p)=>s+c*at(m.dofs[p]),0); // Zug positiv
+  if(m.e.t==="col"){if(m.main)m.e.N=-T;}else if(m.e.t==="wall")m.e.N-=T*m.s;else m.e.N=Math.max(m.e.N,Math.abs(T));}
+ floors.forEach((f,i)=>{const X=L[i].X,D=f.d||1,w=X.map((_,k)=>u[3*(L[i].id+k)+1]),U=X.map(()=>0),cap=MCAP*mt(f).cap*D**2;let Mm=0,Mx=f.l,worst=0;
+  slabs[i].forEach((s,k)=>{const l=s.l,v1=u[s.a+1],t1=u[s.a+2],v2=u[s.b+1],t2=u[s.b+2],q2=load[i][k],c=cap*(s.z?20:1),
+    m1=Math.abs(s.EI*((-6*v1+6*v2)/l**2-(4*t1+2*t2)/l)+q2*l*l/12),m2=Math.abs(s.EI*((6*v1-6*v2)/l**2+(2*t1+4*t2)/l)+q2*l*l/12),m=Math.max(m1,m2);
+   U[k]=Math.max(U[k],m1/c);U[k+1]=Math.max(U[k+1],m2/c);if(m/c>worst){worst=m/c;Mm=m;Mx=m1>m2?X[k]:X[k+1];}});
+  // Auflager für die Feldweiten: Stützen und Wände dieses Geschosses, soweit sie selbst auf etwas stehen
+  // eine Wand zählt nur dort als Auflager, wo darunter bis ins Fundament etwas steht
+  const hold=[];let lo=-1e9,hi=1e9;for(let j=0;j<i;j++){const x=floors[j].el.filter(o=>solid(o)&&!o.broken&&!o.hang).flatMap(o=>o.t==="wall"?[o.x-ww(o)/2,o.x+ww(o)/2]:[o.x]);if(x.length){lo=Math.max(lo,Math.min(...x)-.3);hi=Math.min(hi,Math.max(...x)+.3);}}
+  const own=[];
+  for(const e of f.el){if(e.broken||e.hang)continue;if(e.t==="col"){own.push(hx(e));if(!tilted(e)||anchored(i,e.x))hold.push(hx(e));}
+   else if(e.t==="wall"){const a=clamp(e.x-ww(e)/2,f.l,f.r),b=clamp(e.x+ww(e)/2,f.l,f.r),m=Math.max(1,Math.ceil((b-a)/1.5));for(let k=0;k<=m;k++){const x=a+(b-a)*k/m;own.push(x);if(x>=lo-.3&&x<=hi+.3)hold.push(x);}}
+   else if(e.t==="brace"){const k=!bay(f,e)&&strut(f,e);if(k)own.push(k.tip);}}
+  // freie Streben, die an dieser Decke enden: Sie stützen oder hängen sie dort; ruht ihr anderes Ende fest, zählt der Punkt zwischen den Stützen als Auflager
+  {const xs=f.el.filter(o=>solid(o)&&!o.broken&&!o.hang).flatMap(o=>o.t==="wall"?[o.x-ww(o)/2,o.x+ww(o)/2]:[o.x]),a=Math.min(...xs),b=Math.max(...xs);
+   floors.forEach((g,j)=>g.el.forEach(e=>{if(e.t!=="strut"||e.broken||!rodOK(j,e))return;const q=rodPts(j,e);for(const[lv,x,lv2,x2]of[[j,q.x1,j+e.up,q.x2],[j+e.up,q.x2,j,q.x1]])if(lv===i+1){own.push(x);if(anchored(lv2,x2)&&x>a-.05&&x<b+.05)hold.push(x);}}));}
+  const distinct=own.sort((a,b)=>a-b).filter((x,k,a)=>!k||x-a[k-1]>.06);
+  f.s=distinct.length<2?{fail:"Die Decke liegt nur auf "+(distinct.length?"einem Punkt":"nichts")+" auf."}:{X,w,U,M:Mm,Mx,ratio:worst,fields:fields(X,w,hold.sort((a,b)=>a-b))};});}
+// Gebrauchstauglichkeit: größte Durchbiegung je Feld als Bruchteil der Spannweite (L/n). Beim Kragarm gilt als Stützweite die 2,5-fache Kraglänge (EC2).
+const WLIM=300,WSCALE=.4; // Grenzwert L/300; WSCALE eicht das vereinfachte Modell auf übliche Größenordnungen
+function fields(X,w,sup){const out=[];if(!sup.length)return out;const l=X[0],r=X[X.length-1];
+ const val0=x=>{let i=0;while(i<X.length-2&&X[i+1]<x)i++;const t=clamp((x-X[i])/(X[i+1]-X[i]),0,1);return w[i]*(1-t)+w[i+1]*t;};
+ // Abweichung von der geraden Verbindung der Feldenden
+ const sag0=(a,b)=>{const wa=val0(a),wb=val0(b);let m=0;X.forEach((x,i)=>{if(x>a+.001&&x<b-.001)m=Math.max(m,Math.abs(w[i]-wa-(wb-wa)*(x-a)/(b-a)));});return m;};
+ const cant=(root,tip)=>{const a=Math.abs(tip-root),w0=val0(root);let m=0;X.forEach((x,i)=>{if((x-root)*(tip-x)>-.001)m=Math.max(m,Math.abs(w[i]-w0));});
+  const n=Math.min(2.5*a/(Math.max(m,1e-6)*WSCALE),a/(Math.max(sag0(Math.min(root,tip),Math.max(root,tip)),1e-6)*WSCALE));out.push({a:Math.min(root,tip),b:Math.max(root,tip),x:root+(tip-root)*(tip<root?.75:.75),n,cant:true});};
+ if(sup[0]-l>.6)cant(sup[0],l);if(r-sup[sup.length-1]>.6)cant(sup[sup.length-1],r);
+ for(let k=1;k<sup.length;k++){const a=sup[k-1],b=sup[k];if(b-a>1.6){const m=sag0(a,b);if(m>0)out.push({a,b,x:(a+b)/2,n:(b-a)/(m*WSCALE),cant:false});}}
+ return out;}
+// auf gut lesbare Werte gerundet
+const lfrac=n=>n>2000?"< L/2000":"L/"+(n>=300?Math.round(n/10)*10:Math.floor(n/10)*10);
+function loads(k){const lv=val("live")*8*k,sn=ev("snow")*10*k*(roofPitch?.55:1);return floors.map((f,i)=>G*mt(f).g*(f.d||1)+(i===floors.length-1?sn+1:lv));}
 const hangs=(e,g)=>{const h=e.t==="wall"?ww(e)/2-.3:0;return e.x+h<g.l-.01||e.x-h>g.r+.01;};
-// Wandscheibe: Sie gibt ihre Last an Stützen darunter ab, die in ihrer Länge stehen; sonst an ihre beiden Enden
-function pass(e,f,below){if(e.t!=="wall")return[{x:e.x,P:e.N}];const a=e.x-ww(e)/2,b=e.x+ww(e)/2;
- const c=below?below.el.filter(o=>o.t==="col"&&!o.broken&&!o.hang&&o.x>=a-.3&&o.x<=b+.3).map(o=>o.x):[];
- return(c.length?c:[clamp(a,f.l,f.r),clamp(b,f.l,f.r)]).map((x,_,all)=>({x,P:e.N/all.length}));}
 // Lasten von oben nach unten; liefert Versagen oder null
 // Stützen werden nach unten dicker (wie im Wohnungsbau); von Hand gezogene Dicken bleiben
 function sizeCols(fl=floors){fl.forEach((f,j)=>f.el.forEach(e=>{if(e.t==="col")e.k=e.d||clamp(1+.13*(fl.length-2-j),.87,1.8);}));}
 const capOf=e=>NCAP[e.t]*mt(e).col*(e.t==="wall"?ww(e)/1.2:(e.k||1)**2);
 const CM={beton:24,holz:20,stahl:14},colCm=e=>Math.round(CM[e.m||"beton"]*(e.k||1));
-function vertical(k,all){sizeCols();const q=loads(k);let points=[],bad=null;const worse=(u,o)=>{if(!bad||u>bad.u)bad={u,...o};};
- floors.forEach((f,i)=>f.el.forEach(e=>e.hang=i>0&&hangs(e,floors[i-1])));
- for(let i=floors.length-1;i>=0;i--){const f=floors[i],s=slab(f,q[i],points.filter(p=>p.x>=f.l-.01&&p.x<=f.r+.01));f.s=s;
-  if(s.fail){if(!all)worse(99,{i,why:s.fail});f.util=1.2;f.el.forEach(e=>e.N=0);points=[];continue;}
+function vertical(k,all){sizeCols();const q=loads(k);let bad=null;const worse=(u,o)=>{if(!bad||u>bad.u)bad={u,...o};};
+ floors.forEach((f,i)=>f.el.forEach(e=>e.hang=i>0&&solid(e)&&hangs(e,floors[i-1])));
+ solveHouse(q);
+ for(let i=floors.length-1;i>=0;i--){const f=floors[i],s=f.s;
+  if(s.fail){if(!all)worse(99,{i,why:s.fail});f.util=1.2;continue;}
   f.util=s.ratio;
   if(s.ratio>1&&!all){const xs=f.el.filter(e=>!e.broken&&solid(e)).map(e=>e.x),cant=s.Mx<=Math.min(...xs)+.7||s.Mx>=Math.max(...xs)-.7;
    worse(s.ratio,{i,why:`Die Decke über Geschoss ${i+1} ist gebrochen: ${cant?"Sie kragt zu weit aus":"Die Spannweite ist zu groß"} für diese Last. Eine dickere Decke hilft.`});}
-  for(const e of f.el){if(all||e.broken||!solid(e))continue;const u=e.N/capOf(e);if(u>1)worse(u,{i,el:e,why:`Eine ${e.t==="col"?"Stütze":"Wandscheibe"} im Geschoss ${i+1} wurde überlastet.`});}
-  points=f.el.filter(e=>!e.broken&&!e.hang&&solid(e)).flatMap(e=>pass(e,f,floors[i-1]));}
+  for(const e of f.el)if(!all&&!e.broken&&e.t==="strut"&&e.N/NCAP.col>1)worse(e.N/NCAP.col,{i,el:e,why:`Eine Strebe ab Geschoss ${i+1} wurde überlastet.`});
+  for(const e of f.el){if(all||e.broken||!solid(e))continue;const u=Math.abs(e.N)/capOf(e);if(u>1)worse(u,{i,el:e,why:`Eine ${e.t==="col"?"Stütze":"Wandscheibe"} im Geschoss ${i+1} wurde überlastet.`});}}
  return bad;}
-const braced=f=>f.el.some(e=>!e.broken&&!e.hang&&(e.t==="wall"||(e.t==="col"&&e.rigid)||(e.t==="brace"&&bay(f,e))));
-function storey(f){let k=0,v=0;for(const e of f.el){if(e.broken||e.hang)continue;const t=e.t==="col"?(e.rigid?"rigid":"col"):e.t;if(t==="brace"&&!bay(f,e))continue;const fk=t==="wall"?Math.pow(ww(e)/1.2,1.5):e.t==="col"?(e.k||1)**2:1,fv=t==="wall"?ww(e)/1.2:e.t==="col"?(e.k||1)**2:1;const r=t==="rigid"&&e.m==="holz"?.4:1; // biegesteife Ecken gelingen im Holzbau nur begrenzt
+const braced=f=>f.el.some(e=>!e.broken&&!e.hang&&(e.t==="wall"||(e.t==="col"&&(e.rigid||e.fb||e.ft||tilted(e)))||(e.t==="brace"&&bay(f,e))||(e.t==="strut"&&bracing(e))));
+function storey(f){let k=0,v=0;for(const e of f.el){if(e.broken||e.hang)continue;const t=e.t==="col"?(e.rigid?"rigid":tilted(e)?"strut":(e.fb||e.ft)?"clamp":"col"):e.t;
+  if(e.t==="col"&&!e.rigid&&(e.fb||e.ft)){const m=(e.fb&&e.ft?[900,130]:[260,65]),a=(e.k||1)**2*mt(e).v*(e.m==="holz"?.4:1);k+=m[0]*a;v+=m[1]*a;if(t==="clamp")continue;}if(t==="brace"&&!bay(f,e))continue;
+  if(t==="strut"){if(e.t==="col"){const d=Math.abs(hx(e)-e.x),L=Math.hypot(d,H),a=(e.k||1)**2;k+=KS.brace*mt(e).v*a*(d*d/L**3)/(9/18**1.5);v+=VC.brace*mt(e).v*a*(d/L)*Math.SQRT2;}else if(bracing(e)){k+=KS.brace*mt(e).v;v+=VC.brace*mt(e).v;}continue;} /* die Diagonale trägt Zug und Druck */const fk=t==="wall"?Math.pow(ww(e)/1.2,1.5):t==="col"?(e.k||1)**2:1,fv=t==="wall"?ww(e)/1.2:t==="col"?(e.k||1)**2:1;const r=t==="rigid"&&e.m==="holz"?.4:1; // biegesteife Ecken gelingen im Holzbau nur begrenzt
   k+=KS[t]*fk*mt(e).v*r;v+=VC[t]*fv*mt(e).v*r;}return{k:Math.max(k,20),v};}
 function bay(f,b){const c=f.el.filter(e=>solid(e)&&!e.broken&&!e.hang).map(e=>e.x);const a=Math.max(...c.filter(x=>x<b.x),-99),z=Math.min(...c.filter(x=>x>b.x),99);return a>-99&&z<99?[a,z]:null;}
+// Verband unter einer Auskragung: eine Strebe vom Fuß der äußeren Stütze oder Wand zum Deckenende
+function strut(f,b){if(b.t!=="brace")return null;const c=f.el.filter(e=>solid(e)&&!e.broken&&!e.hang).map(e=>e.x);if(!c.length)return null;const a=Math.min(...c),z=Math.max(...c);
+ return b.x<a&&a-f.l>.6?{foot:a,tip:f.l}:b.x>z&&f.r-z>.6?{foot:z,tip:f.r}:null;}
+const reach=(f,e)=>{const b=bay(f,e);if(b)return b;const k=strut(f,e);return k?[Math.min(k.foot,k.tip),Math.max(k.foot,k.tip)]:null;};
 // ---------- Testlauf ----------
-function start(){if(run){stop();return;}if(violation()){msg(violation());crack(.3);return;}if(game&&cost()>game.budget){msg("Zu teuer: Sie brauchen weniger Material, bevor der Testlauf startet.");crack(.3);return;}floors.forEach(f=>f.el.forEach(e=>{e.broken=false;e.nr=0}));fails=0;hold=0;calm();wreck=true;run=true;dead=false;res=null;T=0;ramp=0;survived=0;C=null;dust=[];dyn={u:floors.map(()=>0),v:floors.map(()=>0),peak:0};
- $("result").hidden=true;$("test").textContent="■ Stopp";msg("Testlauf: Die Lasten werden aufgebracht …");ui();}
-function stop(){calm();run=false;dead=false;res=null;dyn=null;C=null;dust=[];floors.forEach(f=>{f.el.forEach(e=>{e.broken=false;e.nr=0;e.N=0});f.util=0;f.lat=0;f.s=null;});$("result").hidden=true;$("test").textContent="▶ Testlauf";msg(game?task():"Ziehen Sie an Stützen und Decken: Die Durchbiegung sehen Sie sofort (überhöht). Dann Testlauf starten.");ui();}
+function start(){if(run){stop();return;}if(violation()){msg(violation());crack(.3);return;}if(game&&cost()>game.budget){msg("Zu teuer: Sie brauchen weniger Material, bevor der Testlauf startet.");crack(.3);return;}floors.forEach(f=>f.el.forEach(e=>{e.broken=false;e.nr=0}));fails=0;hold=0;calm();wreck=true;run=true;dead=false;res=null;T=0;ramp=0;survived=0;C=null;dust=[];dyn={u:floors.map(()=>0),v:floors.map(()=>0),peak:0,lp:floors.map(()=>0)};
+ $("result").hidden=true;$("prize").hidden=true;$("test").textContent="■ Stopp";msg("Testlauf: Die Lasten werden aufgebracht …");ui();}
+function stop(){rodStart=null;rodHover=null;calm();run=false;dead=false;res=null;dyn=null;C=null;dust=[];floors.forEach(f=>{f.el.forEach(e=>{e.broken=false;e.nr=0;e.N=0});f.util=0;f.lat=0;f.s=null;});$("result").hidden=true;$("test").textContent="▶ Testlauf";msg(game?task():"Ziehen Sie an Stützen und Decken: Die Durchbiegung sehen Sie sofort (überhöht). Dann Testlauf starten.");ui();}
 function msg(t){$("msg").textContent=t;}
+const LC=[];
+function lateral(noQuake){const w0=val("wind"),q0=noQuake?0:val("quake"),ci=noQuake?1:0,key=JSON.stringify([w0,q0,val("snow"),val("live"),roofPitch,floors.map(f=>[f.l,f.r,f.d,f.m,f.el.map(e=>[e.t,e.x,e.x2,e.w,e.k,!!e.fb,!!e.ft,!!e.rigid,!!e.broken,!!e.hang,e.m])])]);
+ if(LC[ci]&&LC[ci].key===key)return LC[ci];sizeCols();const n=floors.length,st=floors.map(storey),q=loads(1),m=floors.map((f,i)=>Math.max(5,q[i]*(f.r-f.l)/9.81)),u=floors.map(()=>0),v=floors.map(()=>0),ut=floors.map(()=>0),d=floors.map(()=>0);
+ const kmax=Math.max(...st.map(x=>x.k)),mmin=Math.min(...m),dt=1/60,sub=clamp(Math.ceil(dt*Math.max(kmax*.07/mmin,2*Math.sqrt(kmax/mmin))*1.5),4,600),h=dt/sub;
+ for(let fr=1;fr<=660;fr++){const T=fr*dt,ramp=Math.min(1,T/3),w=w0*ramp,eq=q0*ramp,gust=1+.25*Math.sin(T*2.1)+.15*Math.sin(T*5.3);
+  for(let s=0;s<sub;s++){const t=T-dt+s*h,ag=eq*4.6*(Math.sin(t*9.2)*.75+Math.sin(t*14.7+1)*.35+Math.sin(t*5.1)*.3);
+   const V=st.map((x,i)=>x.k*(u[i]-(i?u[i-1]:0))+x.k*.035*(v[i]-(i?v[i-1]:0)));
+   for(let i=0;i<n;i++){let F=2*w*w*H*8*gust/1.4;if(i===n-1){F*=.5;if(roofPitch)F+=w*w*22*gust;}
+    v[i]+=((F-V[i]+(i<n-1?V[i+1]:0))/m[i]-ag-.25*v[i])*h;}
+   for(let i=0;i<n;i++)u[i]+=v[i]*h;}
+  for(let i=0;i<n;i++){const a=Math.abs(u[i]-(i?u[i-1]:0));d[i]=Math.max(d[i],a);ut[i]=Math.max(ut[i],st[i].v?st[i].k*a/st[i].v:(st[i].k*a>1?2:0));}}
+ const load=w0>.03||q0>.03;return LC[ci]={key,load,ut,d,loose:floors.map(f=>!braced(f))};}
+const HLIM=300,drift=d=>H/Math.max(d,1e-6);
+const driftOK=()=>{const a=lateral(true);return!a.load||a.d.every(d=>drift(d)>=HLIM);};
+// Anzeige je Geschoss: höchste Auslastung der Aussteifung und seitliche Verschiebung H/n
+function stabTags(){if(dead||!showU&&!run)return;if(run)return;const a=lateral(),aw=lateral(true);if(!a.load)return;
+ ctx.save();ctx.textAlign="right";ctx.textBaseline="middle";const fs=Math.max(9,Math.min(12,S*.33));ctx.font=`700 ${fs}px system-ui,sans-serif`;
+ floors.forEach((f,i)=>{const n=drift(aw.d[i]),bad=a.loose[i]||a.ut[i]>1||a.d[i]>.45,soft=!bad&&n<HLIM,col=bad?"#d8251c":soft?"#b06a00":"#23803f",
+   t=a.loose[i]?"nicht ausgesteift":`${a.ut[i]>2?"> 200":Math.round(a.ut[i]*100)} % · ${n>5000?"< H/5000":"H/"+Math.round(n/10)*10}`,W=ctx.measureText(t).width+fs,hh=fs+7;
+  let X=px(f.l)-8;if(X-W<3)X=3+W;const Y=py(i*H+H*.5);ctx.beginPath();ctx.roundRect(X-W,Y-hh/2,W,hh,hh/2);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=1.8;ctx.strokeStyle=col;ctx.stroke();ctx.fillStyle=col;ctx.fillText(t,X-fs/2,Y+.5);
+   addTip("s"+i,X-W,Y-hh/2,W,hh,a.loose[i]?"Nicht ausgesteift":"Aussteifung und seitliche Verschiebung",a.loose[i]?`Geschoss ${i+1} hat nur gelenkige Stützen und würde bei Wind oder Beben umklappen. Abhilfe: Wandscheibe, schräge Stütze oder Rahmenecke.`:`Geschoss ${i+1}: Die Prozentzahl sagt, wie stark die Aussteifung höchstens ausgelastet ist; über 100 % versagt sie. H/… ist die seitliche Verschiebung unter Wind im Verhältnis zur Geschosshöhe; verlangt ist mindestens H/300.`);});
+ ctx.restore();}
 function step(dt){
  T+=dt;ramp=Math.min(1,T/3);
  const v=vertical(ramp);
  if(v&&probe){probe.fail=true;return;}
- if(v&&T>=hold){hold=T+.9;if(v.el&&v.i<=1&&floors.length>=4&&v.el.t!=="brace"){v.el.broken=true;v.el.nr=++fails;const f=floors[v.i];collapse(v.i,v.why,0,Math.sign(v.el.x-(f.l+f.r)/2)||1,v.el);return;}
+ if(v&&T>=hold){hold=T+.9;if(v.el&&v.i<=1&&floors.length>=4&&solid(v.el)){v.el.broken=true;v.el.nr=++fails;const f=floors[v.i];collapse(v.i,v.why,0,Math.sign(v.el.x-(f.l+f.r)/2)||1,v.el);return;}
   if(v.el){v.el.broken=true;v.el.nr=++fails;crack(.6);msg(fails+". "+v.why);res=res||v.why;burst(v.el.x,v.i*H+1.5,14);}else{collapse(v.i,v.why);return;}}
  const n=floors.length,w=val("wind")*ramp,eq=val("quake")*ramp,st=floors.map(storey),q=loads(ramp),m=floors.map((f,i)=>Math.max(5,q[i]*(f.r-f.l)/9.81));
  const gust=1+.25*Math.sin(T*2.1)+.15*Math.sin(T*5.3);
- const sub=12,h=dt/sub;
+ const kmax=Math.max(...st.map(x=>x.k)),mmin=Math.min(...m),sub=clamp(Math.ceil(dt*Math.max(kmax*.07/mmin,2*Math.sqrt(kmax/mmin))*1.5),12,600),h=dt/sub; /* lange, sehr steife Scheiben brauchen feinere Zeitschritte */
  for(let s=0;s<sub;s++){const t=T-dt+s*h,ag=eq*4.6*(Math.sin(t*9.2)*.75+Math.sin(t*14.7+1)*.35+Math.sin(t*5.1)*.3);
   const V=st.map((x,i)=>x.k*(dyn.u[i]-(i?dyn.u[i-1]:0))+x.k*.035*(dyn.v[i]-(i?dyn.v[i-1]:0)));
-  for(let i=0;i<n;i++){let F=w*w*.4*34*gust*(1+.09*i)+w*.6*34*gust*(1+.09*i);if(i===n-1){F*=.6;if(roofPitch)F+=w*22*gust;}
+  for(let i=0;i<n;i++){let F=2*w*w*H*8*gust/1.4;if(i===n-1){F*=.5;if(roofPitch)F+=w*w*22*gust;}
    const a=(F-V[i]+(i<n-1?V[i+1]:0))/m[i]-ag-.25*dyn.v[i];dyn.v[i]+=a*h;}
   for(let i=0;i<n;i++)dyn.u[i]+=dyn.v[i]*h;}
  let worst=0;
  // ohne Aussteifung reicht schon eine kleine horizontale Einwirkung: kurz schwanken, dann umklappen
  const loose=floors.findIndex(f=>!braced(f));
  if(loose>=0&&T>1.8&&(val("quake")>.03||val("wind")>.03)){const quake=val("quake")>=val("wind");
-  collapse(loose,`Geschoss ${loose+1} hatte nur gelenkige Stützen, ohne Wand, Verband oder Rahmenecke. ${quake?"Beim Erdbeben":"Im Wind"} ist es umgeklappt.`,Math.sign(dyn.u[loose]-(loose?dyn.u[loose-1]:0))||1);return;}
- for(let i=0;i<n;i++){const d=dyn.u[i]-(i?dyn.u[i-1]:0),Vs=Math.abs(st[i].k*d),ut=st[i].v?Vs/st[i].v:(Vs>1?2:0);floors[i].lat=ut;worst=Math.max(worst,ut);
-  if(ut>1||Math.abs(d)>.45){const braced=floors[i].el.some(e=>!e.broken&&(e.t==="wall"||e.t==="brace"||e.rigid));
+  collapse(loose,`Geschoss ${loose+1} hatte nur gelenkige Stützen, ohne Wandscheibe, schräge Stütze oder Rahmenecke. ${quake?"Beim Erdbeben":"Im Wind"} ist es umgeklappt.`,Math.sign(dyn.u[loose]-(loose?dyn.u[loose-1]:0))||1);return;}
+ for(let i=0;i<n;i++){const d=dyn.u[i]-(i?dyn.u[i-1]:0),Vs=Math.abs(st[i].k*d),ut=st[i].v?Vs/st[i].v:(Vs>1?2:0);floors[i].lat=ut;if(dyn.lp)dyn.lp[i]=Math.max(dyn.lp[i],ut);worst=Math.max(worst,ut);
+  if(ut>1||Math.abs(d)>.45){const braced=floors[i].el.some(e=>!e.broken&&(e.t==="wall"||e.t==="brace"||e.t==="strut"||e.rigid||e.fb||e.ft||tilted(e)));
    const cause=eq>w?"beim Erdbeben":"im Wind";
-   collapse(i,braced?`Geschoss ${i+1} war ${cause} zu schwach ausgesteift und ist zur Seite weggeknickt.`:`Geschoss ${i+1} hatte nur gelenkige Stützen, ohne Wand, Verband oder Rahmenecke. ${cause==="im Wind"?"Im Wind":"Beim Erdbeben"} ist es umgeklappt.`,Math.sign(d)||1);return;}}
+   collapse(i,braced?`Geschoss ${i+1} war ${cause} zu schwach ausgesteift und ist zur Seite weggeknickt.`:`Geschoss ${i+1} hatte nur gelenkige Stützen, ohne Wandscheibe, schräge Stütze oder Rahmenecke. ${cause==="im Wind"?"Im Wind":"Beim Erdbeben"} ist es umgeklappt.`,Math.sign(d)||1);return;}}
  dyn.peak=Math.max(dyn.peak,worst,...floors.map(f=>f.util||0));
  if(T>11&&T>=hold&&!dead&&!probe){const p=dyn.peak,els=floors.reduce((a,f)=>a+f.el.length,0),stars=res?1:p<.55?2:3,score=Math.round(floors.length*(val("snow")+val("wind")+val("live")+val("quake"))*100-els*5);
-  run=false;dyn=null;floors.forEach(f=>f.lat=0);$("test").textContent="▶ Testlauf";ui();if(game){gameDone(res,p);chime();return;}show(res?"Gerade noch gestanden":"Das Haus hält! "+"★".repeat(stars),(res?res+" ":"")+(p>.85?"Es war knapp. ":p<.55?"Es hat noch viel Reserve: Schaffen Sie es mit weniger Material? ":"Gut bemessen. ")+`Punkte: ${Math.max(0,score)}`);chime();}}
+  run=false;dyn=null;floors.forEach(f=>f.lat=0);$("test").textContent="▶ Testlauf";ui();if(game){$("hint").hidden=true;gameDone(res,p);chime();return;}show(res?"Gerade noch gestanden":"Das Haus hält! "+"★".repeat(stars),(res?res+" ":"")+(p>.85?"Es war knapp. ":p<.55?"Es hat noch viel Reserve: Schaffen Sie es mit weniger Material? ":"Gut bemessen. ")+`Punkte: ${Math.max(0,score)}`);chime();}}
 function show(h,p,b="Weiterbauen"){$("again").textContent=b;$("rh").textContent=h;$("rp").textContent=p;$("result").hidden=false;}
 // ---------- Einsturz: alles fällt gleichzeitig unter der Schwerkraft ----------
 let gone=99,rt=0,C=null,fails=0,hold=0;
@@ -182,7 +335,7 @@ function crushY(j,x){const f=floors[j],s=C.st_[j],y0=(j+1)*H-defl(f,x),p=s.p,xb=
  if(s.hit>=0){const v=clamp((x-f.l)/(f.r-f.l)*5,0,4.999),k=Math.floor(v),q=v-k;y+=(s.kink[k]*(1-q)+s.kink[k+1]*q)*.3*smooth((C.t-s.hit)/.3);}
  const g=j?floors[j-1]:null;return Math.max(y,!j?s.gap:x>=g.l&&x<=g.r?crushY(j-1,x)+s.gap*.8:s.gap);}
 // ---------- Umkippen als Ganzes: die Stütze bricht weg, das Haus sackt dort ab und kippt über die stehen gebliebene Stütze ----------
-function tipInit(i,dir,broken){const n=floors.length,f=floors[i],sup=f.el.filter(e=>e.t!=="brace"&&!e.broken&&!e.hang).map(e=>e.x);
+function tipInit(i,dir,broken){const n=floors.length,f=floors[i],sup=f.el.filter(e=>solid(e)&&!e.broken&&!e.hang).map(e=>e.x);
  let xs=dir>0?f.l:f.r; // Drehpunkt: nächste intakte Stütze neben der gebrochenen, sonst die Stütze auf der anderen Seite
  if(broken){const rest=sup.filter(x=>(x-broken.x)*dir<0);if(rest.length)xs=dir>0?Math.max(...rest):Math.min(...rest);}else if(sup.length)xs=dir>0?Math.min(...sup):Math.max(...sup);
  C.i=i;C.shake=0;C.deb=[];C.shards=[];C.tip={i,dir,x:xs,y:(i+1)*H,gone:broken,th:.01,om:.45,drop:0,q:null,th1:0,L:(n-i)*H,max:Math.PI/2,hit:-1};
@@ -207,7 +360,7 @@ function tipStep(dt){const T=C.tip;if(T.hit>=0)return;T.om+=1.5*9.81/T.L*Math.si
  if(T.th<T.max)return;T.hit=C.t;C.end=C.t+1.4;C.shake=.6;crash();
  for(const s of C.st_){const f=floors[s.j];s.hit=C.t;s.broke=true;s.p=1;
   for(let k=0;k<7;k++){const q=tipPt(f.l+(f.r-f.l)*Math.random(),(s.j+Math.random())*H);
-   C.shards.push({x:q[0],y:q[1]+.3,vx:(Math.random()-.5)*5+T.dir*1.5,vy:1+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*9,w:.2+Math.random()*.6,h:.1+Math.random()*.25,col:["#cfe2ec","#b9b2a6","#c99a72","#8d8880"][k%4]});}
+   C.shards.push({x:q[0],y:q[1]+.3,vx:(Math.random()-.5)*5+T.dir*1.5,vy:1+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*9,w:.2+Math.random()*.6,h:.1+Math.random()*.25,col:["#cfe2ec","#b9b2a6","#aeb3b9","#8d8880"][k%4]});}
   for(let k=0;k<4;k++){const q=tipPt(f.l+(f.r-f.l)*k/3,(s.j+1)*H);dust.push({x:q[0],y:Math.max(.3,q[1]*.5),vx:(Math.random()-.5)*3+T.dir,vy:Math.random()*1.4,r:.5+Math.random()*.8,l:1});}}}
 function shards(dt){for(const d of C.shards||[]){if(d.y>.1||d.vy>0){d.vy-=9.81*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.va*dt;if(d.y<=.1){d.y=.1;d.vy=d.vy<-2?-d.vy*.2:0;d.vx*=.35;d.va=0;}}
   ctx.save();ctx.translate(px(d.x),py(d.y));ctx.rotate(-d.a);ctx.fillStyle=d.col;ctx.fillRect(-d.w*S/2,-d.h*S/2,d.w*S,d.h*S);ctx.restore();}}
@@ -237,45 +390,49 @@ function cell(j,x,v){if(C.tip){const g=j?floors[j-1]:null,t=(j+1)*H-defl(floors[
 const floorY=(j,x)=>j?cell(j,x,0)[1]:0;
 function piece(j,x,v,w,h,col){const q=cell(j,x,v),base=j?shift(j-1):{x:0,y:0};C.deb.push({j,x:q[0]-base.x,y:q[1]-floorY(j,q[0]-base.x),w,h,col,a:0,va:(Math.random()-.5)*3+C.dir*1.2,vx:C.vert?(Math.random()-.5)*1.6:C.dir*(.3+Math.random()*1.3),vy:0,rest:.16+h*.18+Math.random()*.22});}
 function shatter(s){s.broke=true;const j=s.j,f=floors[j],R=room(j);
- for(const e of f.el){if(e.t!=="wall"||e.hang)continue;const nx=Math.max(2,Math.round(ww(e)/.9)),bw=ww(e)/nx;for(let m=0;m<nx;m++)for(let k=0;k<2;k++)piece(j,e.x-ww(e)/2+bw*(m+.5),(k+.5)/2,bw*.92,.5,mt(e).wall);}
- if(!R.open)for(const x of[R.a-.08,R.b+.08])for(let k=0;k<3;k++)piece(j,x,(k+.5)/3,.13,H*.27,"#c99a72");
+ for(const e of f.el){if(e.t!=="wall"||e.hang)continue;const nx=Math.max(2,Math.round(ww(e)/.9)),bw=ww(e)/nx;for(let m=0;m<nx;m++)for(let k=0;k<2;k++)piece(j,e.x-ww(e)/2+bw*(m+.5),(k+.5)/2,bw*.92,.5,ucol(elU(f,e)[0],"#bcc0c4"));}
+ if(!R.open)for(const x of[R.a-.08,R.b+.08])for(let k=0;k<3;k++)piece(j,x,(k+.5)/3,.13,H*.27,"#aeb3b9");
  for(let k=0;k<7;k++)piece(j,f.l+(f.r-f.l)*(k+Math.random())/7,.2+Math.random()*.5,.18+Math.random()*.32,.12+Math.random()*.18,k%2?"#b9b2a6":"#8d8880");
  noise(0,.25,1300,.35,"bandpass");}
 function quad(j,x0,x1,v0,v1,fill,stroke){poly([P(cell(j,x0,v0)),P(cell(j,x1,v0)),P(cell(j,x1,v1)),P(cell(j,x0,v1))],fill,stroke);}
 function badge(X,Y,n){const r=Math.max(9,S*.34);dot(X,Y,r,"#fff");dot(X,Y,r-2,"#d11f16");ctx.fillStyle="#fff";ctx.font=`800 ${Math.max(10,r*1.15)}px system-ui,sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(n,X,Y+.5);ctx.textAlign="start";ctx.textBaseline="alphabetic";}
 function drawSway(dt){const n=floors.length,lv=val("live");dt=Math.min(dt,.05);C.t+=dt;for(let k=0;k<4;k++)swayStep(dt/4);
+ const decks=[];
  ctx.save();if(C.shake>0){C.shake-=dt;ctx.translate((Math.random()-.5)*C.shake*22,(Math.random()-.5)*C.shake*18);}
  for(let j=C.i;j<n;j++){const f=floors[j],s=C.st_[j-C.i],R=room(j),g=j?floors[j-1]:null,base=j?shift(j-1):{x:0,y:0},live=!s.broke,torn=C.tip&&j===C.tip.i&&!!C.tip.q; // am Bruch reißt alles auseinander
   // Rückwand mit Fenstern, solange das Geschoss noch steht
-  if(live&&!torn&&!(C.tip&&j===C.tip.i&&C.tip.th>.15)&&!R.open){quad(j,R.a,R.b,0,1,"rgba(246,214,176,.55)");const m=Math.max(1,Math.floor((R.b-R.a)/3.2));for(let k=0;k<m;k++){const c=R.a+(R.b-R.a)*(k+.5)/m;quad(j,c-.55,c+.55,.34,.8,"#cfe2ec","#9fb4c2");}
-   for(const x of[R.a-.08,R.b+.08])quad(j,x-.07,x+.07,0,1,"#c99a72","#8d6a4c");}
+  if(live&&!torn&&!(C.tip&&j===C.tip.i&&C.tip.th>.15)&&!R.open){quad(j,R.a,R.b,0,1,"rgba(255,255,255,.7)");
+   for(const x of[R.a-.08,R.b+.08])quad(j,x-.07,x+.07,0,1,"#aeb3b9","#6c737b");}
   for(const it of shown(f,j,lv)){if(C.tip?!live||torn:cell(j,it.x,1)[1]-cell(j,it.x,0)[1]<1.25)continue;const q=cell(j,it.x,0);ctx.save();if(C.tip){const X=px(q[0]),Y=py(q[1]);ctx.translate(X,Y);ctx.rotate(C.tip.th*C.tip.dir);ctx.translate(-X,-Y);}
-   props(it.type,q[0],q[1],it.seed);const who=PEOPLE[it.type]||0;for(let m=0;m<who;m++){const dx=who>1?(m?.55:-.55):0,sm=it.type==="kids"&&m?.75:1;ctx.save();ctx.translate(px(q[0]+dx),py(q[1]+.66*sm));scared(S*sm,it.seed+m*3+1,C.t);ctx.restore();}ctx.restore();}
+   toned("fig",()=>{props(it.type,q[0],q[1],it.seed);const who=PEOPLE[it.type]||0;for(let m=0;m<who;m++){const dx=who>1?(m?.55:-.55):0,sm=it.type==="kids"&&m?.75:1;ctx.save();ctx.translate(px(q[0]+dx),py(q[1]+.66*sm));scared(S*sm,it.seed+m*3+1,C.t);ctx.restore();}});ctx.restore();}
   for(const e of f.el){if(e.hang)continue;
    if(C.tip&&j===C.tip.i&&(torn||e===C.tip.gone||(e.t==="col"&&Math.abs(e.x-C.tip.x)>.1&&Math.hypot(cell(j,e.x,1)[0]-e.x,cell(j,e.x,1)[1]-j*H)>H*1.02))){ // übrig bleiben geknickte Stümpfe
-     if(e.t!=="brace"){const d=C.tip.dir,X=px(e.x),Y=py(j*H+.15),c=e===C.tip.gone?"#c33":mt(e).cs;ctx.lineCap="round";ln(X,Y,X+d*S*.15,Y-S*.8,c,.22*S*(e.k||1));ln(X+d*S*.15,Y-S*.8,X+d*S*(e===C.tip.gone?1:.5),Y-S*(e===C.tip.gone?.7:1.25),c,.18*S);ctx.lineCap="butt";}continue;}
-   if(e.t==="col"){const a=cell(j,e.x,0),b=cell(j,e.x,1),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),L=H-.3,pts=[a];
+     if(solid(e)){const d=C.tip.dir,X=px(e.x),Y=py(j*H+.15),c=e===C.tip.gone?"#c33":ucol(elU(f,e)[0],"#8d949b");ctx.lineCap="round";ln(X,Y,X+d*S*.15,Y-S*.8,c,.22*S*(e.k||1));ln(X+d*S*.15,Y-S*.8,X+d*S*(e===C.tip.gone?1:.5),Y-S*(e===C.tip.gone?.7:1.25),c,.18*S);ctx.lineCap="butt";}continue;}
+   if(e.t==="col"){const a=cell(j,e.x,0),b=cell(j,hx(e),1),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),L=Math.hypot(hx(e)-e.x,H)-.3,pts=[a];
      if(d<L-.05&&!(C.tip&&C.tip.hit<0&&(j>C.tip.i||Math.abs(e.x-C.tip.x)<.1))){const h=Math.sqrt(L*L-d*d)/2;let nx=-dy/(d||1),ny=dx/(d||1);if(nx*(C.vert?(e.x<C.xb?-1:1):C.dir)<0){nx=-nx;ny=-ny;}pts.push([a[0]+dx/2+nx*h,Math.max(a[1]+.12,a[1]+dy/2+ny*h)]);}pts.push(b);
-     for(let k=1;k<pts.length;k++){const u=P(pts[k-1]),v=P(pts[k]);ctx.lineCap="round";ln(u[0],u[1],v[0],v[1],e.broken?"#c33":mt(e).cs,.22*S*(e.k||1));ctx.lineCap="butt";}
-     if(s.p<.05){const u=P(a),v=P(b);dot(u[0],u[1],.11*S,"#fff");dot(v[0],v[1],.11*S,"#fff");}
-     else if(pts.length===3){const k=P(pts[1]);dot(k[0],k[1],.1*S,"#8d8880");}}
-   else if(e.t==="wall"){if(live&&!torn&&!(C.tip&&j===C.tip.i&&C.tip.th>.15))quad(j,e.x-ww(e)/2,e.x+ww(e)/2,0,1,mt(e).wall,"#333a42");}
-   else if(e.t==="brace"){const u=P(cell(j,e.x-.9,0)),v=P(cell(j,e.x+.9,1)),a=P(cell(j,e.x+.9,0)),b=P(cell(j,e.x-.9,1));ln(u[0],u[1],v[0],v[1],"#b3542e",.08*S);if(live)ln(a[0],a[1],b[0],b[1],"#b3542e",.08*S);}}
+     for(let k=1;k<pts.length;k++){const u=P(pts[k-1]),v=P(pts[k]);ctx.lineCap="round";ln(u[0],u[1],v[0],v[1],e.broken?"#c33":ucol(elU(f,e)[1],"#8d949b"),.22*S*(e.k||1));ctx.lineCap="butt";}
+     if(s.p>=.05&&pts.length===3){const k=P(pts[1]);dot(k[0],k[1],.1*S,"#8d8880");}}
+   else if(e.t==="wall"){if(live&&!torn&&!(C.tip&&j===C.tip.i&&C.tip.th>.15))quad(j,e.x-ww(e)/2,e.x+ww(e)/2,0,1,ucol(elU(f,e)[0],"#bcc0c4"),"#333a42");}
+   else if(e.t==="strut"){if(e.up===1&&live){const q=rodPts(j,e),u=P(cell(j,q.x1,0)),v=P(cell(j,q.x2,1));ln(u[0],u[1],v[0],v[1],"#7f868d",.12*S);}}
+   else if(e.t==="brace"&&strut(f,e)){const k=strut(f,e),u=P(cell(j,k.foot,0)),v=P(cell(j,k.tip,1));ln(u[0],u[1],v[0],v[1],"#7f868d",.14*S);}
+   else if(e.t==="brace"){const u=P(cell(j,e.x-.9,0)),v=P(cell(j,e.x+.9,1)),a=P(cell(j,e.x+.9,0)),b=P(cell(j,e.x-.9,1));ln(u[0],u[1],v[0],v[1],ucol(f.lat||0,"#7f868d"),.1*S);if(live)ln(a[0],a[1],b[0],b[1],ucol(f.lat||0,"#7f868d"),.1*S);}}
   // Bruchstücke dieses Geschosses
   for(const d of C.deb){if(d.j!==j)continue;const wx=d.x+base.x,on=!j||(wx>g.l+base.x&&wx<g.r+base.x),rest=on?d.rest:.12-floorY(j,d.x);
    if(d.y>rest||d.vy>0){d.vy-=9.81*dt;d.y+=d.vy*dt;d.x+=d.vx*dt;d.a+=d.va*dt;if(d.y<=rest){d.y=rest;d.vy=d.vy<-2?-d.vy*.15:0;d.vx*=.3;d.va=0;d.a=Math.round(d.a/Math.PI)*Math.PI+(d.h>d.w?Math.PI/2:0)+(Math.random()-.5)*.4;}}
    ctx.save();ctx.translate(px(d.x+base.x),py(d.y+floorY(j,d.x)));ctx.rotate(-d.a);ctx.fillStyle=d.col;ctx.strokeStyle="#333a42";ctx.lineWidth=1;ctx.fillRect(-d.w*S/2,-d.h*S/2,d.w*S,d.h*S);ctx.strokeRect(-d.w*S/2,-d.h*S/2,d.w*S,d.h*S);ctx.restore();}
+  decks.push(()=>{
   // Decke: bleibt als Scheibe ganz, bekommt beim Aufschlag Knicke und Risse
   const th=.3*(f.d||1),N=30,top=[],bot=[];for(let k=0;k<=N;k++){const x=f.l+(f.r-f.l)*k/N;top.push(P(slabEdge(j,x,th/2)));bot.push(P(slabEdge(j,x,-th/2)));}
-  poly([...top,...bot.slice().reverse()],mt(f).slab,"#333a42");
+  poly([...top,...bot.slice().reverse()],slabPaint(f,top[0],top[N]),"#333a42");
   if(s.hit>=0&&C.t-s.hit>.1)for(const k of[6,18]){const a=top[k],b=bot[k+1];ln(a[0],a[1],(a[0]+b[0])/2+.12*S,(a[1]+b[1])/2,"#2b2f35",1.5);ln((a[0]+b[0])/2+.12*S,(a[1]+b[1])/2,b[0],b[1],"#2b2f35",1.5);}
-  if(j===n-1&&pack>.1)for(let x=f.l+.25;x<f.r;x+=.45){const r=Math.min(.42,pack*.4)*.45,Q=P(slabEdge(j,x,th/2+r*.8));dot(Q[0],Q[1],r*S,"#f4f8fc");}}
+  if(j===n-1&&pack>.1)for(let x=f.l+.25;x<f.r;x+=.45){const r=Math.min(.42,pack*.4)*.45,Q=P(slabEdge(j,x,th/2+r*.8));dot(Q[0],Q[1],r*S,"#f4f8fc");}});}
+ decks.forEach(d=>d());
  shards(dt);
  // Nummern zuletzt, damit die Reihenfolge lesbar bleibt
  for(let j=C.i;j<n;j++){const f=floors[j],s=C.st_[j-C.i];for(const e of f.el)if(e.nr){const q=P(cell(j,e.x,.5));badge(q[0],q[1],e.nr);}
   if(C.vert&&s.t>=0){const q=P(slabPt(j,clamp(C.xb,f.l+.3,f.r-.3)));badge(q[0],q[1],s.nr);}}
  ctx.restore();ctx.lineCap="butt";
- if(C.t>C.end)survivors();}
+}
 function collapse(i,why,dir=0,tip=0,broken=null){if(probe){probe.fail=true;return;}
  // ein hohes Haus mit steifen Geschossen über der Bruchstelle kippt als Ganzes um
  if(!tip&&dir&&floors.length>=4&&i<=1&&floors.slice(i+1).every(braced))tip=dir;
@@ -332,7 +489,7 @@ function survivors(){const n=C.fl.length;
  for(const p of C.people){const X=px(p.x),Y=py(p.y),on=talk&&p.i===who,d=p.d;
   lying(X,Y,s,d,p.i,on?.55+Math.sin(C.t*8)*.3:0);
   poly([[X+d*s*.15,Y+s*.08],[X+d*s*1.02,Y-s*.24],[X+d*s*1.2,Y+s*.14],[X+d*s*.28,Y+s*.38]],"#8d9298","#3c434a",1.2);}
- if(talk){const p=C.people[who],X=px(p.x)-p.d*s*.68*HURT[who].k,Y=py(p.y),word=HURT[who].word;ctx.font=`800 ${Math.max(11,s*.45)}px system-ui,sans-serif`;const tw=ctx.measureText(word).width+12,h=Math.max(17,s*.65),by=Y-s*1.3;box(X-tw/2,by,tw,h,8,"#fff");ctx.fillStyle="#1c232b";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(word,X,by+h/2);ctx.textAlign="start";ctx.textBaseline="alphabetic";}}
+ if(false&&talk){const p=C.people[who],X=px(p.x)-p.d*s*.68*HURT[who].k,Y=py(p.y),word=HURT[who].word;ctx.font=`800 ${Math.max(11,s*.45)}px system-ui,sans-serif`;const tw=ctx.measureText(word).width+12,h=Math.max(17,s*.65),by=Y-s*1.3;box(X-tw/2,by,tw,h,8,"#fff");ctx.fillStyle="#1c232b";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(word,X,by+h/2);ctx.textAlign="start";ctx.textBaseline="alphabetic";}}
 function burst(x,y,n){for(let i=0;i<n;i++)dust.push({x:x+(Math.random()-.5)*3,y:y+Math.random()*.6,vx:(Math.random()-.5)*2,vy:Math.random(),r:.15+Math.random()*.4,l:.8});}
 // ---------- Ton ----------
 let ac,nb,windG,rumG;
@@ -345,25 +502,45 @@ function chime(){if(!ac||muted)return;[523,659,784,1047].forEach((f,i)=>{const t
 // ---------- Zeichnen ----------
 let S=20,OX=0,GY=0,CW=0,CH=0;
 function size(){const r=cv.parentNode.getBoundingClientRect(),d=window.devicePixelRatio||1;CW=r.width;CH=r.height;cv.width=CW*d;cv.height=CH*d;ctx.setTransform(d,0,0,d,0,0);}
-function view(){const need=Math.max(4,floors.length+1.7)*H;S=Math.min(CW/(WW+.5),(CH-22)/need);S=Math.min(CW/(CW<600?21:WW),(CH-22)/need);OX=(CW-WW*S)/2;GY=CH-Math.max(34,S*2.1);S=Math.min(S,(GY-20)/need);OX=(CW-WW*S)/2;}
+let zoomOut=0; // 0 = passend, bis 1 weiter weg, bis -1 näher heran
+function fit(n){const need=Math.max(4,n+1.7)*H;let s=Math.min(CW/(CW<600?21:WW),(CH-22)/need);return Math.min(s,(CH-Math.max(86,s*2.5)-20)/need);}
+function view(){if(typeof drag!=="undefined"&&drag&&S)return; /* beim Ziehen steht das Bild still */
+ const free=CW-(CW<600?172:242),a=Math.min(fit(floors.length),free/(CW<600?14:21)),n=floors.length,
+  l=n?Math.min(...floors.map(f=>f.l)):7,r=n?Math.max(...floors.map(f=>f.r)):19,
+  far=Math.min(a*.55,fit(MAXF)),near=Math.max(a*1.25,Math.min(a*2,free/(r-l+1.5),(CH-40)/(n*H+1.2)));
+ // das ganze Haus samt Anzeigen bleibt links vom Menü, auch beim Zoomen
+ const padL=CW<600?8:128,padR=CW<600?4:14,wid=r-l+1.8,sMax=Math.max(4,(free-padL-padR)/wid);
+ S=Math.min(sMax,zoomOut>0?a*Math.pow(far/a,zoomOut):a*Math.pow(near/a,-zoomOut));GY=CH-Math.max(86,S*2.5);
+ const mid=WW/2+((l+r)/2-WW/2)*Math.max(0,-zoomOut);OX=clamp(free/2-mid*S,padL-(l-.9)*S,free-padR-(r+.9)*S);} /* das Haus steht neben der rechten Spalte */
+function setZoom(v){zoomOut=clamp(v,-1,1);$("zoom").value=Math.round(50-zoomOut*50);}
 const px=x=>OX+x*S,py=y=>GY-y*S;
 const rnd=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s);};
+// Decken: stufenloser Verlauf von Grün (wenig beansprucht) bis Rot (überlastet), Stelle für Stelle
+const UC=[[0,[76,165,88]],[.4,[130,188,70]],[.65,[244,198,36]],[.82,[242,138,8]],[1,[222,34,26]]];
+let showU=true;
+function ucol(u,grey){if(!showU&&!run&&grey)return grey;if(u>=1)u=1;let i=1;while(i<UC.length-1&&UC[i][0]<u)i++;const[a,c]=UC[i-1],[b,d]=UC[i],t=clamp((u-a)/(b-a),0,1);return`rgb(${c.map((v,k)=>Math.round(v+(d[k]-v)*t)).join(",")})`;}
+function slabPaint(f,a,b){const s=f.s;if(!showU)return"#cdd0d3";if(!s)return mt(f).slab;if(s.fail)return ucol(1);
+ const g=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);s.X.forEach((x,i)=>g.addColorStop(clamp((x-f.l)/(f.r-f.l||1),0,1),ucol(s.U[i])));return g;}
+// Beanspruchung eines Bauteils unten, in der Mitte, oben: Druck gleichmäßig, Rahmenecken und Wände zusätzlich Biegung aus Wind und Beben
+function elU(f,e){if(e.t==="strut"){const u=Math.max(f.lat||0,Math.abs(e.N||0)/NCAP.col);return[u,u,u];}if(strut(f,e)){const u=Math.max(f.lat||0,Math.abs(e.N||0)/NCAP.col);return[u,u,u];}const n=e.t==="brace"?0:Math.abs(e.N||0)/capOf(e),l=f.lat||0;if(e.t==="brace")return[l,l,l];if(e.t==="wall")return[Math.max(n,l),Math.max(n,l*.75),Math.max(n,l*.5)];
+ if(tilted(e))return[Math.max(n,l),Math.max(n,l),Math.max(n,l)];if(e.fb||e.ft){const a=Math.max(n,e.fb?l:0),m=Math.max(n,l*.3),z=Math.max(n,e.ft?l:0);return[a,m,z];}
+ return e.rigid?[Math.max(n,l),Math.max(n,l*.3),Math.max(n,l)]:[n,n,n];}
+function elPaint(f,e,a,b){const u=elU(f,e);if(!showU&&!run)return e.t==="wall"?"#bcc0c4":"#8d949b";if(u[0]===u[1]&&u[1]===u[2]||Math.hypot(b[0]-a[0],b[1]-a[1])<1)return ucol(u[0]);const g=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);u.forEach((v,i)=>g.addColorStop(i/2,ucol(v)));return g;}
+const EDGE="#2b333d";
 const heat=u=>u>.85?"#e0241b":u>.6?"#f08a00":null;
 function ln(x1,y1,x2,y2,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function poly(p,fill,stroke,w=1){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();}}
 const off=j=>dyn&&j>=0?dyn.u[j]*Math.min(7,45/floors.length):0; // Verschiebung überhöht dargestellt, ohne Deckelung: nach oben nimmt sie weiter zu
+const SAG=2*WSCALE; // gezeichnet zweifach überhöht
 // Durchbiegung überhöht; die Stützen nehmen die Verformung der Decke darunter mit nach oben
-function sag(){floors.forEach((f,j)=>{if(!f.s||!f.s.X){f.D=null;return;}const{X,w}=f.s,below=floors[j-1];
- const sup=f.el.filter(e=>e.t!=="brace"&&!e.broken&&!e.hang).map(e=>[e.x,defl(below,e.x)]).sort((a,b)=>a[0]-b[0]);
- const base=x=>{if(!sup.length)return 0;if(x<=sup[0][0])return sup[0][1];for(let i=1;i<sup.length;i++)if(x<=sup[i][0]){const[a,va]=sup[i-1],[c,vc]=sup[i];return va+(vc-va)*(x-a)/(c-a||1);}return sup[sup.length-1][1];};
- const am=Math.max(1e-9,...w.map(v=>Math.abs(v*3))),k=am<1.4?1:(1.4+1.1*(1-Math.exp(-(am-1.4)/3)))/am; // ganze Biegelinie maßstäblich stauchen: Form bleibt, kein Anschlag
-   f.D={X,v:X.map((x,i)=>w[i]*3*k+base(x))};});}
+function sag(){floors.forEach(f=>{if(!f.s||!f.s.X){f.D=null;return;}const{X,w}=f.s;
+ const c=d=>{const a=Math.abs(d);return a<1.4?d:Math.sign(d)*(1.4+1.1*(1-Math.exp(-(a-1.4)/3)));};
+ f.D={X,v:w.map(v=>c(v*SAG))};});}
 const defl=(f,x)=>{if(!f||!f.D)return 0;const{X,v}=f.D;let i=0;while(i<X.length-2&&X[i+1]<x)i++;const t=clamp((x-X[i])/(X[i+1]-X[i]),0,1);return v[i]*(1-t)+v[i+1]*t;};
 const CLOTH=["#5f7480","#8a7a6d","#7c8c7e","#a07c6a"],SKIN="#efc9a8",WOOD="#b79a7c",DARK="#6d5a4a";
 function box(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(r,w/2,h/2));ctx.fill();}
 function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
-function face(X,Y,s,hair){dot(X,Y,s*.23,SKIN);ctx.fillStyle=hair;ctx.beginPath();ctx.arc(X,Y-s*.03,s*.24,Math.PI*1.02,Math.PI*1.98);ctx.fill();
- if(s>13){dot(X-s*.075,Y+s*.02,s*.025,"#3b2f28");dot(X+s*.075,Y+s*.02,s*.025,"#3b2f28");ctx.strokeStyle="#3b2f28";ctx.lineWidth=Math.max(1,s*.025);ctx.beginPath();ctx.arc(X,Y+s*.05,s*.09,.45,Math.PI-.45);ctx.stroke();}}
+function face(X,Y,s,hair){dot(X,Y,s*.2,SKIN);ctx.fillStyle=hair;ctx.beginPath();ctx.arc(X-s*.02,Y-s*.02,s*.205,Math.PI*.8,Math.PI*1.85);ctx.fill();}
 const HAIR=["#5a4033","#2f2a28","#c9a35e","#8d4a2c","#b9b6b0"],TOP=["#5f7480","#a06a5c","#6f8a6a","#b08d4f","#7a6f93","#4f7f86"];
 const SC={sofa:2.3,bed:2.3,chair:1.35,kids:2,desk:1.6,dine:2.5,walk:.8,shelf:.9,plant:.7},QUEUE=["sofa","dine","bed","kids","desk","chair","shelf","walk","plant"];
 // sitzende oder stehende Figur; hip = Hüfte, d = Blickrichtung
@@ -378,7 +555,7 @@ function scene(type,x,y,i,t){const s=S,X=px(x),Y=py(y),c=TOP[i%6],hair=HAIR[i%5]
  if(type==="bed"){box(X-s*1.1,Y-s*.95,s*.14,s*.95,s*.05,DARK);box(X+s*.98,Y-s*.6,s*.12,s*.6,s*.05,DARK);box(X-s,Y-s*.42,s*2,s*.22,s*.08,"#f3eee6");box(X-s*.95,Y-s*.56,s*.45,s*.2,s*.1,"#fff");
    const br=Math.sin(t*1.8+i)*s*.03;dot(X-s*.66,Y-s*.66,s*.2,SKIN);ctx.fillStyle=hair;ctx.beginPath();ctx.arc(X-s*.7,Y-s*.7,s*.21,Math.PI*.6,Math.PI*1.75);ctx.fill();
    ln(X-s*.72,Y-s*.66,X-s*.64,Y-s*.66,"#3b2f28",Math.max(1,s*.03));box(X-s*.45,Y-s*.68-br,s*1.42,s*.34+br,s*.15,c);
-   if(s>13){ctx.fillStyle="#3d5468";ctx.font=`800 ${Math.max(9,s*.3)}px system-ui,sans-serif`;const u=(t*.6+i*.3)%1;ctx.fillText("z",X-s*.45+u*s*.3,Y-s*(.95+u*.5));ctx.fillText("Z",X-s*.25+u*s*.3,Y-s*(1.2+u*.5));}return;}
+   return;}
  if(type==="chair"){box(X-s*.55,Y-s*1.2,s*.3,s*1,s*.12,"#a0705c");sitter(X-s*.12,Y,s,1,i,.42,.45);box(X-s*.5,Y-s*.45,s*.75,s*.35,s*.1,"#b8836c");box(X-s*.3,Y-s*.68,s*.5,s*.14,s*.06,"#a0705c");
    poly([[X+s*.18,Y-s*.95],[X+s*.42,Y-s*.82],[X+s*.66,Y-s*.95],[X+s*.66,Y-s*.68],[X+s*.42,Y-s*.56],[X+s*.18,Y-s*.68]],"#fffdf6","#5a4033",1.2);ln(X+s*.42,Y-s*.82,X+s*.42,Y-s*.56,"#5a4033",1);return;}
  if(type==="kids"){const hop=Math.abs(Math.sin(t*4+i))*s*.18;sitter(X-s*.65,Y,s,1,i+1,.55,.2,.7);
@@ -403,7 +580,7 @@ function scene(type,x,y,i,t){const s=S,X=px(x),Y=py(y),c=TOP[i%6],hair=HAIR[i%5]
 function room(j){const f=floors[j];return{a:f.a,b:f.b,open:f.b-f.a<1.2};}
 function sync(fl=floors){fl.forEach((f,j)=>{const rs=[f,fl[j+1]].filter(g=>g&&g.b-g.a>=1.2);if(rs.length){f.l=Math.min(...rs.map(g=>g.a));f.r=Math.max(...rs.map(g=>g.b));}});return fl;}
 // Szenen auf alle freien Felder verteilen; mit wachsender Nutzlast füllen sie sich in bunter Reihenfolge
-function layout(f,j){const block=f.el.filter(e=>e.t!=="brace").map(e=>[e.x,e.t==="wall"?ww(e)/2+.15:.14]).sort((a,b)=>a[0]-b[0]);
+function layout(f,j){const block=[]; // Tragelemente liegen im Hintergrund, die Nutzung steht davor
  const R=room(j),seg=[];if(R.open)return[];let a=R.a+.15;for(const[x,d]of block){const e=Math.min(x-d,R.b-.15);if(e-a>.7)seg.push([a,e]);a=Math.max(a,x+d);}if(R.b-.15-a>.7)seg.push([a,R.b-.15]);
  const out=[];let q=(j*4)%QUEUE.length;
  for(const[u,v]of seg){const items=[];let used=0;
@@ -424,7 +601,7 @@ function furniture(x,y,k){const s=S,X=px(x),Y=py(y);
 let flakes=Array.from({length:260},(_,i)=>({x:rnd(i),y:rnd(i+500),s:rnd(i+900)})),leaves=Array.from({length:46},(_,i)=>({x:rnd(i+40),y:rnd(i+77),s:rnd(i+13)}));
 // ---------- Schneepaket, Schneemänner, Schneeballschlacht, Hund ----------
 let pack=.6,dog={x:4,dir:1,tx:5,wait:0};
-const snowFill=(y0,y1)=>{const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#d5e3ee");return g;};
+const snowFill=(y0,y1)=>{const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e1e5ea");return g;};
 // ein dickes, glattes Paket mit runden Kanten; base = Punkte der Deckenoberseite in Bildschirmkoordinaten
 function snowPack(base,h){if(h<2)return;const a=base[0],z=base[base.length-1],e=Math.max(4,S*.22),r=Math.min(h*.7,S*1.1),
   top=base.map(([x,y])=>[x,y-h]).filter(([x])=>x>a[0]+r&&x<z[0]-r);
@@ -455,8 +632,8 @@ function drawDog(t,dt){const wind=ev("wind"),g=floors[0],storm=wind>.6&&!dead;
 // ---------- Orkan: ab etwa 60 % Wind reißt er alles um ----------
 const storm=()=>clamp((ev("wind")-.6)/.4,0,1);
 let trees=[{x:1.7,k:.88,need:1.9,ph:2.1,shape:"breit",root:true},{x:23.1,k:1.12,need:1.2,ph:0,shape:"hoch"},{x:25.2,k:.68,need:2.8,ph:4,shape:"schief"}].map(o=>({...o,hit:0,fall:0})),blown=[0,0],flown=0,debris=Array.from({length:22},(_,i)=>({x:rnd(i+3),y:rnd(i+31),s:rnd(i+61),a:0,k:i%6})),whG,whF,roarG;
-let wreck=false;
-function calm(){wreck=false;gust=0;trees.forEach(t=>{t.hit=0;t.fall=0;t.bare=0;t.emit=0;t.limb=.5;t.n=0;});shed=[];limbs=[];blown=[0,0];flown=0;}
+let wreck=false,qdmg=0; // qdmg: aufsummierte Bebenschäden an den Nachbarn
+function calm(){wreck=false;gust=0;qdmg=0;trees.forEach(t=>{t.hit=0;t.fall=0;t.bare=0;t.emit=0;t.limb=.5;t.n=0;});shed=[];limbs=[];blown=[0,0];flown=0;}
 // Baumkronen: je Baum eigene Form und Farbe; Krone 2/3 der Höhe, Stamm 1/3
 const CROWN={breit:{c:["#4e8a3a","#5f9c45","#437a33"],b:[[-1.15,.55,.75],[1.2,.45,.8],[-.75,-.35,.95],[.85,-.5,.9],[0,.55,1.15],[-.25,-1.05,.8],[.45,-1.25,.6],[1.55,-.05,.45],[-1.6,.05,.4]]},
  hoch:{c:["#3f7a45","#4d8b4c","#356a3b"],b:[[-.45,1.0,.8],[.5,.95,.75],[0,.35,1.15],[-.5,-.35,.85],[.45,-.5,.9],[0,-1.1,.8],[.1,-1.7,.45],[-.95,.45,.45],[1.0,.3,.45]]},
@@ -543,9 +720,9 @@ function flyingStuff(t,dt){const o=storm();if(o<=0)return;const n=wreck?Math.cei
   else{poly([[-q*.3,-q*.3],[q*.3,-q*.3],[q*.22,q*.35],[-q*.22,q*.35]],"#7d868d","#3c434a",1);}
   ctx.restore();}
  // Regen- und Böenstreifen quer über das Bild
- for(let i=0;i<Math.round(o*150);i++){const y=rnd(i+200)*GY,x=((t*(1.3+rnd(i)*1.2)+rnd(i+300))%1.4-.2)*CW,l=30+rnd(i+9)*70*o;streak(x,y,x+l,y+l*.12,`rgba(225,235,245,${.2+rnd(i+4)*.4})`,1.2,i,t);}
+ for(let i=0;i<Math.round(o*150);i++){const y=rnd(i+200)*GY,x=((t*(1.3+rnd(i)*1.2)+rnd(i+300))%1.4-.2)*CW,l=30+rnd(i+9)*70*o;streak(x,y,x+l,y+l*.12,`rgba(120,132,146,${.2+rnd(i+4)*.4})`,1.2,i,t);}
 }
-function howl(t){const o=muted?0:storm(),lvl=run?1:dead?.25:.6;if(!ac)return;
+function howl(t){const o=muted?0:storm(),lvl=run?1:dead?.25:0;if(!ac)return;
  if(!whG){const make=(type,f,q)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.value=0;s.connect(b).connect(g).connect(ac.destination);s.start(ac.currentTime,Math.random());return[g,b];};
   whG=[make("bandpass",900,28),make("bandpass",1500,35)];roarG=make("lowpass",380,1)[0];}
  const gust=.65+.35*Math.sin(t*1.7)*Math.sin(t*.63+1);
@@ -553,7 +730,7 @@ function howl(t){const o=muted?0:storm(),lvl=run?1:dead?.25:.6;if(!ac)return;
  roarG.gain.setTargetAtTime(o*lvl*.9*gust,ac.currentTime,.15);}
 // Grobes Maß für den ökologischen Fußabdruck je Meter Geschoss (Holz zählt wenig, Stahl viel)
 const DIRT={holz:.1,beton:1,stahl:1.5};let smog=0,sunny=0;
-function footprint(){let e=0,L=0;for(const f of floors){L+=f.r-f.l;e+=(f.r-f.l)*(f.d||1)*COST.slab*DIRT[f.m||"beton"];for(const o of f.el)e+=(o.t==="wall"?COST.wall*ww(o):o.t==="col"?COST.col*(o.k||1):COST[o.t])*DIRT[o.m||"beton"]+(o.rigid?COST.rigid*DIRT[o.m||"beton"]:0);}return e/Math.max(1,L);}
+function footprint(){let e=0,L=0;for(const f of floors){L+=f.r-f.l;e+=(f.r-f.l)*(f.d||1)*COST.slab*DIRT[f.m||"beton"];for(const o of f.el)e+=(o.t==="wall"?COST.wall*ww(o):o.t==="col"?COST.col*(o.k||1):COST[o.t])*DIRT[o.m||"beton"]+COST.rigid*(!!o.fb+!!o.ft)*DIRT[o.m||"beton"];}return e/Math.max(1,L);}
 function sun(t){const a=sunny,x=CW*.14,y=Math.max(78,CH*.17),r=Math.max(18,Math.min(40,S*1.1));ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);
  ctx.strokeStyle="#ffc928";ctx.lineWidth=4;ctx.lineCap="round";for(let k=0;k<12;k++){const q=k*Math.PI/6+t*.25,l=r*(1.7+.15*Math.sin(t*3+k));ctx.beginPath();ctx.moveTo(Math.cos(q)*r*1.3,Math.sin(q)*r*1.3);ctx.lineTo(Math.cos(q)*l,Math.sin(q)*l);ctx.stroke();}
  dot(0,0,r,"#ffdc4a");for(const d of[-1,1])dot(d*r*.32,-r*.18,r*.09,"#6b4b00");ctx.strokeStyle="#6b4b00";ctx.lineWidth=Math.max(2,r*.09);ctx.beginPath();ctx.arc(0,r*.08,r*.5,.18*Math.PI,.82*Math.PI);ctx.stroke();ctx.restore();ctx.lineCap="butt";}
@@ -567,12 +744,21 @@ function clouds(t){const w=ev("wind"),a=clamp((w-.3)/.5,0,1);if(a<=0)return;cons
  for(let k=0;k<11;k++){const r=(34+rnd(k+71)*46)*(.7+a*.5),x=((rnd(k+72)*span+t*(25+w*w*260)*(.6+rnd(k+73)*.8))%span)-CW*.25,y=CH*(.03+rnd(k+74)*.3);
   ctx.fillStyle=`rgba(${70+k*4},${80+k*4},${96+k*3},${a*(.45+rnd(k+75)*.3)})`;ctx.beginPath();
   for(const[dx,dy,q]of[[0,0,1],[1.05,.18,.72],[-1.05,.22,.68],[.35,-.42,.78],[-.45,-.3,.62],[1.9,.34,.42],[-1.85,.38,.4]]){ctx.moveTo(x+(dx+q)*r,y+dy*r);ctx.ellipse(x+dx*r,y+dy*r,q*r*1.15,q*r*.62,0,0,7);}ctx.fill();}}
+// Erdbebenschaden an einem Nachbarhaus: es neigt sich, reißt, verliert Teile und sackt teils zusammen
+function hurt(x,w,h,k){const d=clamp((qdmg-.25-rnd(k+91)*2.2)/1.3,0,1),fallen=rnd(k+92)>.72,H1=fallen?h*(1-.55*d*d):h;ctx.save();
+ if(d){const side=rnd(k+93)>.5?1:-1,a=side*d*(fallen?.05:.03+rnd(k+94)*.08),X=px(x+(side>0?w:0)),Y=py(0);ctx.translate(X,Y);ctx.rotate(a);ctx.translate(-X,-Y);}
+ return{h:H1,d,end(){if(d)toned("fig",()=>{ // Risse von oben nach unten, deutlicher als die blasse Kulisse
+   ctx.strokeStyle="rgba(35,42,52,.75)";ctx.lineWidth=Math.max(1,S*.09);for(let c=0;c<3;c++){let X=x+w*(.2+.3*c),Y=H1;ctx.beginPath();ctx.moveTo(px(X),py(Y));const n=Math.ceil(d*7*(.5+rnd(k+c)));for(let i=1;i<=n;i++){X+=(rnd(k+c*9+i)-.5)*.9;Y-=H1/9;if(Y<0)break;ctx.lineTo(px(X),py(Y));}ctx.stroke();}});
+  ctx.restore();if(!d)return;const t=qdmg-.25-rnd(k+91)*2.2;const was=tone;tone="env";
+  for(let i=0;i<8;i++){const u=Math.max(0,t-i*.16);if(!u)continue;const s0=rnd(k+i*5+60),Y=Math.max(.15+s0*.3,h*(.7+.3*rnd(k+i+61))-u*u*9),X=x+w*s0+(s0-.5)*Math.min(u,1.4)*3;
+   ctx.save();ctx.translate(px(X),py(Y));ctx.rotate(Y>.5?u*5*(s0-.5):s0*3);box(-.3*S,-.18*S,.6*S,.36*S,1,"rgba(110,118,130,.85)");ctx.restore();}
+  for(let i=0;i<7;i++){const X=x+w*(i/6)+(rnd(k+i+70)-.5),r=d*(.3+rnd(k+i+71)*.7)*(fallen?1.6:.8);poly([[px(X-r),py(0)],[px(X),py(r*.9)],[px(X+r),py(0)]],"rgba(125,132,142,.9)");}tone=was;}};}
 function city(){const lo=-OX/S-8,hi=(CW-OX)/S+8,snow=pack>.3;
  const win=(x,w,y0,y1,c,k)=>{if(S<7)return;let n=0;for(let X=x+.55;X<x+w-.8;X+=1.2)for(let y=y0;y<y1-1;y+=1.7){n++;ctx.fillStyle=gust>.8+rnd(k*31+n)*7?"rgba(35,40,50,.75)":c;ctx.fillRect(px(X),py(y+.8),S*.55,S*.8);}};
- for(let k=Math.floor(lo/4.4);k*4.4<hi;k++){const x=k*4.4+rnd(k+11)*1.2,w=2.8+rnd(k+12)*1.8,h=5+rnd(k+13)*rnd(k+14)*19;if(freeZone(x,x+w))continue;
+ for(let k=Math.floor(lo/4.4);k*4.4<hi;k++){const x=k*4.4+rnd(k+11)*1.2,w=2.8+rnd(k+12)*1.8,h0=5+rnd(k+13)*rnd(k+14)*19;if(freeZone(x,x+w))continue;const Q=hurt(x,w,h0,k),h=Q.h;
   ctx.fillStyle=`rgba(88,112,140,${.2+rnd(k+15)*.12})`;ctx.fillRect(px(x),py(h),w*S,h*S+4);
   if(rnd(k+16)>.8&&!flying(x+w*.45,h+.7,1.4+rnd(k+17)*2,6,3,7,()=>box(-w*.15*S,-.7*S,w*.3*S,1.4*S,1,"rgba(88,112,140,.45)")))ctx.fillRect(px(x+w*.3),py(h+1.4),w*.3*S,1.4*S);
-  win(x,w,1,h,"rgba(255,255,255,.3)",k);}
+  win(x,w,1,h,"rgba(255,255,255,.3)",k);Q.end();}
  // Kirchturm: im Orkan reißt die Spitze ab, Dachplatten und Zeiger fliegen
  for(const x of[-17,61]){if(x<lo||x>hi)continue;const roof="rgba(122,92,84,.8)",m=x+1.5,hit=gust>1.6;
   ctx.fillStyle="rgba(96,106,122,.6)";ctx.fillRect(px(x),py(16),3*S,16*S);
@@ -588,7 +774,7 @@ function city(){const lo=-OX/S-8,hi=(CW-OX)/S+8,snow=pack>.3;
   ln(px(x-4),py(27),px(x+13),py(27),c,w);ln(px(x),py(30),px(x+11),py(27),c,1);ln(px(x),py(30),px(x-4),py(27),c,1);ln(px(x+10),py(27),px(x+10),py(21),"rgba(40,50,60,.6)",1);box(px(x-4),py(27),2*S,1.2*S,1,c);ctx.restore();}
  const WALL=["#e4d3bd","#d9c2b0","#cfd6cf","#e8e0cf","#c9d0da"],ROOF=["#a8624c","#8f5648","#6d7480","#b0705a"];
  ctx.save();ctx.globalAlpha=.85;
- for(let k=Math.floor(lo/7.9);k*7.9<hi;k++){const x=k*7.9+rnd(k+31)*2,w=4+rnd(k+32)*2.2,h=3+Math.floor(rnd(k+33)*3)*1.4;if(rnd(k+34)<.2||freeZone(x,x+w))continue;
+ for(let k=Math.floor(lo/7.9);k*7.9<hi;k++){const x=k*7.9+rnd(k+31)*2,w=4+rnd(k+32)*2.2,h0=3+Math.floor(rnd(k+33)*3)*1.4;if(rnd(k+34)<.2||freeZone(x,x+w))continue;const Q=hurt(x,w,h0,k+500),h=Q.h;
   const peak=h+1.3+rnd(k+35),col=snow?"#f4f8fb":ROOF[((k%4)+4)%4],t0=.7+rnd(k+36)*1.8,off=rnd(k+37)<.45&&gust>t0+1.2,
    roof=()=>poly([[-(w/2+.3)*S,0],[0,-(peak-h)*S],[(w/2+.3)*S,0]],col);
   ctx.fillStyle=WALL[((k%5)+5)%5];ctx.fillRect(px(x),py(h),w*S,h*S+4);
@@ -598,7 +784,7 @@ function city(){const lo=-OX/S-8,hi=(CW-OX)/S+8,snow=pack>.3;
   else{ctx.save();ctx.translate(px(x+w/2),py(h));roof();
    if(gust>t0){ctx.fillStyle="#3a2a22";for(let i=0;i<Math.min(7,Math.floor((gust-t0)*5));i++)ctx.fillRect((rnd(k+i*3)-.5)*w*.55*S,-(.2+rnd(k+i*7)*.55)*S,.5*S,.3*S);}ctx.restore();}
   for(let i=0;i<9;i++)flying(x+w*(.2+rnd(k+i+41)*.6),h+.6,t0+i*.22,3+rnd(k+i+42)*8,1+rnd(k+i+43)*4,4+rnd(k+i+44)*9,()=>box(-.22*S,-.12*S,.44*S,.24*S,1,col));
-  win(x,w,.9,h,"rgba(70,100,125,.55)",k+200);}
+  win(x,w,.9,h,"rgba(70,100,125,.55)",k+200);Q.end();}
  ctx.restore();}
 function woods(t){const lo=-OX/S-3,hi=(CW-OX)/S+3,w=ev("wind")*(run?1:.4),G1=["#4d8a3c","#5f9c45","#3f7a3a","#7aa343"];
  for(let k=Math.floor(lo/2.9);k*2.9<hi;k++){const x=k*2.9+rnd(k+51)*1.6;if((x>-1.5&&x<WW+1.5)||rnd(k+52)<.25)continue;
@@ -619,25 +805,25 @@ function woods(t){const lo=-OX/S-3,hi=(CW-OX)/S+3,w=ev("wind")*(run?1:.4),G1=["#
   // die Krone löst sich auf: Laub und Äste fliegen mit dem Sturm davon
   if(gust>0){for(let i=0;i<22;i++){const n=k*37+i;flying(x+(rnd(n+1)-.5)*h*.55,h*(.5+rnd(n+2)*.55),.3+rnd(k+56)*1.2+rnd(n+3)*2.6,4+rnd(n+4)*10,rnd(n+5)*4-.5,5+rnd(n+6)*11,()=>{ctx.fillStyle=pack>.9?"#cfdde2":i%3?leaf:G1[(i+k&3)];ctx.beginPath();ctx.ellipse(0,0,Math.max(2.5,S*.15),Math.max(1.2,S*.075),0,0,7);ctx.fill();});}
    for(let i=0;i<3;i++){const n=k*53+i;flying(x+(rnd(n+7)-.5)*h*.4,h*(.6+rnd(n+8)*.35),1+rnd(n+9)*2.4,3+rnd(n+10)*6,1+rnd(n+11)*3,3+rnd(n+12)*5,()=>{const l=h*.2*S;ln(-l,0,l,0,"#6b4226",Math.max(1.5,S*.11));ln(0,0,l*.6,-l*.5,"#6b4226",Math.max(1,S*.07));dot(l,0,Math.max(2,S*.14),leaf);});}}}}
-function draw(t,dt){sizeCols();
+function draw(t,dt){sizeCols();tips=[];
  {const x=footprint(),k=Math.min(1,dt*1.5);smog+=(clamp((x-4.4)/2.6,0,1)-smog)*k;sunny+=(clamp((3-x)/1.8,0,1)*(1-clamp(Math.max(ev("snow"),ev("wind"))*1.5,0,1))-sunny)*k;}
  {const want=ev("snow")*2.3;pack+=clamp(want-pack,-1.6*dt,.4*dt);}
- if(!run&&!dead)vertical(1,true);if(!dead)sag();
+ if(!run&&!dead){run=true;vertical(1,true);run=false;}if(!dead)sag();if(!run&&!dead){const a=lateral();floors.forEach((f,i)=>f.lat=a.load&&!a.loose[i]?a.ut[i]:0);} // Farben und Prozentwerte: immer unter voller Last
  view();const sn=ev("snow"),w=ev("wind"),lv=val("live"),eq=ev("quake");
- const shake=(run||(dead&&T<2.5))&&eq?eq*ramp*S*.35:0,gale=storm(),gt=run||dead?T:t,ground=eq?eq*S*(run||(dead&&T<2.5)?ramp*.85:dead?0:.22)*(Math.sin(gt*9.2)*.75+Math.sin(gt*14.7+1)*.35):0,sx=ground+gale*S*.09*Math.sin(t*37)*Math.sin(t*2.3),sy=shake*.12*Math.sin(t*43)+gale*S*.04*Math.sin(t*29);
- const g=ctx.createLinearGradient(0,0,0,CH),dk=Math.max(w,sn*.8)+gale*.45;g.addColorStop(0,`rgb(${150-dk*70},${200-dk*100},${240-dk*110})`);g.addColorStop(1,`rgb(${228-dk*50},${241-dk*55},${250-dk*50})`);ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
- if(sunny>.02){ctx.fillStyle=`rgba(255,214,110,${.2*sunny})`;ctx.fillRect(0,0,CW,CH);sun(t);}
+ const shake=(run||(dead&&T<2.5))&&eq?eq*ramp*S*.35:0,gale=storm(),gt=run||dead?T:t,ground=eq?eq*S*(run||(dead&&T<2.5)?ramp*.85:dead?0:.22)*(Math.sin(gt*9.2)*.75+Math.sin(gt*14.7+1)*.35):0,quaking=eq&&(run||(dead&&T<2.5))?ramp*(.45+.55*eq):0,sx=ground+quaking*S*.3*(Math.sin(gt*23)*.7+Math.sin(gt*37+2)*.3),sy=quaking*S*.45*(Math.sin(gt*31+1)*.65+Math.sin(gt*47)*.35); /* nur das Beben bewegt das Bild, der Wind nie */
+ const dk=Math.max(w,sn*.8)+gale*.45;ctx.fillStyle=`rgb(${247-dk*34},${247-dk*32},${246-dk*28})`;ctx.fillRect(0,0,CW,CH);
  if(wreck&&storm()>.6)gust+=dt;else if(w<.3)gust=0;
- clouds(t);
+ if(eq&&(run||(dead&&T<2.5)))qdmg+=dt*eq*ramp;
+ toned("far",()=>clouds(t));
  ctx.save();ctx.translate(sx,sy);
- city();
- // Erdreich
- ctx.fillStyle="#8a6240";ctx.fillRect(-60,GY,CW+120,CH-GY+40);ctx.fillStyle="#6f4c31";for(let i=0;i<70;i++){ctx.beginPath();ctx.arc(rnd(i)*CW,GY+8+rnd(i+9)*(CH-GY),2+rnd(i+3)*4,0,7);ctx.fill();}
- ctx.fillStyle=pack>.3?"#f4f8fb":"#5d9b47";ctx.fillRect(-60,GY-3-pack*S*.1,CW+120,4+pack*S*.1);
- if(eq&&(run||dead))for(let k=0;k<3;k++){const y=GY+10+k*11;ctx.strokeStyle="#3b2616";ctx.lineWidth=2;ctx.beginPath();for(let x=-20;x<CW+20;x+=8){const Y=y+Math.sin(x*.06-t*14+k)*eq*ramp*6;x<0?ctx.moveTo(x,Y):ctx.lineTo(x,Y);}ctx.stroke();}
+ toned("far",()=>city());
+ // Baugrund: helle Fläche mit Geländelinie und knapper Schraffur
+ ctx.fillStyle="#e8e8e5";ctx.fillRect(-60,GY,CW+120,CH-GY+40);ctx.strokeStyle="#c6c7c3";ctx.lineWidth=1;ctx.beginPath();for(let x=-40;x<CW+60;x+=14){ctx.moveTo(x,GY+11);ctx.lineTo(x+9,GY+2);}ctx.stroke();
+ ln(-60,GY,CW+60,GY,"#4a535c",1.5);if(pack>.3){ctx.fillStyle="#fff";ctx.strokeStyle="#aab3bd";ctx.fillRect(-60,GY-3-pack*S*.1,CW+120,3+pack*S*.1);ln(-60,GY-3-pack*S*.1,CW+60,GY-3-pack*S*.1,"#aab3bd",1);}
+ if(eq&&(run||dead))for(let k=0;k<3;k++){const y=GY+16+k*11;ctx.strokeStyle="#7d848c";ctx.lineWidth=1.5;ctx.beginPath();for(let x=-20;x<CW+20;x+=8){const Y=y+Math.sin(x*.06-t*14+k)*eq*ramp*6;x<0?ctx.moveTo(x,Y):ctx.lineTo(x,Y);}ctx.stroke();}
  const n=floors.length,upto=dead?gone:n;
- // ein, höchstens zwei Schneemänner
- woods(t);for(const tr of trees)drawTree(tr,t,dt,sn);fence(t);if(pack>.5)snowmanStorm(0,4.4,1,dt,t);if(pack>1.5)snowmanStorm(1,6.1,.72,dt,t);
+ toned("env",()=>{woods(t);for(const tr of trees)drawTree(tr,t,dt,sn);});
+ const decks=[];
  for(let j=0;j<upto;j++){const f=floors[j],ob=off(j-1),ot=off(j),yb=j*H,yt=(j+1)*H,top=x=>yt-defl(f,x),bot=x=>j?yb-defl(floors[j-1],x):0;
   // Hülle: unter Wind wölbt sich die Luvseite nach innen, die Leeseite wird nach außen gesogen
   const R=room(j),wp=Math.pow(ev("wind")*(run?ramp:1),2),flut=1+(wp>.3?.14*Math.sin(t*13+j*2)*wp:0),
@@ -646,66 +832,82 @@ function draw(t,dt){sizeCols();
    edge=side=>Array.from({length:9},(_,k)=>{const v=k/8,x=side?R.b:R.a;return[px(x+ob+(ot-ob)*v+bow(v)),py(yb+H*v-sink(x,v))];}),EL=edge(0),ER=edge(1),
    along=v=>Array.from({length:25},(_,k)=>{const x=R.a+(R.b-R.a)*k/24;return[px(x+ob+(ot-ob)*v+bow(v)),py(yb+H*v-sink(x,v))];}),
    at=(x,h)=>{const v=h/H;return[px(x+ob+(ot-ob)*v+bow(v)),py(yb+h-sink(x,v))];};
-  if(!R.open)poly([...EL,...along(1),...ER.slice().reverse(),...along(0).reverse()],"rgba(246,214,176,.55)");
-  for(let x=R.a+1.2;!R.open&&x<R.b-1.6;x+=2.6)poly([at(x,.9),at(x,1.6),at(x,2.3),at(x+1,2.3),at(x+1,1.6),at(x+1,.9)],"rgba(180,222,245,.55)","rgba(90,120,140,.45)");
+  // Rückwand erst ab Oberkante der Decke darunter, sonst legt sie sich als Schleier über die Decke
+  const v0=j?.14*(floors[j-1].d||1)/H:0,wall=[...along(v0),...along(1).reverse()];if(!R.open)poly(wall,"rgba(255,255,255,.7)");
   if(wp>.12&&!R.open){ctx.setLineDash([3,4]);for(const x of[R.a,R.b])ln(px(x),py(yb),px(x),py(yt),"rgba(20,35,50,.45)",1);ctx.setLineDash([]);}
+  // Tragelemente (die Decken werden danach gezeichnet und verdecken ihre Enden)
+  ctx.lineCap="butt";ctx.save();ctx.globalAlpha=run?1:.45; /* im Testlauf kräftig */ // Tragelemente halbtransparent im Hintergrund, die Nutzung spielt davor
+  for(const e of [...f.el].sort((a,b)=>(b.t==="wall")-(a.t==="wall"))){
+   if(e.t==="strut"){if(rodOK(j,e)){const[u,v]=rodXY(j,e),m=S*.13;ln(u[0],u[1],v[0],v[1],EDGE,m+2);ln(u[0],u[1],v[0],v[1],e.broken?"#c33":ucol(elU(f,e)[0],"#7f868d"),m);dot(u[0],u[1],m*.75,"#333c44");dot(v[0],v[1],m*.75,"#333c44");}continue;}const b=bot(e.x),tx=e.t==="col"?hx(e):e.x,tp=top(tx)-.12*(f.d||1);
+   if(e.t==="wall"){const hw=ww(e)/2+.05;const xs=Array.from({length:13},(_,k)=>e.x-hw+2*hw*k/12);poly([...xs.map(x=>[px(x+ob),py(bot(x))]),...xs.slice().reverse().map(x=>[px(x+ot),py(top(x)-.12*(f.d||1))])],e.broken?"#c33":elPaint(f,e,[px(e.x+ob),py(b)],[px(e.x+ot),py(tp)]),e.hang?"#e0241b":"#333c44",2);}
+   else if(e.t==="col"){const c=e.broken?"#c33":e.hang?"#e0241b":elPaint(f,e,[px(e.x+ob),py(b)],[px(tx+ot),py(tp)]),ce=e.broken||e.hang?c:ucol(elU(f,e)[2],"#8d949b");if(e.broken){ln(px(e.x+ob),py(b),px(e.x+ob+.4),py(b+H*.4),c,S*.22*(e.k||1));ln(px(tx+ot-.4),py(b+H*.55),px(tx+ot),py(tp),c,S*.22*(e.k||1));continue;}
+    if(e.rigid){for(const[col,lw]of[[EDGE,S*.28*(e.k||1)+2],[c,S*.28*(e.k||1)]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(px(e.x+ob),py(b));ctx.bezierCurveTo(px(e.x+ob),py(b+H*.4),px(tx+ot),py(tp-H*.4),px(tx+ot),py(tp));ctx.stroke();}const r=S*.55,X=px(tx+ot),Y=py(tp);poly([[X-r,Y],[X,Y+r],[X,Y]],ce,EDGE);poly([[X+r,Y],[X,Y+r],[X,Y]],ce,EDGE);}
+    else{let X1=px(e.x+ob),Y1=py(b),X2=px(tx+ot),Y2=py(tp);if(tilted(e)){const L=Math.hypot(X2-X1,Y2-Y1),m=S*.11*(e.k||1),dx=(X2-X1)/L*m,dy=(Y2-Y1)/L*m;X1-=dx;Y1-=dy;X2+=dx;Y2+=dy;}
+     ln(X1,Y1,X2,Y2,EDGE,S*.22*(e.k||1)+2);ln(X1,Y1,X2,Y2,c,S*.22*(e.k||1));}
+    }
+   else{const by=bay(f,e);if(by){const[a,z]=by,c=ucol(f.lat||0,"#7f868d");ln(px(a+ob),py(bot(a)),px(z+ot),py(top(z)-.12),c,S*.13);ln(px(z+ob),py(bot(z)),px(a+ot),py(top(a)-.12),c,S*.13);}else if(strut(f,e)){const k=strut(f,e),t=k.tip+(k.foot-k.tip)*.04;const c=ucol(elU(f,e)[0],"#7f868d");ln(px(k.foot+ob),py(bot(k.foot)),px(t+ot),py(top(t)-.12),c,S*.17);const g=floors[j-1];if(g&&t>=g.l-.3&&t<=g.r+.3){ln(px(k.foot+ot),py(top(k.foot)-.12),px(t+ob),py(bot(t)),c,S*.13);ln(px(t+ob),py(bot(t)),px(t+ot),py(top(t)-.12),c,S*.17);}}else{ln(px(e.x-.5+ob),py(bot(e.x)+.3),px(e.x+.5+ot),py(top(e.x)-.3),"#e0241b",2);}}}
+  // Knotenbleche: folgen den Kanten der (auch schrägen) Stütze und der Deckenfläche; die Decken liegen danach darüber
+  for(const e of f.el)if(e.t==="col"&&!e.broken&&(e.fb||e.ft)){const u=elU(f,e),x1=hx(e),Xf=px(e.x+ob),Yf=py(bot(e.x)),Xh=px(x1+ot),Yh=py(top(x1)-.12*(f.d||1)),ax=Y=>Xf+(Xh-Xf)*(Y-Yf)/(Yh-Yf),
+     wx=S*.11*(e.k||1)*Math.hypot(Xh-Xf,Yh-Yf)/Math.abs(Yh-Yf),h=Math.max(7,S*.38),L=Math.hypot(Xh-Xf,Yh-Yf);ctx.save();ctx.globalAlpha=1; /* deckend und mit Kontur, damit sie sich nicht in der Stütze verlieren */
+   for(const[on,Yd,o,k]of[[e.ft,py(top(x1)-.16*(f.d||1)),1,2],[e.fb,py(bot(e.x)+(j?.14*(floors[j-1].d||1):0)),-1,0]])if(on){const c=ucol(u[k],"#8d949b"),Yi=Yd-o*3;
+     const vx=o*(Xf-Xh)/L,vy=o*(Yf-Yh)/L;for(const q of[-1,1]){const x0=ax(Yd)+q*wx;poly([[x0,Yi],[x0+q*h,Yi],[x0+q*h,Yd],[x0+vx*h,Yd+vy*h],[x0,Yd]],c);ln(x0+q*h,Yd,x0+vx*h,Yd+vy*h,EDGE,1.8);ln(x0,Yd,x0+vx*h,Yd+vy*h,EDGE,1.2);}}
+   ctx.restore();}
+  ctx.restore();
   // Nutzung
   if(j<n)for(const o of shown(f,j,lv)){const g=floors[j-1],x=o.x+ob,y=(j?yb-defl(g,o.x):0)+(j?.14*(g.d||1):0),
     a=j?Math.atan((defl(g,o.x-.45)-defl(g,o.x+.45))/.9):0; // Neigung der Decke unter der Figur
-    ctx.save();ctx.translate(px(x),py(y));ctx.rotate(-a);ctx.translate(-px(x),-py(y));scene(o.type,x,y,o.seed,t);ctx.restore();}
-  // Tragelemente
-  const lc=heat(f.lat||0);
-  for(const e of [...f.el].sort((a,b)=>(b.t==="wall")-(a.t==="wall"))){const b=bot(e.x),tp=top(e.x)-.12*(f.d||1);
-   if(e.t==="wall"){const hw=ww(e)/2+.05,c=heat(Math.max(f.lat||0,e.t==="wall"?(e.N||0)/(NCAP.wall*mt(e).col*ww(e)/1.2):0));const xs=Array.from({length:13},(_,k)=>e.x-hw+2*hw*k/12);poly([...xs.map(x=>[px(x+ob),py(bot(x))]),...xs.slice().reverse().map(x=>[px(x+ot),py(top(x)-.12*(f.d||1))])],e.broken?"#c33":c||mt(e).wall,e.hang?"#e0241b":"#333c44",2);}
-   else if(e.t==="col"){const c=e.broken?"#c33":e.hang?"#e0241b":heat(Math.max((e.N||0)/capOf(e),e.rigid?f.lat||0:0))||mt(e).cs;if(e.broken){ln(px(e.x+ob),py(b),px(e.x+ob+.4),py(b+H*.4),c,S*.22*(e.k||1));ln(px(e.x+ot-.4),py(b+H*.55),px(e.x+ot),py(tp),c,S*.22*(e.k||1));continue;}
-    if(e.rigid){ctx.strokeStyle=c;ctx.lineWidth=S*.28*(e.k||1);ctx.beginPath();ctx.moveTo(px(e.x+ob),py(b));ctx.bezierCurveTo(px(e.x+ob),py(b+H*.4),px(e.x+ot),py(tp-H*.4),px(e.x+ot),py(tp));ctx.stroke();const r=S*.55,X=px(e.x+ot),Y=py(tp);poly([[X-r,Y],[X,Y+r],[X,Y]],c);poly([[X+r,Y],[X,Y+r],[X,Y]],c);}
-    else{ln(px(e.x+ob),py(b),px(e.x+ot),py(tp),c,S*.22*(e.k||1));for(const[X,Y]of[[px(e.x+ob),py(b)-S*.14],[px(e.x+ot),py(tp)+S*.14]]){ctx.fillStyle="#fff";ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X,Y,S*.14,0,7);ctx.fill();ctx.stroke();}}}
-   else{const by=bay(f,e);if(by){const[a,z]=by,c=lc||(e.m&&e.m!=="beton"?mt(e).cs:"#b3542e");ln(px(a+ob),py(bot(a)),px(z+ot),py(top(z)-.12),c,S*.13);ln(px(z+ob),py(bot(z)),px(a+ot),py(top(a)-.12),c,S*.13);}else{ln(px(e.x-.5+ob),py(bot(e.x)+.3),px(e.x+.5+ot),py(top(e.x)-.3),"#e0241b",2);}}}
-  for(const E of R.open?[]:[EL,ER]){ctx.strokeStyle="#b3805a";ctx.lineWidth=Math.max(2,S*.14);ctx.lineJoin="round";ctx.beginPath();E.forEach((p,k)=>k?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}
+    ctx.save();ctx.translate(px(x),py(y));ctx.rotate(-a);ctx.translate(-px(x),-py(y));toned("fig",()=>scene(o.type,x,y,o.seed,t));ctx.restore();}
+  for(const E of R.open?[]:[EL,ER]){ctx.strokeStyle="#8f969e";ctx.lineWidth=Math.max(2,S*.14);ctx.lineJoin="round";ctx.beginPath();E.forEach((p,k)=>k?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}
+  decks.push(()=>{
   // Decke
   if(!dead){ctx.setLineDash([4,5]);ln(px(f.l),py(yt),px(f.r),py(yt),"rgba(20,35,50,.45)",1);ctx.setLineDash([]);}
-  const c=heat(f.util||0)||mt(f).slab,pts=[];for(let x=f.l;;x+=.4){const X=Math.min(x,f.r);pts.push([X,top(X)]);if(X>=f.r)break;}
-  poly([...pts.map(([x,y])=>[px(x+ot),py(y+.14*(f.d||1))]),...pts.slice().reverse().map(([x,y])=>[px(x+ot),py(y-.16*(f.d||1))])],c,"#444b52",1.2);
+  const pts=[];for(let x=f.l;;x+=.4){const X=Math.min(x,f.r);pts.push([X,top(X)]);if(X>=f.r)break;}
+  poly([...pts.map(([x,y])=>[px(x+ot),py(y+.14*(f.d||1))]),...pts.slice().reverse().map(([x,y])=>[px(x+ot),py(y-.16*(f.d||1))])],slabPaint(f,[px(f.l+ot),py(yt)],[px(f.r+ot),py(yt)]),"#444b52",1.2);
+  });
  }
+ decks.forEach(d=>d());
  // Dach mit Schneepaket
  if(upto===n&&n){const f=floors[n-1],o=off(n-1),y=n*H,L=f.r-f.l,mid=(f.l+f.r)/2;
-  if(roofPitch){const rh=Math.min(3,L*.22),A=[px(f.l-.5+o),py(y+.1)],M=[px(mid+o),py(y+rh)],B=[px(f.r+.5+o),py(y+.1)];poly([A,M,B],"#b8473a","#6e231a",2);
+  if(roofPitch){const rh=Math.min(3,L*.22),A=[px(f.l-.5+o),py(y+.1)],M=[px(mid+o),py(y+rh)],B=[px(f.r+.5+o),py(y+.1)];poly([A,M,B],"#c3c7cc","#4a535c",2);
    const h=pack*.7*S;if(h>2){ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(M[0],M[1]);ctx.lineTo(B[0],B[1]);ctx.quadraticCurveTo(B[0]+h*.5,B[1]-h*.7,B[0]-h*.3,B[1]-h);ctx.lineTo(M[0]+h*.5,M[1]-h*.95);ctx.quadraticCurveTo(M[0],M[1]-h*1.25,M[0]-h*.5,M[1]-h*.95);ctx.lineTo(A[0]+h*.3,A[1]-h);ctx.quadraticCurveTo(A[0]-h*.5,A[1]-h*.7,A[0],A[1]);ctx.fillStyle=snowFill(M[1]-h,A[1]);ctx.fill();ctx.strokeStyle="#a9bed0";ctx.lineWidth=1.5;ctx.stroke();}}
   else{const base=[];for(let x=f.l;;x+=.5){const X=Math.min(x,f.r);base.push([px(X+o),py(y-defl(f,X)+.14*(f.d||1))]);if(X>=f.r)break;}snowPack(base,pack*S);}}
  // Einsturz und Staub
- ground2();garden(dt);zones();priceTags();
+ ground2();dims();zones();priceTags();
  if(dead&&C)drawCollapse(dt);
- if(pack>.7&&!dead)peopleBlown(t,dt);
- drawDog(t,dt);
- dust=dust.filter(d=>d.l>0);for(const d of dust){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.97;d.vy*=.97;d.r+=dt*.5;d.l-=dt*.45;ctx.fillStyle=`rgba(170,150,130,${Math.max(0,d.l)*.5})`;ctx.beginPath();ctx.arc(px(d.x),py(d.y),d.r*S,0,7);ctx.fill();}
+ dust=dust.filter(d=>d.l>0);for(const d of dust){d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.97;d.vy*=.97;d.r+=dt*.5;d.l-=dt*.45;ctx.fillStyle=`rgba(140,140,138,${Math.max(0,d.l)*.5})`;ctx.beginPath();ctx.arc(px(d.x),py(d.y),d.r*S,0,7);ctx.fill();}
  ctx.restore();
  // Pfeile: der Baugrund beschleunigt waagerecht
- if(eq&&(run||!dead)){const y=GY+Math.max(14,(CH-GY)*.62),d=ground*1.6,c="#fff";for(const x of[CW*.18,CW*.82]){const a=x-S*.9+d,z=x+S*.9+d;ln(a,y,z,y,c,3);ln(a,y,a+8,y-6,c,3);ln(a,y,a+8,y+6,c,3);ln(z,y,z-8,y-6,c,3);ln(z,y,z-8,y+6,c,3);}}
+ if(eq&&(run||!dead)){const y=GY+Math.max(14,(CH-GY)*.62),d=ground*1.6,c="#3b434c";for(const x of[CW*.18,CW*.82]){const a=x-S*.9+d,z=x+S*.9+d;ln(a,y,z,y,c,3);ln(a,y,a+8,y-6,c,3);ln(a,y,a+8,y+6,c,3);ln(z,y,z-8,y-6,c,3);ln(z,y,z-8,y+6,c,3);}}
  hud();
  // Wetter
  setHull();
- ctx.fillStyle="#fff";const nf=Math.round(sn*flakes.length);for(let i=0;i<nf;i++){const f=flakes[i];f.y+=dt*(.06+f.s*.09);f.x+=dt*(w*.35*(.5+f.s)*(1+gale*3.5)+Math.sin(t+i)*.01);if(f.y>1){f.y=0;}if(f.x>1)f.x-=1;const P=flow(f.x*CW,f.y*GY,i,t);if(!P)continue;if(gale>.05)streak(f.x*CW-gale*(10+f.s*26),f.y*GY-gale*3,f.x*CW,f.y*GY,"rgba(255,255,255,.85)",1.5+f.s*2,i,t);ctx.beginPath();ctx.arc(P[0],P[1],1.2+f.s*2,0,7);ctx.fill();}
+ ctx.fillStyle="#a9b1ba";const nf=Math.round(sn*flakes.length);for(let i=0;i<nf;i++){const f=flakes[i];f.y+=dt*(.06+f.s*.09);f.x+=dt*(w*.35*(.5+f.s)*(1+gale*3.5)+Math.sin(t+i)*.01);if(f.y>1){f.y=0;}if(f.x>1)f.x-=1;const P=flow(f.x*CW,f.y*GY,i,t);if(!P)continue;if(gale>.05)streak(f.x*CW-gale*(10+f.s*26),f.y*GY-gale*3,f.x*CW,f.y*GY,"rgba(255,255,255,.85)",1.5+f.s*2,i,t);ctx.beginPath();ctx.arc(P[0],P[1],1.2+f.s*2,0,7);ctx.fill();}
  if(w>.02){const nl=Math.round(Math.max(0,w-.2)*20); // nur ein paar Blätter, erst bei merklichem Wind
- for(let i=0;i<nl;i++){const l=leaves[i];l.x+=dt*w*(.35+l.s*.6)*(1+gale*2.5);l.y+=dt*Math.sin(t*3+i)*.08;if(l.x>1.05){l.x=-.05;l.y=Math.random();}const P=flow(l.x*CW,l.y*GY*.95,i,t);if(!P)continue;ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(t*6*(l.s-.5)+i);ctx.fillStyle=["#c9721e","#7a9a2e","#a8432a"][i%3];ctx.beginPath();ctx.ellipse(0,0,6,3,0,0,7);ctx.fill();ctx.restore();}
-  for(let i=0;i<Math.round(w*9);i++){const y=rnd(i+3)*GY*.9,x=((t*(.25+rnd(i))*w+rnd(i+8))%1.3-.15)*CW;streak(x,y,x+30+w*60,y,"rgba(255,255,255,.7)",1.5,i,t);}}
- flyingStuff(t,dt);leafStorm(t,dt);limbStorm(dt);howl(t);
+ for(let i=0;i<nl;i++){const l=leaves[i];l.x+=dt*w*(.35+l.s*.6)*(1+gale*2.5);l.y+=dt*Math.sin(t*3+i)*.08;if(l.x>1.05){l.x=-.05;l.y=Math.random();}const P=flow(l.x*CW,l.y*GY*.95,i,t);if(!P)continue;ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(t*6*(l.s-.5)+i);ctx.fillStyle=["#aab0b6","#c0c4c9","#969ca3"][i%3];ctx.beginPath();ctx.ellipse(0,0,6,3,0,0,7);ctx.fill();ctx.restore();}
+  for(let i=0;i<Math.round(w*9);i++){const y=rnd(i+3)*GY*.9,x=((t*(.25+rnd(i))*w+rnd(i+8))%1.3-.15)*CW;streak(x,y,x+30+w*60,y,"rgba(130,142,156,.45)",1.2,i,t);}}
+ toned("env",()=>{flyingStuff(t,dt);leafStorm(t,dt);limbStorm(dt);});howl(t);
  if(!dead)floors.forEach((f,j)=>f.el.forEach(e=>{if(e.nr&&e.broken)badge(px(e.x+off(j)),py(j*H+H*.5),e.nr);}));
  matUI();
  // Auswahl und Griffe liegen obenauf, damit nichts sie verdeckt
  if(!run&&!dead&&tool!=="del"){const o=selected();
+
    if(o){ctx.strokeStyle="#1667d9";ctx.lineWidth=3;ctx.setLineDash([7,4]);const i=sel.i,f=floors[i];
-     if(sel.el){const e=sel.el,w=e.t==="wall"?ww(e)/2+.2:.3,by=e.t==="brace"?bay(f,e):null,a=by?by[0]:e.x-w,z=by?by[1]:e.x+w;ctx.strokeRect(px(a),py((i+1)*H-.2),(z-a)*S,(H-.25)*S);if(e.t==="wall"||e.t==="col"){ctx.setLineDash([]);for(const x of e.t==="col"?[e.x-.11*(e.k||1)-.45,e.x+.11*(e.k||1)+.45]:[e.x-ww(e)/2,e.x+ww(e)/2]){const X=px(x),Y=py(i*H+H*.55);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(X,Y,Math.max(8,S*.36),0,7);ctx.fill();ctx.stroke();ctx.fillStyle="#1668e3";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="800 12px system-ui,sans-serif";ctx.fillText("↔",X,Y);ctx.textAlign="start";ctx.textBaseline="alphabetic";}}}
+     if(sel.el&&sel.el.t==="strut"){if(rodOK(i,sel.el)){const[u,v]=rodXY(i,sel.el);ctx.beginPath();ctx.moveTo(...u);ctx.lineTo(...v);ctx.stroke();ctx.setLineDash([]);for(const c of[u,v]){dot(c[0],c[1],Math.max(9,S*.3),"#1667d9");dot(c[0],c[1],Math.max(6,S*.2),"#fff");}}}
+     else if(sel.el){const e=sel.el,w=e.t==="wall"?ww(e)/2+.2:.3,by=e.t==="brace"?reach(f,e):null,a=by?by[0]:e.x-w,z=by?by[1]:e.x+w;if(e.t==="col"&&tilted(e)){ctx.beginPath();ctx.moveTo(px(e.x),py(i*H+.1));ctx.lineTo(px(hx(e)),py((i+1)*H-.2));ctx.stroke();}else ctx.strokeRect(px(a),py((i+1)*H-.2),(z-a)*S,(H-.25)*S);if(e.t==="wall"||e.t==="col"){ctx.setLineDash([]);if(e.t==="col"){/* ein Regler für die Dicke, in der Form wie an den Decken */const X=px((e.x+hx(e))/2+.11*(e.k||1)+.45),Y=py(i*H+H*.55),r=Math.max(10,S*.36),act=drag&&drag.h.width&&drag.h.el===e,c=act?"#fff":"#1667d9";ctx.beginPath();ctx.roundRect(X-r,Y-r*.75,r*2,r*1.5,r*.7);ctx.fillStyle=act?"#1667d9":"#fff";ctx.fill();ctx.strokeStyle="#1667d9";ctx.lineWidth=2;ctx.stroke();ln(X-r*.6,Y,X+r*.6,Y,c,2);for(const q of[-1,1]){ln(X+q*r*.6,Y,X+q*r*.25,Y-r*.3,c,2);ln(X+q*r*.6,Y,X+q*r*.25,Y+r*.3,c,2);}}
+   else for(const x of[e.x-ww(e)/2,e.x+ww(e)/2]){const X=px(x),Y=py(i*H+H*.55);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(X,Y,Math.max(8,S*.36),0,7);ctx.fill();ctx.stroke();ctx.fillStyle="#1668e3";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="800 12px system-ui,sans-serif";ctx.fillText("↔",X,Y);ctx.textAlign="start";ctx.textBaseline="alphabetic";}}}
      else{ctx.beginPath();for(let x=f.l;;x+=.5){const X=Math.min(x,f.r);ctx[x===f.l?"moveTo":"lineTo"](px(X),py((i+1)*H-defl(f,X)+.14*(f.d||1))-3);if(X>=f.r)break;}for(let x=f.r;;x-=.5){const X=Math.max(x,f.l);ctx.lineTo(px(X),py((i+1)*H-defl(f,X)-.16*(f.d||1))+3);if(X<=f.l)break;}ctx.closePath();ctx.stroke();}
      ctx.setLineDash([]);}
-   floors.forEach((f,j)=>{for(const k of["l","r"]){const h=skinGrip(j,k),X=px(h.x),Y=py(h.y),r=Math.max(7,S*.27);ctx.fillStyle=drag&&drag.h.skin===k&&drag.h.i===j?"#8a5a34":"#fff";ctx.strokeStyle="#8a5a34";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(X-r*.7,Y-r*1.15,r*1.4,r*2.3,3);ctx.fill();ctx.stroke();const c=drag&&drag.h.skin===k&&drag.h.i===j?"#fff":"#8a5a34";for(const d of[-.25,.25])ln(X+d*r,Y-r*.7,X+d*r,Y+r*.7,c,1.8);}});
-   floors.forEach((f,j)=>{const X=px(grip(f)),Y=py((j+1)*H-defl(f,grip(f))),r=Math.max(10,S*.36),act=drag&&drag.thick&&drag.h.i===j;
+   floors.forEach((f,j)=>{for(const k of["l","r"]){const h=skinGrip(j,k),X=px(h.x),Y=py(h.y),r=Math.max(7,S*.27);ctx.fillStyle=drag&&drag.h.skin===k&&drag.h.i===j?"#55606b":"#fff";ctx.strokeStyle="#55606b";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(X-r*.7,Y-r*1.15,r*1.4,r*2.3,3);ctx.fill();ctx.stroke();const c=drag&&drag.h.skin===k&&drag.h.i===j?"#fff":"#55606b";for(const d of[-.25,.25])ln(X+d*r,Y-r*.7,X+d*r,Y+r*.7,c,1.8);}});
+   floors.forEach((f,j)=>{if(!(o&&!sel.el&&sel.i===j))return;const X=px(grip(f)),Y=py((j+1)*H-defl(f,grip(f))),r=Math.max(10,S*.36),act=drag&&drag.thick&&drag.h.i===j;
      ctx.beginPath();ctx.roundRect(X-r*.75,Y-r,r*1.5,r*2,r*.7);ctx.fillStyle=act?"#1667d9":"#fff";ctx.fill();ctx.strokeStyle="#1667d9";ctx.lineWidth=2;ctx.stroke();const c=act?"#fff":"#1667d9";
      ln(X,Y-r*.6,X,Y+r*.6,c,2);for(const q of[-1,1]){ln(X,Y+q*r*.6,X-r*.3,Y+q*r*.25,c,2);ln(X,Y+q*r*.6,X+r*.3,Y+q*r*.25,c,2);}});}
- if(ac&&windG){const on=(run||dead)&&!muted;windG.gain.value=muted?0:(w*(run?.35:.07)+storm()*.5)*(1+.4*Math.sin(t*2.1));rumG.gain.value=on&&(run||T<2.5)?eq*ramp*1.6:0;}}
+ stabTags();headRings();rodPreview();
+ fieldLabels();tipUI();
+ if(ac&&windG){const on=(run||dead)&&!muted;windG.gain.value=muted||!(run||dead)?0:(w*(run?.35:.07)+storm()*.5)*(1+.4*Math.sin(t*2.1));rumG.gain.value=on&&(run||T<2.5)?eq*ramp*1.6:0;}}
 let last=0;
 function loop(ms){const t=ms/1000,dt=Math.min(.033,t-last||.016);last=t;
  if(run)step(dt);else if(dead)T+=dt;
- draw(t,dt);requestAnimationFrame(loop);}
+ guard();draw(t,dt);track();requestAnimationFrame(loop);}
 // ---------- Spielmodus: Level mit Vorgaben, Materialbudget und Punkten ----------
 let game=null,sandbox=null;
 const LV=[
@@ -717,19 +919,20 @@ const LV=[
  {t:"Sturm",n:4,L:12,wind:80,snow:40,live:50,quake:0,rule:"Sturm: Die Aussteifung zählt."},
  {t:"Orkan und Beben",n:4,L:12,wind:100,snow:30,live:50,quake:40,rule:"Orkan, und der Boden bebt."},
  {t:"Der große Saal",n:4,L:14,wind:60,snow:60,live:70,quake:0,free:[8,18],rule:"10 m stützenfrei. Dicke Decken oder Wandscheiben darüber helfen."},
- {t:"Hoch hinaus",budget:305,n:6,L:12,wind:90,snow:60,live:80,quake:60,rule:"Sechs Geschosse bei starken Lasten."},
- {t:"Das Finale",budget:870,n:7,L:12,wind:100,snow:100,live:100,quake:100,cant:2.5,rule:"Alles auf Maximum: sieben Geschosse mit Auskragung."}];
+ {t:"Hoch hinaus",budget:700,n:6,L:12,wind:90,snow:60,live:80,quake:60,rule:"Sechs Geschosse bei starken Lasten."},
+ {t:"Das Finale",budget:1405,n:7,L:12,wind:100,snow:100,live:100,quake:100,cant:2.5,rule:"Alles auf Maximum: sieben Geschosse mit Auskragung."}];
 function randomLevel(k){const R=(a,b)=>Math.round((a+Math.random()*(b-a))/10)*10,h=Math.min(1,(k-LV.length)/8),q=Math.random()<.5;
  const x=[{},{free:[9,15],rule:"Die rote Zone unten muss frei bleiben."},{cant:2.5,rule:"Die oberen Geschosse kragen 2,5 m aus."},{ban:"wall",rule:"Keine Wandscheiben."}][Math.floor(Math.random()*4)];
  return{...x,t:"Zufallsbauplatz",n:Math.min(MAXF,3+Math.floor(Math.random()*(3+h*2))),L:10+Math.round(Math.random()*(2+h*2)),wind:q?R(20,50):R(60,80+h*20),snow:R(20,60+h*40),live:R(30,60+h*30),quake:q?R(40,60+h*30):0};}
 const word=v=>v>=80?"extrem":v>=55?"stark":v>=25?"mittel":v>0?"schwach":"kein";
-const COST={col:5,wall:7,brace:3,rigid:12,slab:2.4,base:.8};
-const elCost=e=>Math.round((e.t==="wall"?COST[e.t]*ww(e):(e.t==="col"?COST.col*(e.k||1):COST[e.t])+(e.rigid?COST.rigid:0))*mt(e).cost);
+const COST={col:5,wall:7,brace:3,strut:1,rigid:6,slab:2.4,base:.8};
+const rodLen=e=>Math.hypot(e.x2-e.x,e.up*H),rodCost=(len,m)=>Math.max(1,Math.round(len*COST.strut*MAT[m||"beton"].cost));
+const elCost=e=>e.t==="strut"?rodCost(rodLen(e),e.m):Math.round((e.t==="wall"?COST[e.t]*ww(e):(e.t==="col"?COST.col*(e.k||1)*Math.hypot(hx(e)-e.x,H)/H:COST[e.t])+(e.rigid?COST.rigid:0)+COST.rigid*(!!e.fb+!!e.ft))*mt(e).cost);
 const slabCost=f=>Math.round((f.r-f.l)*(f.d||1)*COST.slab*mt(f).cost);
 const baseCost=f=>Math.round((Math.max(2,f.b-f.a)+1)*COST.base);
 // Fundamente: Lasten unter voller Einwirkung nach Einzugslängen von oben nach unten sammeln
 function footings(fl=floors){let pts=[],raw=[];
- for(let i=fl.length-1;i>=0;i--){const f=fl[i],top=i===fl.length-1,q=G*mt(f).g*(f.d||1)+(top?val("snow")*14+1:val("live")*8);
+ for(let i=fl.length-1;i>=0;i--){const f=fl[i],top=i===fl.length-1,q=G*mt(f).g*(f.d||1)+(top?val("snow")*10+1:val("live")*8);
   const sup=f.el.filter(e=>solid(e)&&!(i>0&&hangs(e,fl[i-1]))).map(e=>({x:e.x,w:e.t==="wall"?ww(e):.3,P:0})).sort((a,b)=>a.x-b.x);
   if(!sup.length){pts.push({x:(f.l+f.r)/2,P:q*(f.r-f.l)});continue;}
   sup.forEach((p,k)=>{const a=k?(sup[k-1].x+p.x)/2:f.l,b=k<sup.length-1?(p.x+sup[k+1].x)/2:f.r;p.P=q*Math.max(0,b-a);});
@@ -749,32 +952,90 @@ function candidate(v,m,nc,nb,d,nw=0,dp=0){return Array.from({length:v.n},(_,i)=>
  let xs=Array.from({length:nc},(_,k)=>snap(a+(z-a)*k/(nc-1)));if(v.free)xs=[...xs.filter(x=>x<v.free[0]-.5||x>v.free[1]+.5),v.free[0],v.free[1]];
  xs=[...new Set(xs)].sort((p,q)=>p-q);const el=xs.map(x=>({t:"col",x,m}));
  const bays=xs.slice(1).map((x,k)=>[xs[k],x]).filter(([p,q])=>(!zone||q<=v.free[0]||p>=v.free[1])&&q-p>.9);
- const pick=Math.min(nb,bays.length);for(let k=0;k<pick;k++){const[p,q]=bays[pick===1?0:Math.round(k*(bays.length-1)/(pick-1))];el.push({t:"brace",x:(p+q)/2,m});}
- if(nw){el.push({t:"wall",x:snap(l+1.5),w:2,m});if(nw>1)el.push({t:"wall",x:snap(sr-1.5),w:2,m});}
+ const pick=Math.min(nb,bays.length);for(let k=0;k<pick;k++){const[p,q]=bays[pick===1?0:Math.round(k*(bays.length-1)/(pick-1))];el.push(i%2?{t:"col",x:q,x2:p,m}:{t:"col",x:p,x2:q,m});}
+ /* Wandscheiben neben die Sperrzone rücken und bei Bedarf schmaler machen */ if(nw){const w1=v.free?clamp(v.free[0]-l,1,2):2,w2=v.free?clamp(sr-v.free[1],1,2):2;el.push({t:"wall",x:v.free?Math.min(l+1.5,v.free[0]-w1/2):snap(l+1.5),w:w1,m});if(nw>1)el.push({t:"wall",x:v.free?Math.max(sr-1.5,v.free[1]+w2/2):snap(sr-1.5),w:w2,m});}
  if(dp&&i>0){if(v.free)el.push({t:"wall",x:(v.free[0]+v.free[1])/2,w:v.free[1]-v.free[0]+1,m});if(v.cant&&(dp===1||i%2))el.push({t:"wall",x:sr,w:2*v.cant+1,m});}
- const top=i?r:sr;return{a:l,b:top,l,r:top,d,m,el};}).map((f,i,fl)=>(sync(fl),f));}
+ const top=i?r:sr,free=zone?el.filter(e=>{const h=e.t==="wall"?e.w/2:0;return !(e.x+h>v.free[0]+.01&&e.x-h<v.free[1]-.01);}):el;return{a:l,b:top,l,r:top,d,m,el:free};}).map((f,i,fl)=>(sync(fl),f));}
 function passes(design){const keep={floors,run,dead,T,ramp,dyn,res,roofPitch};floors=design;run=true;dead=false;T=0;res=null;roofPitch=false;probe={fail:false};
  dyn={u:design.map(()=>0),v:design.map(()=>0),peak:0};if(vertical(1))probe.fail=true;while(T<11&&!probe.fail)step(1/30);
  const ok=!probe.fail;probe=null;({floors,run,dead,T,ramp,dyn,res,roofPitch}=keep);return ok;}
-function reference(v){const c=[];for(const m of v.only?[v.only]:["holz","beton","stahl"])for(let nc=2;nc<=6;nc++)for(let nb=1;nb<=5;nb++)for(const nw of v.ban==="wall"?[0]:[0,2])for(const dp of v.free||v.cant?[0,1,2]:[0])for(const d of[.7,.85,1,1.15,1.3,1.5,1.7,2,2.3,2.6,3]){const f=candidate(v,m,nc,nb,d,nw,dp);c.push({f,c:cost(f),id:[m,nc,nb,d,nw,dp]});}
- c.sort((a,b)=>a.c-b.c);return c.find(x=>passes(x.f))||null;}
-const budgetFor=ref=>Math.ceil(ref.c*1.08/5)*5;
-function startFloors(v){const m=v.only||"beton";return Array.from({length:v.n},(_,i)=>{const{l,r,sr}=extent(v,i),b=i?r:sr;return{a:l,b,l,r:b,d:1,m,el:[{t:"col",x:l+.5,m},{t:"col",x:sr-.5,m}]};}).map((f,i,fl)=>(sync(fl),f));}
+function reference(v){const c=[];for(const m of["beton"])for(let nc=2;nc<=6;nc++)for(let nb=1;nb<=5;nb++)for(const nw of v.ban==="wall"?[0]:[0,2])for(const dp of v.free||v.cant?[0,1,2]:[0])for(const d of[.7,.85,1,1.15,1.3,1.5,1.7,2,2.3,2.6,3]){const f=candidate(v,m,nc,nb,d,nw,dp);c.push({f,c:cost(f),id:[m,nc,nb,d,nw,dp]});}
+ c.sort((a,b)=>a.c-b.c);return c.find(x=>stiffEnough(x.f)&&passes(x.f))||c.find(x=>passes(x.f))||null;}
+function stiffEnough(design){const keep={floors,run};floors=design;run=true;vertical(1,true);const ok=floors.every(f=>f.s&&f.s.fields&&f.s.fields.every(q=>q.n>=WLIM))&&driftOK();({floors,run}=keep);return ok;}
+const budgetFor=ref=>Math.ceil(ref.c*1.12/5)*5;
+/* Schwierigkeit ändert nur das Budget: einfach +30 %, schwer knapp über der Musterlösung */
+let diff=1;
+const five=x=>Math.ceil(x/5-1e-9)*5;
+function levelBase(v,ref){const mid=v.budget||(ref?budgetFor(ref):999);return diff===0?five(mid*1.3):diff===2?(ref?five(ref.c*1.02):five(mid*.9)):mid;}
+/* Schwer: je Level eine Sperrzone im Erdgeschoss (größerer Saal oder schlechter Baugrund) und knappes Budget */
+const HARD=[{free:[12,14],soil:1},{free:[11,14],soil:1},{free:[10.5,15]},{free:[9,18]},{free:[9,13.5],soil:1},{free:[10,16]},{free:[10,15.5],soil:1},{free:[8,18.5]},{free:[10,16],soil:1},{free:[9,13.5]}];
+function taskFor(v0,k){if(diff!==2)return v0;const h=HARD[(k-1)%HARD.length],v={...v0,...h,soil:!!h.soil,hard:true};delete v.budget;
+ v.rule=(v0.rule?v0.rule+" ":"")+(h.soil?"Schwer: Im roten Bereich ist der Boden nicht tragfähig, dort darf nichts stehen.":"Schwer: Der rote Saal im Erdgeschoss muss frei bleiben.");return v;}
+/* Aufgabe samt Vergleichsentwurf; findet sich keiner, der alle Regeln erfüllt, bleibt es bei der normalen Aufgabe */
+function setTask(){const k=game.k;let v=taskFor(game.v0,k),ref=null;const keep=["snow","wind","live","quake"].map(x=>$(x).value);setSliders(v);
+ if(!v.budget){ref=reference(v);if(v.hard&&!(ref&&stiffEnough(ref.f))){v=game.v0;ref=v.budget?null:reference(v);}}
+ ["snow","wind","live","quake"].forEach((x,i)=>$(x).value=keep[i]);game.v=v;game.ref=ref;game.base=levelBase(v,ref);}
+function setDiff(d){const hard=diff===2;diff=d;document.querySelectorAll("[data-diff]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.diff===diff));
+ if(!game)return;
+ if(game.passed){hud();return;} /* gilt ab dem nächsten Level */
+ if(hard!==(diff===2)){game.mine=null;$("solve").textContent="Lösung vorschlagen";setTask();}else game.base=levelBase(game.v,game.ref);
+ game.carry=0;game.budget=game.base;coachKey="";guardFloors=null;$("hint").hidden=true;stop();$("msg").textContent=task();hud();}
+/* Einfach: nach jeder Änderung von selbst ein Hinweis */
+let coachKey="";
+setInterval(()=>{if(!game||diff!==0||run||dead||drag||game.passed||game.mine)return;
+ const key=game.k+JSON.stringify(floors.map(f=>[f.d,f.el.map(e=>[e.t,e.x,e.x2,e.w,!!e.fb,!!e.ft])]));
+ if(key===coachKey)return;coachKey=key;showHint("Tipp: "+hintText(game.ref?2:1));},900);
+function startFloors(v){const m="beton";return Array.from({length:v.n},(_,i)=>{const{l,r,sr}=extent(v,i),b=i?r:sr;return{a:l,b,l,r:b,d:1,m,el:[{t:"col",x:l+.5,m},{t:"col",x:sr-.5,m}]};}).map((f,i,fl)=>(sync(fl),f));}
 // Preisschilder an den Werkzeugen und an jedem eingebauten Teil
 const eur=v=>String(Math.round(v));
+function fieldLabels(){if(dead||run||!showU)return; /* im Testlauf zählt die Beanspruchung */floors.forEach((f,i)=>{
+  // Verformung je Feld: Durchhang gegen die Verbindungslinie der Auflager, grün bis L/300, rot darüber
+  if(f.s&&f.s.fields&&S>13&&f.s.X)for(const q of f.s.fields){const col=q.n<WLIM?"#d8251c":"#23803f",o=run?off(i):0,yy=x=>py((i+1)*H-defl(f,x)),t=lfrac(q.n),xm=q.x,X=px(xm+o),
+    ya=q.cant&&q.a===f.l?yy(q.b):yy(q.a),yb=q.cant&&q.b===f.r?yy(q.a):yy(q.b),yr=ya+(yb-ya)*(xm-q.a)/(q.b-q.a||1),ys=yy(xm);
+   ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(px(q.a+o),ya);ctx.lineTo(px(q.b+o),yb);ctx.stroke();ctx.setLineDash([]);
+   if(ys-yr>2.5){ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(X,yr);ctx.lineTo(X,ys);ctx.stroke();for(const[y,d]of[[yr,1],[ys,-1]]){ctx.beginPath();ctx.moveTo(X,y);ctx.lineTo(X-3.5,y+d*5.5);ctx.lineTo(X+3.5,y+d*5.5);ctx.fill();}}
+   const Y=ys+Math.max(13,S*.46),fs=Math.max(9,Math.min(13,S*.36));ctx.font=`800 ${fs}px system-ui,sans-serif`;const W=ctx.measureText(t).width+fs,hh=fs+7;
+   ctx.textAlign="center";ctx.textBaseline="middle";ctx.beginPath();ctx.roundRect(X-W/2,Y-hh/2,W,hh,hh/2);ctx.shadowColor="rgba(20,35,50,.25)";ctx.shadowBlur=4;ctx.shadowOffsetY=1;ctx.fill();ctx.shadowColor="transparent";ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=2.2;ctx.stroke();ctx.fillStyle=col;ctx.fillText(t,X,Y+.5);ctx.restore();
+   addTip("f"+i+":"+q.a.toFixed(1),X-W/2,Y-hh/2,W,hh,`Durchbiegung ${t}`,`${q.cant?"Kragarm":"Deckenfeld"}: Die Decke biegt sich höchstens um 1/${t.split("/")[1]} der ${q.cant?"rechnerischen Stützweite":"Spannweite"} durch. Grün ab L/300, rot darunter. ${q.n<WLIM?"Abhilfe: Stütze oder Wand darunter, kürzeres Feld oder dickere Decke.":"Dieses Feld ist in Ordnung."}`);}});}
+// Auslastung in Prozent, dezent direkt am Bauteil; die Farbe sagt das Wesentliche
 function priceTags(){
- for(const b of document.querySelectorAll("#mats .cell")){const k=b.dataset.t,t=(k==="rigid"?"+":"")+eur(COST[k]*MAT[b.dataset.m].cost);if(b.textContent!==t)b.textContent=t;}
- purse();if(run||dead)return;
- // Auslastung unter voller Last (auch wenn das Wetter noch ruht)
- run=true;vertical(1,true);const U=floors.map(f=>({f:f.util||0,el:f.el.map(e=>solid(e)?(e.N||0)/capOf(e):null)}));run=false;vertical(1,true);
- ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`600 ${Math.max(9,Math.min(11.5,S*.33))}px system-ui,sans-serif`;
- const tag=(x,y,t,u)=>{const h=Math.max(13,Math.min(16,S*.48)),w=Math.max(h*1.35,ctx.measureText(t).width+h*.8);ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,h/2);ctx.shadowColor="rgba(20,35,50,.18)";ctx.shadowBlur=3;ctx.shadowOffsetY=1;ctx.fillStyle=u>1?"#ffc4bd":u>.75?"#ffd59a":"#fff1b8";ctx.fill();ctx.shadowColor="transparent";ctx.strokeStyle=u>1?"#c2362b":u>.75?"#c97a14":"#c2a53e";ctx.lineWidth=1;ctx.stroke();ctx.fillStyle="#2b333d";ctx.fillText(t,x,y+.5);};
- floors.forEach((f,i)=>{f.el.forEach((e,k)=>{const b=e.t==="brace"?bay(f,e):null,u=U[i].el[k],x=px(b?(b[0]+b[1])/2:e.x),y=py(i*H+H*(e.t==="brace"?.5:.3));tag(x,y,eur(elCost(e)),u||0);});
-  const x=f.l+(f.r-f.l)*.66;tag(px(x),py((i+1)*H-defl(f,x)),eur(slabCost(f))+" · "+Math.round(U[i].f*100)+" %",U[i].f);});
- const g=floors[0],ft=footings();for(const o of ft)tag(px((o.a+o.b)/2),Math.min(CH-9,py(-.4)+Math.max(8,o.t*S*.5)),eur(o.cost),0);
- tag(px(g.a-.5)-48,py(-.2),"Sohlplatte "+eur(baseCost(g)),0);
+ purse();if(dead)return;if(run)return scaleBar();if(!showU)return;
+ ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`600 ${Math.max(8.5,Math.min(10.5,S*.3))}px system-ui,sans-serif`;ctx.lineJoin="round";ctx.lineWidth=3;ctx.strokeStyle="rgba(255,255,255,.75)";ctx.fillStyle="rgba(35,45,55,.72)";
+ const tag=(x,y,u)=>{const t=Math.round(u*100)+" %";ctx.strokeText(t,x,y);ctx.fillText(t,x,y);addTip("u"+Math.round(x)+":"+Math.round(y),x-18,y-9,36,18,`Auslastung ${t}`,"So viel seiner Tragfähigkeit nutzt dieses Bauteil unter den Lasten des Levels. Bei 100 % ist die Grenze erreicht.");};
+ floors.forEach((f,i)=>{for(const e of f.el){if(e.broken||e.hang||(e.t==="brace"&&(!run||!reach(f,e))))continue;
+     if(e.t==="strut"){if(sel&&sel.el===e&&rodOK(i,e)){const[u,v]=rodXY(i,e);tag((u[0]+v[0])/2,(u[1]+v[1])/2,elU(f,e)[0]);}continue;}const b=e.t==="brace"?reach(f,e):null,x=b?(b[0]+b[1])/2:e.x,dx=e.t==="col"?Math.max(14,S*.55):0;
+   if(sel&&sel.el===e||e.t==="wall"||tilted(e))tag(px((tilted(e)?e.x+(hx(e)-e.x)*.3:x)+(run?off(i):0))+dx,py(i*H+H*(e.t==="brace"?.5:.3)),Math.max(...elU(f,e)));}
+  const c=f.el.filter(solid).map(e=>e.x),x=Math.min(f.r-.5,(c.length?Math.min(...c):f.l)+1.1);if(sel&&!sel.el&&sel.i===i)tag(px(x+(run?off(i):0)),py((i+1)*H-defl(f,x))+Math.max(11,S*.34),f.util||0);
+});
  ctx.restore();}
-function purse(){const c=cost(),el=$("purse"),t=game?`<small>Budget ${game.budget} · verbaut ${c}</small>${c>game.budget?"Zu teuer: "+(c-game.budget):"Noch "+(game.budget-c)}`:`<small>Baukosten</small>${c}`;if(el.dataset.t!==t){el.dataset.t=t;el.innerHTML=t;el.className=game&&c>game.budget?"over":"";}}
+// Testlauf: die Beanspruchung zeigen allein die Farben, dazu eine kleine Skala
+function scaleBar(){const w=Math.min(220,CW*.3),x0=14,y0=CH-22;ctx.save();for(let k=0;k<w;k++){ctx.fillStyle=ucol(k/w);ctx.fillRect(x0+k,y0,1.5,10);}
+ ctx.fillStyle="#14202b";ctx.textBaseline="middle";ctx.font="700 12px system-ui,sans-serif";ctx.textAlign="left";ctx.fillText("Beanspruchung",x0,y0-12);ctx.textAlign="right";ctx.fillText("hoch",x0+w,y0-12);ctx.restore();}
+// Erklärfenster: Zeiger etwa drei Sekunden auf einer Anzeige ruhen lassen
+let tips=[],ptr=null,tipOn=null,tipSince=0;
+const addTip=(id,x,y,w,h,title,text)=>tips.push({id,x,y,w,h,title,text});
+function tipUI(){const box=$("tip"),p=ptr;let hit=null;if(p&&!run&&!dead)for(const t of tips){const m=ctx.getTransform(),d=window.devicePixelRatio||1,dx=m.e/d,dy=m.f/d;if(p.x>=t.x+dx&&p.x<=t.x+t.w+dx&&p.y>=t.y+dy&&p.y<=t.y+t.h+dy)hit=t;}
+ const id=hit?hit.id:null,now=performance.now();if(id!==tipOn){tipOn=id;tipSince=now;box.hidden=true;return;}
+ if(!hit||!box.hidden||now-tipSince<3000)return;box.innerHTML="<b></b><span></span>";box.firstChild.textContent=hit.title;box.lastChild.textContent=hit.text;box.hidden=false;
+ box.style.left=Math.max(6,Math.min(CW-box.offsetWidth-6,p.x+14))+"px";box.style.top=(p.y+18+box.offsetHeight>CH?p.y-box.offsetHeight-12:p.y+18)+"px";}
+/* je 0,5 kN/m² ein Ort, dessen Bodenschneelast s_k nach DIN EN 1991-1-3/NA (Zone und Höhe, Torfhaus: Sonderwert) dazu passt;
+   "Alpen" = rechnerische Höhenlage in Zone 3, wo kein geprüfter Ort vorliegt */
+const SPOTS=[["Tropen"],["Köln",53],["Detmold",134],["Lüdenscheid",420],["Bad Reichenhall",473],["Hof",500],["Berchtesgaden",570],["Winterberg",670],["Immenstadt",730],["Alpen",770],["Oberstdorf",813],["Torfhaus",800],["Oberwiesenthal",914],["Alpen",970],["Alpen",1010],["Balderschwang",1044],["Alpen",1100],["Oberjoch",1136],["Alpen",1170],["Fichtelberg",1215],["Hochalpin",1250]].map(([n,h])=>h?n+", "+h+" m ü. NN":n);
+const bft=v=>[1,6,12,20,29,39,50,62,75,89,103,118,134,150,167,184,202].filter(g=>v>=g).length;
+/* typische Nutzung je Nutzlast, nach DIN EN 1991-1-1/NA, Tabelle 6.1DE (ab diesem Wert) */
+const USES=[[0,"Unbenutzt"],[1,"Spitzboden"],[1.5,"Wohnen"],[2,"Büro"],[3,"Schule, Café"],[4,"Hörsaal, Kino"],[5,"Museum, Kaufhaus"],[6,"Lager, Bibliothek"],[7.5,"Industrie"],[8,"Schwerindustrie"]];
+function purse(){{const de=(x,n)=>x.toFixed(n).replace(".",","),w=val("wind");const sk=val("snow")*10,spot=SPOTS[Math.round(sk*2)];for(const[id,v,q]of[["snowv",spot,de(sk,1)],["windv",Math.round(w*204)+" km/h · Windstärke "+bft(Math.round(w*204)),de(2*w*w,1)],["livev",USES.filter(u=>u[0]<=val("live")*8+.001).pop()[1],de(val("live")*8,1)]]){const o=$(id),u=q;if(o.textContent!==v+u)o.innerHTML="<span>"+v+"</span><span>"+u+"</span>";}}partsUI();$("wnote").style.display=game?"none":"";}
+// Maßkette im Erdreich: Außenkanten und Stützenachsen (Wandenden) des Erdgeschosses, darunter das Gesamtmaß
+function dims(){const g=floors[0];if(!g||run||dead)return;
+ const l=Math.min(...floors.map(f=>f.l)),r=Math.max(...floors.map(f=>f.r)),pts=[l,r,g.l,g.r];
+ for(const e of g.el){if(e.broken)continue;if(e.t==="col")pts.push(e.x);else if(e.t==="wall")pts.push(e.x-ww(e)/2,e.x+ww(e)/2);}
+ const xs=pts.map(x=>clamp(x,l,r)).sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>.05);
+ const deep=Math.max(6,...footings().map(o=>o.t*S)),y1=Math.min(CH-30,GY+Math.max(7,.4*S)+deep+17),y2=Math.min(CH-9,y1+22),m=v=>v.toFixed(2).replace(".",",");
+ ctx.save();ctx.textAlign="center";ctx.textBaseline="bottom";ctx.font="600 11px system-ui,sans-serif";ctx.lineJoin="round";
+ const chain=(list,y,unit)=>{ln(px(list[0])-6,y,px(list[list.length-1])+6,y,"#4a535c",1);
+   for(const x of list){const X=px(x);ln(X,y-7,X,y+4,"#4a535c",1);ln(X-4,y+4,X+4,y-4,"#14202b",1.8);}
+   for(let i=1;i<list.length;i++){const w=list[i]-list[i-1],t=m(w)+unit,X=px((list[i]+list[i-1])/2);if(ctx.measureText(t).width>w*S-4)continue;ctx.lineWidth=3;ctx.strokeStyle="#e8e8e5";ctx.strokeText(t,X,y-2);ctx.fillStyle="#14202b";ctx.fillText(t,X,y-2);}};
+ chain(xs,y1,"");if(xs.length>2)chain([l,r],y2," m");ctx.restore();}
 function ground2(){const g=floors[0];if(!g||dead&&C&&C.t<0)return;const x=px(g.a-.5),y=py(0),w=(Math.max(2,g.b-g.a)+1)*S,h=Math.max(7,.4*S);ctx.fillStyle="#8d9298";ctx.strokeStyle="#3c434a";ctx.lineWidth=1.5;ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);
  for(const o of footings()){const t=o.t,X=px(o.a),W=(o.b-o.a)*S,T=Math.max(6,t*S);ctx.fillStyle="#b7bcc2";ctx.fillRect(X,y+h,W,T);ctx.strokeRect(X,y+h,W,T);}}
 // Gartenmöbel: fliegen im Sturm davon
@@ -788,71 +1049,186 @@ function garden(dt){const g=floors[0];if(!g)return;const o=wreck?storm():0,x=Mat
    for(let k=0;k<4;k++){ctx.fillStyle=k%2?"#f4f1e8":"#d8452f";ctx.beginPath();ctx.moveTo(0,-S*.45);ctx.lineTo(-R+k*R/2,S*.05);ctx.lineTo(-R+(k+1)*R/2,S*.05);ctx.fill();}ctx.restore();}
  ctx.lineCap="butt";}
 // Aufgabenregeln
+/* ragt ein Bauteil des Erdgeschosses in die Sperrzone? Bei schrägen Stützen zählt die ganze Länge, nicht nur der Fuß */
+function intrudes(e,f,free){const[a,b]=free;let lo,hi;if(e.t==="strut"){const q=rodPts(0,e);lo=Math.min(q.x1,q.x2);hi=Math.max(q.x1,q.x2);}else if(e.t==="brace"){const r=reach(f,e);if(!r)return false;[lo,hi]=r;}else{const h=e.t==="wall"?ww(e)/2:0;lo=Math.min(e.x,hx(e))-h;hi=Math.max(e.x,hx(e))+h;}return hi>a+.01&&lo<b-.01;}
+/* Sperrzone durchsetzen: Neues verschwindet wieder, Verschobenes springt zurück. Was schon vorher dort stand (Stufenwechsel), bleibt, sperrt aber den Testlauf. */
+let guardFloors=null,guardOk=new WeakMap(),guardOld=new WeakSet();
+function guard(){const v=game&&game.v;if(!v||!v.free||run||dead||!floors.length){guardFloors=null;return;}const g=floors[0];
+ if(floors!==guardFloors){guardFloors=floors;guardOk=new WeakMap();guardOld=new WeakSet(g.el);}
+ let hit=false;for(const e of [...g.el]){if(!intrudes(e,g,v.free)){guardOk.set(e,[e.x,e.x2,e.w]);continue;}
+  const last=guardOk.get(e);if(last){[e.x,e.x2,e.w]=last;if(e.x2===undefined)delete e.x2;if(e.w===undefined)delete e.w;hit=true;}else if(!guardOld.has(e)){g.el.splice(g.el.indexOf(e),1);if(sel&&sel.el===e)sel=null;hit=true;}}
+ if(hit)msg(`${v.soil?"Hier ist der Boden nicht tragfähig":"Der Saal muss frei bleiben"}: In die rote Zone darf nichts gestellt werden, auch nicht schräg hinein.`);}
 function violation(){const v=game&&game.v;if(!v)return null;
- if(v.free&&floors[0].el.some(e=>{if(e.t==="brace"){const b=bay(floors[0],e);return!!b&&b[1]>v.free[0]+.01&&b[0]<v.free[1]-.01;}const h=e.t==="wall"?ww(e)/2:0;return e.x+h>v.free[0]+.01&&e.x-h<v.free[1]-.01;}))return"Im Saal stehen noch Bauteile. Die rote Zone muss frei bleiben.";
+ if(v.free&&floors[0].el.some(e=>intrudes(e,floors[0],v.free)))return(v.soil?"Im roten Bereich":"Im Saal")+" stehen noch Bauteile. Die rote Zone muss frei bleiben.";
  if(v.ban&&floors.some(f=>f.el.some(e=>e.t===v.ban)))return"In dieser Aufgabe sind keine Wandscheiben erlaubt.";
- if(v.only&&floors.some(f=>(f.m||"beton")!==v.only||f.el.some(e=>(e.m||"beton")!==v.only)))return"In dieser Aufgabe muss alles aus Holz sein.";
  return null;}
 function zones(){const v=game&&game.v;if(!v||dead)return;ctx.save();ctx.font="800 12px system-ui,sans-serif";ctx.textAlign="center";
- if(v.free){const[a,b]=v.free,x=px(a),y=py(H-.3),w=px(b)-x,h=py(0)-y;ctx.fillStyle="rgba(215,38,30,.14)";ctx.fillRect(x,y,w,h);ctx.setLineDash([6,4]);ctx.strokeStyle="#b51d16";ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);ctx.fillStyle="#8d0f0a";ctx.fillText("Saal: frei halten",x+w/2,y+14);}
+ if(v.free){const[a,b]=v.free,x=px(a),y=py(H-.3),w=px(b)-x,h=py(0)-y;ctx.fillStyle="rgba(215,38,30,.14)";ctx.fillRect(x,y,w,h);ctx.setLineDash([6,4]);ctx.strokeStyle="#b51d16";ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);ctx.fillStyle="#8d0f0a";ctx.fillText(v.soil?"Hier nicht bauen":"Saal: frei halten",x+w/2,y+h*.4);if(v.soil){const Y=py(0),D=Math.max(14,S*.9);ctx.save();ctx.beginPath();ctx.rect(x,Y,w,D);ctx.clip();ctx.fillStyle="rgba(120,90,60,.3)";ctx.fillRect(x,Y,w,D);ctx.setLineDash([]);for(let X=x-D;X<x+w;X+=8)ln(X,Y+D,X+D,Y,"rgba(90,65,40,.7)",1.5);ctx.restore();}}
  if(v.cant){const{sr,r}=extent(v,1),y=py(H*.55);ctx.setLineDash([]);ln(px(sr),y,px(r),y,"#8d0f0a",2);for(const x of[sr,r])ln(px(x),y-6,px(x),y+6,"#8d0f0a",2);ctx.fillStyle="#8d0f0a";ctx.fillText(String(v.cant).replace(".",",")+" m Auskragung",px((sr+r)/2),y+18);}
  ctx.restore();}
 function setSliders(v){for(const k of["snow","wind","live","quake"]){$(k).value=v[k];$(k).disabled=!!game;}}
-function loadLevel(k){let v=k<=LV.length?LV[k-1]:randomLevel(k),ref=null;game.k=k;game.v=v;for(let i=0;i<8&&!ref&&!v.budget;i++){setSliders(v);ref=reference(v);if(!ref)v=randomLevel(k);}game.v=v;game.budget=v.budget||(ref?budgetFor(ref):999);game.passed=false;floors=startFloors(v);setSliders(v);mat="beton";sel=null;roofPitch=false;setSliders(v);stop();}
+function loadLevel(k){let v=k<=LV.length?LV[k-1]:randomLevel(k);game.k=k;for(let i=0;i<8&&k>LV.length;i++){setSliders(v);if(reference(v))break;v=randomLevel(k);}game.v0=v;setTask();v=game.v;const ref=game.ref;coachKey="";game.carry=game.carry||0;game.budget=game.base+game.carry; /* gespartes Material kommt dazu */game.passed=false;game.hints=0;game.helped=false;game.mine=null;game.shown=null;$("solve").textContent="Lösung vorschlagen";$("hint").hidden=true;floors=startFloors(v);setSliders(v);mat="beton";sel=null;roofPitch=false;setSliders(v);stop();}
 function task(){return`Level ${game.k}: ${game.v.t}. ${game.v.rule||"Bauen Sie so, dass das Haus den Testlauf übersteht, und bleiben Sie im Budget."}`;}
-function hud(){$("hud").hidden=!game;if(!game)return;const v=game.v,c=cost(),over=c>game.budget;
- $("htitle").textContent=`Level ${game.k} · ${v.t} · ${game.total} Punkte`;
+function hud(){$("hud").hidden=!game; /* im freien Bauen sagt das Feld nichts Neues */$("ptsrow").hidden=!game;$("hrank").hidden=true;
+ if(!game){$("htitle").textContent="Sandbox · Freies Bauen";$("hload").textContent=[["Wind","wind"],["Schnee","snow"],["Nutzlast","live"],["Beben","quake"]].filter(a=>val(a[1])>0).map(a=>a[0]+" "+word(val(a[1])*100)).join(" · ")+` · ${floors.length} Geschoss${floors.length>1?"e":""}`;return;}const v=game.v,c=cost(),over=c>game.budget;
+ $("htitle").textContent=`Level ${game.k} · ${v.t}`;$("hpts").textContent=game.shown??game.total;
+ const nx=UNLOCK.find(u=>unlocked()<u[0]);$("hrank").textContent=`Stufe: ${rank()}`+(nx?` · nächste Belohnung mit Level ${nx[0]}: ${nx[1]}`:"");
  $("hload").textContent=[["Wind",v.wind],["Schnee",v.snow],["Nutzlast",v.live],["Beben",v.quake]].filter(a=>a[1]).map(a=>a[0]+" "+word(a[1])).join(" · ")+` · ${v.n} Geschoss${v.n>1?"e":""}`;
  $("hfill").style.width=Math.min(100,c/game.budget*100)+"%";$("hfill").style.background=over?"#d7261e":c>game.budget*.85?"#f08a00":"#3f8a4d";
- $("hbud").textContent=`Material ${c} von ${game.budget}${over?" – zu teuer!":""}`;}
-function gameDone(res,p){if(res)return show("Gerade noch gestanden",res+" Mit einem gebrochenen Bauteil ist das Level noch nicht gelöst.");
- const left=Math.max(0,game.budget-cost()),stars=left>game.budget*.25?3:left>game.budget*.1?2:1,pts=game.k*100+Math.round(left/game.budget*400)+stars*50;
- if(!game.passed){game.passed=true;game.total+=pts;try{game.best=Math.max(game.best,game.total);localStorage.setItem("bauplatzBest",game.best);}catch(e){}}
- show("Level geschafft! "+"★".repeat(stars),`${pts} Punkte für dieses Level, insgesamt ${game.total}. Bestwert: ${game.best}. Je mehr Material übrig bleibt, desto mehr Punkte.`,"Nächstes Level ▶");$("test").textContent="Nächstes Level ▶";}
+ $("hbud").textContent=`Material ${c} von ${game.budget}${game.carry&&!game.passed?` (davon ${game.carry} gespart)`:""}${over?" – zu teuer!":""}`;
+ const red=redFields(),t=red?`Durchbiegung: ${red} ${red>1?"Felder":"Feld"} noch rot`:"Durchbiegung: alle Felder grün ✓";if($("hdef").textContent!==t){$("hdef").textContent=t;$("hdef").className=red?"bad":"";}}
+function gameDone(res,p){$("prize").hidden=true;if(res)return show("Gerade noch gestanden",res+" Mit einem gebrochenen Bauteil ist das Level noch nicht gelöst.");
+ if(!stiffEnough(cloneF(floors)))return show("Steht, aber biegt sich zu stark durch","Bestanden ist das Level erst, wenn alle Deckenfelder grün sind (L/300) und die seitliche Verschiebung höchstens H/300 beträgt.");
+ if(game.helped){game.passed=true;game.carry=Math.min(game.carry,Math.max(0,game.budget-cost()));$("prize").hidden=true;$("test").textContent="Nächstes Level ▶";return show("Das Haus steht","Mit Lösungsvorschlag gibt es keine Punkte. Beim nächsten Level schaffen Sie es selbst.","Nächstes Level ▶");}
+ const rest=Math.max(0,game.budget-cost()),left=Math.max(0,game.base-cost()),stars=left>game.base*.1?3:left>game.base*.04?2:1,raw=game.k*100+Math.round(left/game.base*400)+stars*50,pts=Math.round(raw*[1,1.5,2][diff]);
+ let news="";if(!game.passed){game.passed=true;const from=game.total,had=unlocked();game.total+=pts;game.carry=rest;game.done=Math.max(had,game.k);
+  try{game.best=Math.max(game.best,game.total);localStorage.setItem("bauplatzBest",game.best);localStorage.setItem("bauplatzDone",game.done);}catch(e){}
+  const u=UNLOCK.filter(x=>x[0]>had&&x[0]<=game.k);
+  reward(pts,from);if(u.length)setTimeout(()=>{[0,4,7,12,16,19].forEach((n,i)=>setTimeout(()=>ding(n,.5),i*90));},1700);}
+ prize(stars,rest);
+ show("Level geschafft!",`${pts} Punkte für dieses Level${diff?` (${["Einfach","Mittel","Schwer"][diff]}: Punkte × ${String([1,1.5,2][diff]).replace(".",",")})`:""}, insgesamt ${game.total}. Bestwert: ${game.best}.${news}`,"Nächstes Level ▶");
+ for(let k=1;k<=stars;k++)setTimeout(()=>{if(!$("result").hidden){$("rh").textContent="Level geschafft! "+"★".repeat(k);ding(k*4,.35);}},k*280);
+ $("test").textContent="Nächstes Level ▶";}
 function setMode(on){if(on){sandbox={floors:JSON.stringify(floors),roof:roofPitch,mat,vals:["snow","wind","live","quake"].map(k=>$(k).value)};
    let best=0;try{best=+localStorage.getItem("bauplatzBest")||0;}catch(e){}game={k:1,total:0,best};loadLevel(1);}
  else{game=null;floors=JSON.parse(sandbox.floors);roofPitch=sandbox.roof;mat=sandbox.mat;["snow","wind","live","quake"].forEach((k,i)=>{$(k).value=sandbox.vals[i];$(k).disabled=false;});stop();}
  sel=null;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",!!+b.dataset.mode===!!game));ui();}
+// ---------- Spielhilfen: Hinweise, Lösungsvorschlag, Belohnungen ----------
+const UNLOCK=[[1,"Richtkranz"],[3,"Dachgarten"],[5,"Fahne"],[7,"Wetterhahn"],[10,"Feuerwerk"]];
+const RANKS=["Praktikum","Werkstudium","Entwurfsbüro","Tragwerksplanung","Prüfingenieurwesen","Baumeisterschaft"];
+const solved=()=>{try{return+localStorage.getItem("bauplatzDone")||0;}catch(e){return game&&game.done||0;}};
+const unlocked=()=>Math.max(solved(),game&&game.done||0);
+const rank=()=>RANKS[UNLOCK.filter(u=>unlocked()>=u[0]).length];
+const cloneF=fl=>fl.map(f=>({a:f.a,b:f.b,l:f.l,r:f.r,d:f.d,m:f.m,el:f.el.map(e=>({...e,broken:false,N:0,nr:0}))}));
+function ding(i=0,len=.18){if(!ac||muted)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=740*Math.pow(2,i/12);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02);}
+// Punkte fliegen als Münzen in die Anzeige und klingen beim Ankommen
+function reward(pts,from){const st=$("stage"),R=st.getBoundingClientRect(),hr=$("hud").getBoundingClientRect(),g=game,N=10,TONES=[0,2,4,7,9,12,14,16,19,24];g.shown=from;
+ for(let k=0;k<N;k++)setTimeout(()=>{const c=document.createElement("span");c.className="coin";c.textContent="★";c.style.left=R.width/2+(Math.random()-.5)*180+"px";c.style.top="130px";st.appendChild(c);
+   const dx=hr.left-R.left+40-parseFloat(c.style.left),dy=hr.top-R.top+6-130;
+   const an=c.animate([{transform:"translate(0,0) scale(.4)"},{transform:`translate(${dx*.3}px,${-40-Math.random()*50}px) scale(1.6)`,offset:.35},{transform:`translate(${dx}px,${dy}px) scale(.8)`}],{duration:750,easing:"ease-in"});
+   an.onfinish=()=>{c.remove();ding(TONES[k]);if(game===g){g.shown=k===N-1?null:Math.round(from+pts*(k+1)/N);}};},350+k*110);}
+// kleiner Preis: Pokal in Bronze, Silber oder Gold und das gesparte Material
+function prize(stars,rest){const el=$("prize");
+ el.innerHTML=`<div><b>${"★".repeat(stars)}</b><span>${rest>0?`+${rest} Material gespart, das nehmen Sie ins nächste Level mit`:"Budget voll verbaut: nächstes Mal sparen lohnt sich"}</span></div>`;
+ el.hidden=false;}
+const redFields=()=>floors.reduce((a,f)=>a+(f.s&&f.s.fields?f.s.fields.filter(q=>q.n<WLIM).length:0),0);
+// Kosten je Bauteil: Einzelpreis und bereits verbaute Summe
+function partsUI(){
+ sizeCols();const sum={col:0,wall:0,rigid:0},num={col:0,wall:0,rigid:0};
+ for(const f of floors)for(const e of f.el){if(!(e.t in sum))continue;let c=elCost(e);for(const[x,on]of[["rigid",!!e.fb+!!e.ft]])if(on){const r=Math.round(COST[x]*on*mt(e).cost);c-=r;sum[x]+=r;num[x]+=+on;}sum[e.t]+=c;num[e.t]++;}
+ const k=MAT.beton.cost,one=t=>Math.round(COST[t]*k),unit={col:`${one("col")} je Stück`,wall:`${one("wall")} je Meter`,rigid:`${one("rigid")} je Ecke`};
+ for(const t in sum){const h=`<i>${unit[t]}</i><b>${num[t]?sum[t]:"–"}</b>`,el=$("c_"+t);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}}
+ const d=floors.reduce((a,f)=>a+slabCost(f),0),all=cost(),b=all-d-sum.col-sum.wall-sum.rigid,rest=game?game.budget-all:0;$("c_slab").textContent=d;$("c_base").textContent=b;
+ $("c_sum").textContent=all;$("c_suml").textContent=game?"Summe verbaut":"Baukosten";
+ $("cbar").hidden=!game;$("minus").hidden=$("plus").hidden=!!game;
+ if(!game){$("c_budget").textContent="ohne Grenze";$("c_carry").textContent="";$("c_rl").textContent="Noch übrig";$("c_rest").textContent="unbegrenzt";$("restrow").classList.remove("over");const red=redFields(),t=red?`Durchbiegung: ${red} ${red>1?"Felder":"Feld"} noch rot`:"Durchbiegung: alle Felder grün ✓";if($("hdef").textContent!==t){$("hdef").textContent=t;$("hdef").className=red?"bad":"";}return;}
+ $("c_budget").textContent=game.budget;$("c_carry").textContent=game.carry&&!game.passed?`(davon ${game.carry} gespart)`:"";
+ $("c_rl").textContent=rest<0?"Zu teuer um":"Noch übrig";$("c_rest").textContent=Math.abs(rest);$("restrow").classList.toggle("over",rest<0);
+ $("cfill").style.width=Math.min(100,all/game.budget*100)+"%";$("cfill").style.background=rest<0?"#d7261e":all>game.budget*.85?"#f08a00":"#3f8a4d";}
+function hintText(n){const out=[],v=game.v,vio=violation(),c=cost();
+ if(vio)return vio;
+ const loose=floors.map((f,i)=>braced(f)?0:i+1).filter(Boolean);
+ const keep={run,dyn};run=true;const test=cloneF(floors),own=floors;floors=test;vertical(1,true);
+ const over=floors.findIndex(f=>f.util>1||f.s&&f.s.fail);
+ let col=-1;floors.forEach((f,i)=>f.el.forEach(e=>{if(solid(e)&&e.N>capOf(e)&&col<0)col=i;}));
+ floors=own;run=keep.run;dyn=keep.dyn;
+ if(loose.length)out.push(`Geschoss ${loose.join(", ")} ${loose.length>1?"können":"kann"} seitlich umklappen: Dort fehlt eine Aussteifung. Am günstigsten ist eine schräg gestellte Stütze: Stütze setzen und Kopf oder Fuß zur Seite ziehen.`);
+ else if(over>=0)out.push(`Die Decke über Geschoss ${over+1} ist überlastet. Verkürzen Sie die Spannweite mit einer Stütze, oder machen Sie die Decke dicker.`);
+ else if(col>=0)out.push(`Im Geschoss ${col+1} ist eine Stütze oder Wand überlastet. Verteilen Sie die Last auf mehr Auflager.`);
+ else if(redFields())out.push("Die Durchbiegung ist noch zu groß: Alle roten Felder müssen grün werden. Verkürzen Sie die Spannweite, machen Sie die Decke dicker oder halten Sie die Auskragung.");
+ else if(c>game.budget)out.push(`Sie liegen ${c-game.budget} über dem Budget. Wandscheiben und dicke Decken sind teuer, Verbände billig.`);
+ else if(passes(cloneF(floors)))out.push(`Das hält. Starten Sie den Testlauf.${game.budget-c<game.budget*.1?"":" Für mehr Punkte geht vielleicht noch etwas Material heraus."}`);
+ else out.push("Unter Wind und Beben reicht die Aussteifung noch nicht. Verstärken Sie vor allem die unteren Geschosse, und setzen Sie die Elemente in allen Geschossen übereinander.");
+ if(n>1&&game.ref){const g=game.ref.f[0],k=t=>g.el.filter(e=>e.t===t).length,d=g.d;
+  out.push(`Aus einer Lösung: im Erdgeschoss Stützen: ${k("col")}, davon schräg: ${game.ref.f[0].el.filter(tilted).length}, Wandscheiben: ${k("wall")}, die Decken ${d>1.15?"dicker als jetzt üblich":d<.95?"eher schlank":"etwa normal dick"}.`);}
+ return out.join(" ");}
+function showHint(t){$("hinttext").textContent=t;$("hint").hidden=false;}
+function needRef(then){if(game.ref)return then();showHint("Ich suche eine Lösung …");const g=game;setTimeout(()=>{if(game!==g)return;g.ref=reference(g.v);if(!g.ref)return showHint("Für diese Aufgabe finde ich keinen Vorschlag.");then();},40);}
+function askHint(){if(run||dead)return;audio();ding(7,.12);game.hints=(game.hints||0)+1;if(game.hints<2)return showHint(hintText(1));needRef(()=>showHint(hintText(game.hints)));}
+function askSolution(){if(run)return;audio();if(dead){gone=99;stop();}
+ if(game.mine){floors=game.mine;game.mine=null;stop();$("solve").textContent="Lösung vorschlagen";$("hint").hidden=true;return;}
+ needRef(()=>{game.mine=cloneF(floors);floors=cloneF(game.ref.f);game.helped=true;stop();ding(12,.3);$("solve").textContent="Mein Entwurf zurück";showHint("Das ist ein möglicher Vorschlag, nicht die einzige Lösung. Starten Sie den Testlauf oder bauen Sie weiter. Mit Vorschlag gibt es für dieses Level keine Punkte.");});}
+// freigeschaltete Dinge auf dem Dach
+function trophies(t){const n=floors.length;if(!game||dead||!n)return;const d=unlocked(),f=floors[n-1],o=off(n-1),y=n*H+.18+(roofPitch?Math.min(3,(f.r-f.l)*.22):0),L=f.r-f.l,X=x=>px(x+o),mid=(f.l+f.r)/2;
+ const base=x=>py(y-defl(f,x));ctx.save();
+ if(d>=3)for(let k=0;k<Math.floor(L/1.6);k++){const x=f.l+.8+k*1.6;if(Math.abs(x-mid)<1)continue;const Y=base(x);ctx.fillStyle="#8a5a3a";ctx.fillRect(X(x)-S*.3,Y-S*.22,S*.6,S*.22);dot(X(x)-S*.14,Y-S*.34,S*.2,"#3f8a4d");dot(X(x)+S*.14,Y-S*.38,S*.24,"#4fa35a");dot(X(x),Y-S*.5,S*.07,"#e8543f");}
+ if(d>=1){const Y=base(mid),cy=Y-S*1.5;ln(X(mid),Y,X(mid),cy,"#7a5230",Math.max(2,S*.09));ctx.strokeStyle="#2f7d46";ctx.lineWidth=Math.max(3,S*.2);ctx.beginPath();ctx.arc(X(mid),cy,S*.48,0,7);ctx.stroke();["#d8251c","#f2b200","#1667d9"].forEach((c,i)=>ln(X(mid),cy+S*.45,X(mid)+(i-1)*S*.35+Math.sin(t*3+i)*S*.15,cy+S*1.05,c,Math.max(1.5,S*.07)));}
+ if(d>=5){const x=f.l+.3,Y=base(x),T=Y-S*1.7;ln(X(x),Y,X(x),T,"#555b62",Math.max(1.5,S*.07));ctx.fillStyle="#d8251c";ctx.beginPath();ctx.moveTo(X(x),T);for(let i=1;i<=6;i++)ctx.lineTo(X(x)+i*S*.19,T+Math.sin(t*5-i*.9)*S*.09*i/3);for(let i=6;i>=0;i--)ctx.lineTo(X(x)+i*S*.19,T+S*.55+Math.sin(t*5-i*.9)*S*.09*i/3);ctx.fill();}
+ if(d>=7){const x=f.r-.4,Y=base(x),T=Y-S*1.2;ln(X(x),Y,X(x),T,"#555b62",Math.max(1.5,S*.07));ctx.fillStyle="#d9a400";ctx.beginPath();ctx.ellipse(X(x),T-S*.2,S*.3,S*.18,0,0,7);ctx.fill();dot(X(x)+S*.28,T-S*.42,S*.12,"#d9a400");dot(X(x)+S*.3,T-S*.56,S*.06,"#d8251c");ctx.beginPath();ctx.moveTo(X(x)-S*.2,T-S*.2);ctx.lineTo(X(x)-S*.55,T-S*.55);ctx.lineTo(X(x)-S*.15,T-S*.05);ctx.fill();}
+ if(d>=10&&game.passed)for(let k=0;k<4;k++){const p=(t*.6+k*.27)%1,cx=px(mid+(k-1.5)*3.2),cy=py(y+3+(k%2)),R=p*S*2.2;ctx.globalAlpha=1-p;for(let i=0;i<14;i++){const a=i/14*6.283;dot(cx+Math.cos(a)*R,cy+Math.sin(a)*R+p*p*S,Math.max(1.5,S*.08),["#f2b200","#d8251c","#1667d9","#2f9e57"][k]);}ctx.globalAlpha=1;}
+ ctx.restore();}
 // ---------- Bedienung ----------
 addEventListener("pointerdown",()=>audio());addEventListener("keydown",()=>audio());
-function ui(){const lock=run||dead;$("floors").textContent=floors.length+(floors.length===1?" Geschoss":" Geschosse");$("minus").disabled=lock||!!game||floors.length<2;$("plus").disabled=lock||!!game||floors.length>=MAXF;$("new").disabled=lock;document.querySelectorAll("#mats button").forEach(b=>b.disabled=lock);document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=run);document.querySelectorAll("button[data-t]").forEach(b=>b.disabled=lock);}
-const HINT={move:"Bauteile direkt anfassen und ziehen, rechte Maustaste löscht. Decken ziehen Sie am Griff ↕ dicker oder dünner, Räume ziehen Sie an den braunen Griffen der Fassade breiter oder schmaler.",col:"Tippen Sie in ein Geschoss, um dort eine gelenkige Stütze zu stellen.",wall:"Wandscheibe: Sie trägt, steift aus und überbrückt große Spannweiten. Ins Geschoss tippen, dann an den Enden auf die Länge ziehen. Rechte Maustaste löscht.",brace:"Tippen Sie zwischen zwei Stützen, um das Feld mit einem Verband auszukreuzen.",rigid:"Tippen Sie eine Stütze an: Ihre Ecke zur Decke wird biegesteif (Rahmen).",del:"Tippen Sie an, was weg soll."};
+function ui(){const lock=run||dead;$("help").hidden=!game;if(!game)$("hint").hidden=true;$("solve").disabled=$("hintbtn").disabled=run;$("diff").hidden=!game;document.querySelectorAll("[data-diff]").forEach(b=>b.disabled=lock);$("floors").textContent=floors.length;$("minus").disabled=lock||!!game||floors.length<2;$("plus").disabled=lock||!!game||floors.length>=MAXF;$("new").disabled=lock;document.querySelectorAll("#mats button").forEach(b=>b.disabled=lock);document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=run);document.querySelectorAll("button[data-t]").forEach(b=>b.disabled=lock);}
+const HINT={move:"Bauteile direkt anfassen und ziehen, rechte Maustaste auf ein Bauteil löscht es. Decken antippen, dann am Griff ↕ dicker oder dünner ziehen, Räume ziehen Sie an den braunen Griffen der Fassade breiter oder schmaler.",col:"Tippen Sie in ein Geschoss, um dort eine gelenkige Stütze zu stellen. Ziehen Sie Kopf oder Fuß zur Seite, steht sie schräg und steift aus.",wall:"Wandscheibe: Sie trägt, steift aus und überbrückt große Spannweiten. Im Geschoss drücken und nach links oder rechts auf die gewünschte Länge ziehen. Rechte Maustaste löscht.",strut:"Strebe: Ersten Punkt antippen (Stützenfuß, Stützenkopf oder irgendwo an einer Decke), dann den zweiten. Sie überträgt Zug und Druck, nur an ihren Enden.",brace:"Zwischen zwei Stützen steift der Verband das Feld aus. In einer Auskragung fängt er die Decken ab.",rigid:"Rahmenecke: Tippen Sie das obere oder untere Ende einer Stütze an. Es geht auch beides.",del:"Tippen Sie an, was weg soll."};
 let drag=null;
 function grip(f){return f.l+(f.r-f.l)*.28;}
 const skinGrip=(j,k)=>{const R=room(j);const x=k==="l"?R.a:R.b,d=(j?defl(floors[j-1],x):0)*.26+defl(floors[j],x)*.74;return{x:k==="l"?R.a-.08:R.b+.08,y:j*H+H*.74-d};};
 function world(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-OX)/S,y:(GY-(e.clientY-r.top))/S};}
+function grab(f,e,p,tol){if(e.t==="strut")return 99;if(e.t==="wall")return Math.max(.25,Math.abs(e.x-p.x)-ww(e)/2+.4);
+ if(tilted(e)){const v=clamp((p.y-floors.indexOf(f)*H)/H,0,1);return Math.abs(e.x+(hx(e)-e.x)*v-p.x);}
+ if(e.t==="brace"){if(onBrace(f,e,p)<Math.max(.25,10/S))return .13;const r=reach(f,e);if(r&&p.x>r[0]&&p.x<r[1])return tol*.6;}return Math.abs(e.x-p.x);}
+// Abstand zu den Stäben eines Verbands: so lässt er sich auf jeder seiner Linien greifen und löschen, auch nah an der Stütze
+function onBrace(f,e,p){const j=floors.indexOf(f),y=p.y-j*H,seg=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,t=clamp(((p.x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-x1-t*dx,y-y1-t*dy);};
+ const r=bay(f,e);if(r)return Math.min(seg(r[0],0,r[1],H),seg(r[0],H,r[1],0));const k=strut(f,e);if(!k)return 99;return Math.min(seg(k.foot,0,k.tip,H),j?Math.min(seg(k.foot,H,k.tip,0),seg(k.tip,0,k.tip,H)):99);}
 function hit(p){const j=Math.floor(p.y/H),tol=Math.max(.7,16/S);
- if(tool!=="del"&&sel&&sel.el&&selected()&&(sel.el.t==="col"))for(const s of[-1,1])if(Math.hypot(p.x-(sel.el.x+s*(.11*(sel.el.k||1)+.45)),p.y-(sel.i*H+H*.55))<Math.max(.4,14/S))return{i:sel.i,el:sel.el,width:true,col:true,side:s,x0:p.x,k0:sel.el.k||1};
+ if(tool!=="del"&&sel&&sel.el&&selected()&&(sel.el.t==="col"))for(const s of[1])if(Math.hypot(p.x-((sel.el.x+hx(sel.el))/2+s*(.11*(sel.el.k||1)+.45)),p.y-(sel.i*H+H*.55))<Math.max(.4,14/S))return{i:sel.i,el:sel.el,width:true,col:true,side:s,x0:p.x,k0:sel.el.k||1};
  if(tool!=="del"&&sel&&sel.el&&selected()&&(sel.el.t==="wall"))for(const s of[-1,1])if(Math.hypot(p.x-(sel.el.x+s*ww(sel.el)/2),p.y-(sel.i*H+H*.55))<Math.max(.6,18/S))return{i:sel.i,el:sel.el,width:true,side:s,fixed:sel.el.x-s*ww(sel.el)/2};
  if(tool!=="del")for(let i=0;i<floors.length;i++)for(const k of["l","r"]){const h=skinGrip(i,k);if(Math.abs(p.x-h.x)<Math.max(.4,11/S)&&Math.abs(p.y-h.y)<Math.max(.55,15/S))return{i,skin:k};}
- for(let i=0;i<floors.length;i++)if(Math.hypot(p.x-grip(floors[i]),p.y-((i+1)*H-defl(floors[i],grip(floors[i]))))<Math.max(.75,22/S))return{i,thick:true};
+ for(let i=0;i<floors.length;i++)if(sel&&!sel.el&&sel.i===i&&Math.hypot(p.x-grip(floors[i]),p.y-((i+1)*H-defl(floors[i],grip(floors[i]))))<Math.max(.75,22/S))return{i,thick:true};
  for(let i=0;i<floors.length;i++)if(Math.abs(p.y-((i+1)*H-defl(floors[i],clamp(p.x,floors[i].l,floors[i].r))))<Math.max(.45,9/S,.2*(floors[i].d||1))&&p.x>floors[i].l&&p.x<floors[i].r)return{i,slab:true};
- if(j<0||j>=floors.length)return null;const f=floors[j];let best=null,bd=tol;for(const e of f.el){const d=e.t==="wall"?Math.max(.25,Math.abs(e.x-p.x)-ww(e)/2+.4):Math.abs(e.x-p.x);if(d<bd){bd=d;best=e;}}return best?{i:j,el:best}:{i:j};}
+ if(tool!=="del"){const rod=rodAt(p);if(rod)return rod;}
+ if(j<0||j>=floors.length)return null;const f=floors[j];let best=null,bd=tol;for(const e of f.el){const d=grab(f,e,p,tol);if(d<bd){bd=d;best=e;}}return best?{i:j,el:best}:{i:j};}
 // Bauteil unter dem Zeiger (ohne Griffe), für die rechte Maustaste
-function elAt(p){const j=Math.floor(p.y/H),f=floors[j];if(!f)return null;let best=null,bd=Math.max(.7,16/S);for(const e of f.el){const d=e.t==="wall"?Math.max(.25,Math.abs(e.x-p.x)-ww(e)/2+.4):Math.abs(e.x-p.x);if(d<bd){bd=d;best=e;}}return best&&{f,el:best};}
+function elAt(p){const rod=rodAt(p);if(rod)return{f:floors[rod.i],el:rod.el};const j=Math.floor(p.y/H),f=floors[j];if(!f)return null;let best=null,bd=Math.max(.7,16/S);for(const e of f.el){const d=grab(f,e,p,Math.max(.7,16/S));if(d<bd){bd=d;best=e;}}return best&&{f,el:best};}
 function remove(t){if(!t)return;t.f.el.splice(t.f.el.indexOf(t.el),1);sel=null;crack(.15);}
 // Antippen mit gewähltem Bauteil: setzen (bzw. Rahmenecke umschalten)
 function place(p){const j=Math.min(floors.length-1,Math.max(0,Math.floor(p.y/H))),g=floors[j],gx=clamp(snap(p.x),g.l,g.r);let e=null;
- if(tool==="rigid"){const c=g.el.filter(e=>e.t==="col").sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];if(!c||Math.abs(c.x-p.x)>=1.2)return;c.rigid=!c.rigid;e=c;}
+ if(tool==="rigid"){let h=headAt(p);if(!h){const i=Math.floor(p.y/H),f=floors[i];if(f){const v=clamp((p.y-i*H)/H,0,1),at=e=>e.x+(hx(e)-e.x)*v,c=f.el.filter(e=>e.t==="col"&&!e.broken&&Math.abs(at(e)-p.x)<.8).sort((a,b)=>Math.abs(at(a)-p.x)-Math.abs(at(b)-p.x))[0];if(c)h={i,el:c,end:v<.5?"x":"x2"};}}
+  if(!h)return msg("Rahmenecke: Tippen Sie das obere oder untere Ende einer Stütze an.");const key=h.end==="x"?"fb":"ft",e=h.el;delete e.rigid;if(e[key])delete e[key];else e[key]=true;sel={i:h.i,el:e};ui();msg(`${h.end==="x"?"Unten":"Oben"} ${e[key]?"ist die Ecke jetzt biegesteif":"ist das Ende wieder gelenkig"}.`);return;}
+ 
  else{if(p.x<g.l-.3||p.x>g.r+.3)return;
-  if(tool==="brace"){if(!bay(g,{x:p.x}))return msg("Ein Verband braucht links und rechts eine Stütze oder Wand.");g.el.push(e={t:"brace",x:p.x,m:mat});}
+  if(tool==="brace"){const r=reach(g,{t:"brace",x:p.x});if(r&&g.el.some(o=>{const q=o.t==="brace"&&reach(g,o);return q&&q[0]===r[0]&&q[1]===r[1];}))return msg("In diesem Feld sitzt schon ein Verband.");if(!r)return msg("Ein Verband braucht links und rechts eine Stütze oder Wand, oder er stützt eine Auskragung ab.");g.el.push(e={t:"brace",x:p.x,m:mat});}
   else if(tool==="wall"){if(g.el.some(o=>o.t==="wall"&&Math.abs(o.x-gx)<ww(o)/2+2))return;g.el.push(e={t:"wall",x:clamp(gx,g.l+2,Math.max(g.l+2,g.r-2)),w:4,m:mat});msg("Wandscheibe: An den Pfeilen ↔ ziehen Sie sie auf die Länge.");}
   else{if(g.el.some(o=>o.t==="col"&&Math.abs(o.x-gx)<.6))return;g.el.push(e={t:tool,x:gx,m:mat});}}
  sel={i:j,el:e};crack(.15);}
 cv.oncontextmenu=ev=>ev.preventDefault();
+// Rückgängig: nach jeder abgeschlossenen Aktion den Entwurf merken
+const past=[],future=[];let nowS=null,ctxS=null;
+const snapS=()=>JSON.stringify({roofPitch,floors},(k,v)=>["broken","nr","N","k","hang","util","lat","s"].includes(k)?undefined:v);
+function track(){if(!run&&!dead&&!drag){const c=game?"g"+game.k:"s";if(c!==ctxS){ctxS=c;past.length=future.length=0;nowS=snapS();}else{const t=snapS();if(t!==nowS){past.push(nowS);future.length=0;if(past.length>60)past.shift();nowS=t;}}}$("undo").disabled=run||dead||!past.length;$("redo").disabled=run||dead||!future.length;}
+function travel(from,to,text){if(run||dead||drag||!from.length)return;to.push(nowS);nowS=from.pop();const o=JSON.parse(nowS);floors=o.floors;roofPitch=o.roofPitch;sel=null;stop();$("result").hidden=true;msg(text);}
+const undo=()=>travel(past,future,"Letzte Aktion rückgängig gemacht."),redo=()=>travel(future,past,"Aktion wiederhergestellt.");
+$("undo").onclick=undo;$("redo").onclick=redo;
+addEventListener("keydown",ev=>{if(!(ev.ctrlKey||ev.metaKey))return;const k=ev.key.toLowerCase();if(k==="z"||k==="y"){ev.preventDefault();k==="y"||ev.shiftKey?redo():undo();}});
+// Rechtsklick in den Hintergrund oder Doppelklick neben das Haus: Werkzeug ablegen, freie Hand
+function freeHand(){tool="move";sel=null;rodStart=null;rodHover=null;press();msg("Freie Hand: Bauteile anfassen und ziehen.");}
+cv.ondblclick=ev=>{if(run||dead)return;const p=world(ev),f=floors[Math.floor(p.y/H)];if(!f||p.x<f.l-.3||p.x>f.r+.3)freeHand();};
 // Anfassen geht immer: Ziehen verschiebt, Antippen wählt aus oder setzt das gewählte Bauteil
+cv.addEventListener("pointermove",ev=>{const r=cv.getBoundingClientRect();ptr={x:ev.clientX-r.left,y:ev.clientY-r.top};});
+for(const n of["pointerleave","pointerdown"])cv.addEventListener(n,()=>{ptr=null;tipOn=null;$("tip").hidden=true;});
 cv.onpointerdown=ev=>{audio();if(run||dead)return;$("result").hidden=true;calm();const p=world(ev);
- if(ev.button===2)return remove(elAt(p));if(ev.button>0)return;
+ if(ev.button===2){if(rodStart){rodStart=null;return msg(HINT.strut);}const t=elAt(p);return t?remove(t):freeHand();}if(ev.button>0)return;
+ if(tool!=="del"){const d=headAt(p);if(d){sel={i:d.i,el:d.el};drag={head:d,h:{i:d.i},p0:p,hold:true,click:tool!=="move"};msg("Kopf oder Fuß entlang der Decke ziehen, um die Stütze schräg zu stellen.");cv.setPointerCapture(ev.pointerId);return;}}
+ if(tool!=="del"&&!rodStart){let d=rodHandle(p),end=true;
+  if(!d&&tool!=="wall"&&Math.abs(p.y-Math.round(p.y/H)*H)>.35){const r=rodAt(p);if(r){const q=rodPts(r.i,r.el);d={i:r.i,e:r.el,at:{k:r.i,x:q.x1},other:{k:r.i+r.el.up,x:q.x2}};end=false;}}
+  if(d){sel={i:d.i,el:d.e};drag={rod:d,end,p0:p,hold:true,h:{i:d.i}};msg("Strebe: An den Endpunkten ziehen Sie sie an eine neue Stelle, in der Mitte verschieben Sie sie als Ganzes.");cv.setPointerCapture(ev.pointerId);return;}}
+ if(tool==="strut"){const q=snapRod(p);if(!rodStart){rodStart=q;rodHover=q;rodDown={x:ev.clientX,y:ev.clientY};sel=null;msg("Strebe angesetzt. Jetzt den zweiten Punkt an einer anderen Decke oder am Boden antippen. Rechte Maustaste bricht ab.");cv.setPointerCapture(ev.pointerId);}else finishRod(q);return;}
  const h=hit(p);if(tool==="del")return remove(elAt(p));
+ if(tool==="wall"&&!(h&&(h.width||h.skin||h.thick||h.slab||(h.el&&h.el.t==="wall")))){const j=Math.floor(p.y/H),g=floors[j];if(!g||p.x<g.l-.3||p.x>g.r+.3)return;sel=null;drag={draw:true,h:{i:j},x0:edgeSnap(j,p.x),el:null};msg("Wandscheibe aufziehen: nach links oder rechts ziehen und loslassen.");cv.setPointerCapture(ev.pointerId);return;}
  sel=h&&(h.el||h.slab||h.thick)?{i:h.i,el:h.el}:null;if(!h)return;const f=floors[h.i];
- if(h.skin){drag={h,a0:f.a,b0:f.b,x0:floors.map(g=>g.el.map(e=>e.x)),need:game?startFloors(game.v)[h.i]:null};msg(game?"Fassade: Herausziehen geht, die Decken wandern mit. Die geforderte Fläche bleibt Pflicht.":"Fassade: Herausziehen nimmt die Decken mit. Beim Hineinschieben bleiben sie, wo ein Nachbargeschoss sie braucht.");}
+ if(h.skin){drag={h,a0:f.a,b0:f.b,x0:floors.map(g=>g.el.map(e=>e.x)),x20:floors.map(g=>g.el.map(e=>e.x2)),need:game?startFloors(game.v)[h.i]:null};msg(game?"Fassade: Herausziehen geht, die Decken wandern mit. Die geforderte Fläche bleibt Pflicht.":"Fassade: Herausziehen nimmt die Decken mit. Beim Hineinschieben bleiben sie, wo ein Nachbargeschoss sie braucht.");}
  else if(h.thick){drag={h,thick:true,y0:p.y,d0:f.d||1};msg("Decke nach oben ziehen: dicker. Sie trägt mehr, wiegt aber auch mehr.");}
  else if(h.width){drag={h};msg(h.col?"Nach außen ziehen: dickere Stütze, nach innen: schlanker.":"Nur diese Seite wandert, die andere bleibt stehen. Sie rastet auf den Stützenachsen ein.");}
  else{const click=tool!=="move"&&!(h.el&&h.el.t===tool); // Bauteil anderer Art: Antippen setzt trotzdem
   if(!h.el&&!h.slab){if(click)place(p);return;}
-  msg(selName()+(h.el&&h.el.t==="col"?" ("+colCm(h.el)+" cm) ausgewählt. Ziehen verschiebt, die Pfeile ↔ ändern die Dicke.":" ausgewählt. Ziehen verschiebt, unten wechseln Sie das Material."));drag={h,y0:p.y,d0:f.d||1,p0:p,click,hold:true};}
+  msg(selName()+(h.el&&h.el.t==="col"?" ("+colCm(h.el)+" cm) ausgewählt. Ziehen verschiebt, die Pfeile ↔ ändern die Dicke.":" ausgewählt. Ziehen verschiebt."));drag={h,y0:p.y,d0:f.d||1,p0:p,click,hold:true};}
+ if(drag&&(h.skin||h.width||(h.el&&h.el.t!=="strut")))drag.links=rodLinks(h.skin?null:h.el);
  cv.setPointerCapture(ev.pointerId);};
-cv.onpointermove=ev=>{const p=world(ev);if(!drag){const h=!run&&!dead&&tool!=="del"&&hit(p);cv.style.cursor=h&&(h.el||h.skin||h.thick||h.width||h.slab)?(h.skin||h.width?"ew-resize":h.thick||h.slab?"ns-resize":"grab"):"default";return;}
+cv.onpointermove=ev=>{const p=world(ev);if(tool==="strut"&&!drag&&!run&&!dead){rodHover=snapRod(p);cv.style.cursor=!rodStart&&rodHandle(p)?"grab":"crosshair";return;}
+ if(drag&&drag.head)return dragHead(p);
+ if(drag&&drag.rod)return dragRod(p);
+ if(drag&&drag.draw)return drawWall(p);if(!drag){const h=!run&&!dead&&tool!=="del"&&(headAt(p)?{skin:1}:hit(p));cv.style.cursor=h&&(h.el||h.skin||h.thick||h.width||h.slab)?(h.skin||h.width?"ew-resize":h.thick||h.slab?"ns-resize":"grab"):"default";return;}
  const{h}=drag,f=floors[h.i];if(drag.hold){if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)<Math.max(.2,6/S))return;drag.hold=false;drag.click=false;}
  if(h.slab&&!drag.thick){if(Math.abs(p.y-drag.y0)<.25)return;drag.thick=true;}
  if(drag.thick){f.d=clamp(drag.d0+(p.y-drag.y0)*1.6,.7,3);}
@@ -860,30 +1236,100 @@ cv.onpointermove=ev=>{const p=world(ev);if(!drag){const h=!run&&!dead&&tool!=="d
   if(drag.a0===drag.b0){if(v===drag.a0)return;k=v<drag.a0?"l":"r";} // offenes Geschoss: die Richtung entscheidet die Seite
   if(k==="l")f.a=Math.min(v,drag.b0);else f.b=Math.max(v,drag.a0);
   if(game){f.a=Math.min(f.a,drag.need.a);f.b=Math.max(f.b,drag.need.b);} // im Spiel bleibt die geforderte Fläche Pflicht
-  sync();floors.forEach((g,n)=>g.el.forEach((e,m)=>e.x=clamp(drag.x0[n][m],g.l,g.r)));}
- else if(h.col){h.el.d=clamp(h.k0+h.side*(p.x-h.x0)*1.4,.6,2.2);h.el.k=h.el.d;msg("Stütze: "+colCm(h.el)+" cm dick. Dicker trägt mehr und kostet mehr.");}
+  sync();floors.forEach((g,n)=>g.el.forEach((e,m)=>{if(e.t!=="strut")e.x=clamp(drag.x0[n][m],g.l,g.r);if(e.t==="col"&&drag.x20[n][m]!==undefined)e.x2=clamp(drag.x20[n][m],g.l,g.r);}));}
+ else if(h.col){h.el.d=clamp(h.k0+h.side*(p.x-h.x0)*1.4,.6,2.2);h.el.k=h.el.d;msg("Stütze: "+colCm(h.el)+" cm dick. Dicker trägt mehr.");}
  else if(h.width){ // nur die angefasste Seite wandert, die andere bleibt stehen; rastet auf Stützenachsen ein
   const axis=floors.flatMap(g=>g.el.filter(e=>e.t==="col").map(e=>e.x)).find(x=>Math.abs(x-p.x)<.3),edge=axis??snap(p.x),
-   w=clamp((edge-h.fixed)*h.side,1,12);h.el.w=w;h.el.x=h.fixed+h.side*w/2;}
- else if(h.el)h.el.x=clamp(h.el.t==="brace"?p.x:snap(p.x),f.l,f.r);};
-cv.onpointerup=cv.onpointercancel=ev=>{if(drag&&drag.click&&ev.type==="pointerup")place(drag.p0);if(drag&&drag.thick){vertical(1,true);msg(floors[drag.h.i].util>1?"Die Decke ist noch überlastet: dicker ziehen oder eine Stütze setzen.":"Die Decke trägt. Die Farbe zeigt, wie stark sie beansprucht ist.");}drag=null;};
+   w=clamp((edge-h.fixed)*h.side,1,Math.max(1,wallRoom(h.i,h.fixed,h.side,h.el)));h.el.w=w;h.el.x=h.fixed+h.side*w/2;followRods();}
+ else if(h.el&&h.el.t==="col"){const d=hx(h.el)-h.el.x,v=clamp((drag.p0.y-h.i*H)/H,0,1),x=clamp(snap(p.x-d*v),Math.max(f.l,f.l-d),Math.min(f.r,f.r-d));h.el.x=x;if(d)h.el.x2=x+d;}
+ else if(h.el&&h.el.t!=="strut")h.el.x=clamp(h.el.t==="brace"?p.x:snap(p.x),f.l,f.r);
+ followRods();};
+cv.onpointerup=cv.onpointercancel=ev=>{if(drag&&drag.head){const d=drag;drag=null;if(d.hold&&d.click&&ev.type==="pointerup")place(d.p0);return;}
+ if(drag&&drag.rod){const d=drag;drag=null;if(d.hold&&ev.type==="pointerup"){if(tool==="strut"&&d.end){rodStart={...d.rod.at};rodHover=rodStart;sel=null;msg("Strebe angesetzt. Jetzt den zweiten Punkt antippen. Rechte Maustaste bricht ab.");}else if(tool!=="move"&&tool!=="strut")place(d.p0);}return;}
+ if(tool==="strut"&&rodStart&&rodDown&&ev.type==="pointerup"){const moved=Math.hypot(ev.clientX-rodDown.x,ev.clientY-rodDown.y);rodDown=null;if(moved>18)finishRod(snapRod(world(ev)));}
+ if(drag&&drag.draw){if(!drag.el)msg("Wandscheibe: Drücken und nach links oder rechts ziehen.");drag=null;return;}
+ if(drag&&drag.click&&ev.type==="pointerup")place(drag.p0);if(drag&&drag.thick){vertical(1,true);msg(floors[drag.h.i].util>1?"Die Decke ist noch überlastet: dicker ziehen oder eine Stütze setzen.":"Die Decke trägt. Die Farbe zeigt, wie stark sie beansprucht ist.");}drag=null;};
+// ---------- freie Streben: von Punkt zu Punkt, an Decken und Boden ----------
+let rodStart=null,rodHover=null,rodDown=null;
+const ext=k=>floors[Math.max(0,k-1)]; // Ebene 0 = Boden, Ebene k = Decke über Geschoss k
+const rodOK=(i,e)=>i+e.up<=floors.length;
+function rodPts(i,e){const a=ext(i),b=ext(i+e.up);return{x1:clamp(e.x,a.l,a.r),x2:clamp(e.x2,b.l,b.r)};}
+const lvlPt=(k,x)=>[px(x+(k?off(k-1):0)),py(k*H-(k?defl(floors[k-1],x):0))];
+function rodXY(i,e){const q=rodPts(i,e);return[lvlPt(i,q.x1),lvlPt(i+e.up,q.x2)];}
+// Stützen- und Wandachsen, die an einer Ebene ansetzen (darunter: Köpfe, darüber: Füße)
+const axes=(k,below)=>[...(floors[k-1]?floors[k-1].el.filter(o=>solid(o)&&!o.broken&&!o.hang).flatMap(o=>o.t==="wall"?[o.x-ww(o)/2,o.x+ww(o)/2]:[hx(o)]):[]),...(!below&&floors[k]?floors[k].el.filter(o=>solid(o)&&!o.broken&&!o.hang).flatMap(o=>o.t==="wall"?[o.x-ww(o)/2,o.x+ww(o)/2]:[o.x]):[])];
+const anchored=(k,x)=>k===0||axes(k,true).some(a=>Math.abs(a-x)<.3);
+const bracing=e=>e.up===1&&Math.abs(e.x2-e.x)>=.5; // über mehrere Geschosse ohne Zwischenknoten hält sie die Zwischendecke nicht
+function snapRod(p){const k=clamp(Math.round(p.y/H),0,floors.length),f=ext(k);let x=clamp(snap(p.x),f.l,f.r),bd=.45;for(const a of axes(k)){const d=Math.abs(a-p.x);if(d<bd){bd=d;x=clamp(a,f.l,f.r);}}return{k,x};}
+function finishRod(q){if(!rodStart)return;if(q.k===rodStart.k)return msg("Eine Strebe verbindet zwei verschiedene Ebenen: Boden und Decke oder zwei Decken.");
+ const[a,b]=q.k>rodStart.k?[rodStart,q]:[q,rodStart],e={t:"strut",x:a.x,x2:b.x,up:b.k-a.k,m:mat},f=floors[a.k];
+ if(f.el.some(o=>o.t==="strut"&&o.up===e.up&&Math.abs(o.x-e.x)<.1&&Math.abs(o.x2-e.x2)<.1))return msg("Dort sitzt schon eine Strebe.");
+ f.el.push(e);sel={i:a.k,el:e};rodStart=null;crack(.15);msg(`Strebe gesetzt: ${rodLen(e).toFixed(1).replace(".",",")} m, ${elCost(e)} Material.`+(floors.some(g=>!braced(g))?" Noch fehlt eine Aussteifung: Ohne sie weicht das Haus seitlich aus.":""));}
+function rodAt(p){const tol=Math.max(.2,9/S);let best=null,bd=tol;const X=px(p.x),Y=py(p.y);
+ floors.forEach((f,i)=>f.el.forEach(e=>{if(e.t!=="strut"||!rodOK(i,e))return;const q=rodPts(i,e),y1=i*H,y2=(i+e.up)*H,dx=q.x2-q.x1,dy=y2-y1,t=clamp(((p.x-q.x1)*dx+(p.y-y1)*dy)/(dx*dx+dy*dy),0,1),d=Math.hypot(p.x-q.x1-t*dx,p.y-y1-t*dy);if(d<bd){bd=d;best={i,el:e};}}));
+ const g=floors[Math.floor(p.y/H)];if(best&&g&&g.el.some(o=>o.t==="col"&&Math.abs(o.x-p.x)<Math.min(bd,.2)))return null;return best;}
+function rodPreview(){if(run||dead||tool!=="strut"||!rodHover)return;const h=lvlPt(rodHover.k,rodHover.x),r=Math.max(5,S*.18);
+ if(rodStart){const a=lvlPt(rodStart.k,rodStart.x);ctx.setLineDash([9,5]);ln(a[0],a[1],h[0],h[1],"#1667d9",3);ctx.setLineDash([]);dot(a[0],a[1],r,"#1667d9");
+  if(rodStart.k!==rodHover.k){const len=Math.hypot(rodHover.x-rodStart.x,(rodHover.k-rodStart.k)*H),t=`${len.toFixed(1).replace(".",",")} m · ${rodCost(len,mat)}`,mx=(a[0]+h[0])/2,my=(a[1]+h[1])/2;ctx.font="800 13px system-ui,sans-serif";const w=ctx.measureText(t).width+14;ctx.fillStyle="#1667d9";ctx.beginPath();ctx.roundRect(mx-w/2,my-11,w,22,11);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,mx,my+1);ctx.textAlign="start";ctx.textBaseline="alphabetic";}}
+ dot(h[0],h[1],r,"#1667d9");dot(h[0],h[1],r*.55,"#fff");}
+// ---------- gesetzte Streben nachträglich bearbeiten ----------
+// Endpunkt unter dem Zeiger (die ausgewählte Strebe hat Vorrang)
+function rodHandle(p){const tol=Math.max(.45,13/S);let best=null,bd=tol;
+ floors.forEach((f,i)=>f.el.forEach(e=>{if(e.t!=="strut"||!rodOK(i,e))return;const q=rodPts(i,e),ends=[{k:i,x:q.x1},{k:i+e.up,x:q.x2}];
+  ends.forEach((a,n)=>{const d=Math.hypot(p.x-a.x,p.y-(a.k*H-(a.k?defl(floors[a.k-1],a.x):0)))-(sel&&sel.el===e?.15:0);if(d<bd){bd=d;best={i,e,at:a,other:ends[1-n]};}});}));return best;}
+// Strebe neu zwischen zwei Punkte legen; sie gehört immer zum Geschoss ihres unteren Endes
+function setRod(d,a,b){const[lo,hi]=a.k<b.k?[a,b]:[b,a],old=floors[d.i].el;if(lo.k!==d.i){old.splice(old.indexOf(d.e),1);floors[lo.k].el.push(d.e);d.i=lo.k;}
+ d.e.x=lo.x;d.e.x2=hi.x;d.e.up=hi.k-lo.k;sel={i:d.i,el:d.e};msg(`Strebe ${rodLen(d.e).toFixed(1).replace(".",",")} m, ${elCost(d.e)} Material.`);}
+function dragRod(p){const d=drag.rod;if(drag.hold){if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)<Math.max(.2,6/S))return;drag.hold=false;}
+ if(drag.end){const q=snapRod(p);if(q.k===d.other.k){q.k=d.at.k;const f=ext(q.k);q.x=clamp(q.x,f.l,f.r);}d.at=q;setRod(d,q,d.other);}
+ else{const a=ext(d.at.k),b=ext(d.other.k),dx=clamp(snap(p.x-drag.p0.x),Math.max(a.l-d.at.x,b.l-d.other.x),Math.min(a.r-d.at.x,b.r-d.other.x));setRod(d,{k:d.at.k,x:d.at.x+dx},{k:d.other.k,x:d.other.x+dx});}}
+// Streben, die an Stützenfuß, Stützenkopf oder Wandende hängen, wandern beim Verschieben mit
+function rodLinks(only){const out=[];floors.forEach((f,j)=>f.el.forEach(r=>{if(!tilted(r)||r===only)return;
+ for(const[key,k]of[["x",j],["x2",j+1]])for(const[g,below]of[[floors[k-1],true],[floors[k],false]]){if(!g)continue;let done=false;for(const o of g.el){if(!solid(o)||o===r||(only&&o!==only))continue;
+   for(const side of o.t==="wall"?[-1,1]:[0]){const at=()=>side?o.x+side*ww(o)/2:below?hx(o):o.x;if(Math.abs(r[key]-at())<.12){out.push({r,key,at});done=true;break;}}if(done)break;}if(done)break;}}));return out;}
+// Kopf oder Fuß einer Stütze unter dem Zeiger: entlang der Decke verschieben stellt sie schräg
+function headAt(p){let best=null,bd=Math.max(.45,12/S);floors.forEach((f,i)=>f.el.forEach(e=>{if(e.t!=="col"||e.broken)return;for(const end of["x2","x"]){const x=end==="x"?e.x:hx(e),y=end==="x"?(i?i*H-defl(floors[i-1],x):0):(i+1)*H-defl(f,x),dy=p.y-y;
+   if(end==="x2"?dy<-.7||dy>.05:dy>.7||dy<-.05)continue;let dx=Math.abs(p.x-x);if(sel&&sel.el===e)dx-=.15;if(dx<bd){bd=dx;best={i,el:e,end};}}}));return best;}
+function dragHead(p){const{i,el:e,end}=drag.head,f=floors[i];if(drag.hold){if(Math.abs(p.x-drag.p0.x)<Math.max(.25,6/S))return;drag.hold=false;}
+ const other=end==="x"?hx(e):e.x,g=floors[end==="x"?i-1:i+1];let x=clamp(snap(p.x),f.l,f.r),bd=.45;
+ for(const a of[other,...(g?g.el.filter(o=>solid(o)&&o!==e).flatMap(o=>o.t==="wall"?[o.x-ww(o)/2,o.x+ww(o)/2]:[end==="x"?hx(o):o.x]):[])]){const d=Math.abs(a-p.x);if(d<bd){bd=d;x=clamp(a,f.l,f.r);}}
+ const foot=end==="x"?x:e.x;let head=end==="x"?other:x;e.x=foot;if(Math.abs(head-foot)<.5)delete e.x2;else{e.x2=head;delete e.rigid;}
+ msg(tilted(e)?`Schräge Stütze: ${Math.round(Math.atan2(H,Math.abs(e.x2-e.x))*180/Math.PI)}° zur Waagerechten, ${elCost(e)} Material. Sie steift das Geschoss aus, am wirksamsten um 45°.`:`Stütze steht senkrecht, ${elCost(e)} Material.`);}
+// Keine Gelenksymbole. Griffpunkte nur an der ausgewählten Stütze.
+function headRings(){if(dead)return;floors.forEach((f,i)=>{for(const e of f.el)if(e.t==="col"&&!e.broken){
+  for(const[x,y,o,end]of[[hx(e),(i+1)*H-defl(f,hx(e))-.16*(f.d||1),1,i],[e.x,i?i*H-defl(floors[i-1],e.x)+.14*(floors[i-1].d||1):0,-1,i-1]]){const X=px(x+(run?off(end):0)),Y=py(y);
+   if(!run&&tool!=="del"&&sel&&sel.el===e){const r=Math.max(4,S*.12),Yg=Y+o*Math.max(4,S*.14);dot(X,Yg,r+2,"#1667d9");dot(X,Yg,r,"#fff");}}}});}
+const followRods=()=>{for(const l of drag.links||[])l.r[l.key]=l.at();};
+// ---------- Wandscheibe in beliebiger Länge aufziehen ----------
+// freie Länge von einer festen Kante aus bis zum Deckenrand oder zur nächsten Scheibe
+function wallRoom(j,from,side,me){const g=floors[j];let lim=side>0?g.r:g.l;for(const o of g.el){if(o.t!=="wall"||o===me)continue;const edge=o.x-side*ww(o)/2;if(side*(edge-from)>=-.01&&side*(edge-lim)<0)lim=edge;}return Math.max(0,side*(lim-from));}
+function edgeSnap(j,x){const g=floors[j],a=floors.flatMap(f=>f.el.filter(e=>e.t==="col").map(e=>e.x)).find(c=>Math.abs(c-x)<.3);return clamp(a??snap(x),g.l,g.r);}
+function drawWall(p){const j=drag.h.i,x1=edgeSnap(j,p.x),side=x1>=drag.x0?1:-1,w=Math.min(Math.abs(x1-drag.x0),wallRoom(j,drag.x0,side,drag.el)),g=floors[j];
+ if(w<.5){if(drag.el){g.el.splice(g.el.indexOf(drag.el),1);drag.el=null;sel=null;}return;}
+ if(!drag.el){drag.el={t:"wall",x:0,w,m:mat};g.el.push(drag.el);sel={i:j,el:drag.el};crack(.15);}
+ drag.el.w=w;drag.el.x=drag.x0+side*w/2;msg(`Wandscheibe ${w.toFixed(1).replace(".",",")} m, ${elCost(drag.el)} Material.`);}
 function press(){document.querySelectorAll("button[data-t]").forEach(o=>o.setAttribute("aria-pressed",o.dataset.t===tool&&(!o.dataset.m||o.dataset.m===mat)));}
-document.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t,m=b.dataset.m;tool=tool===t&&(!m||m===mat)?"move":t;if(m){mat=m;sel=null;}press();msg(HINT[tool]);});
+document.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t,m=b.dataset.m;tool=tool===t&&(!m||m===mat)?"move":t;if(m){mat=m;sel=null;}rodStart=null;rodHover=null;press();msg(HINT[tool]);});
 $("plus").onclick=()=>{audio();$("result").hidden=true;calm();if(floors.length<MAXF){floors.push(newFloor());sync();crack(.25);}ui();};
-$("minus").onclick=()=>{$("result").hidden=true;calm();if(floors.length>1){floors.pop();sync();}ui();};
+$("minus").onclick=()=>{$("result").hidden=true;calm();if(floors.length>1){floors.pop();floors.forEach((g,i)=>g.el=g.el.filter(e=>e.t!=="strut"||rodOK(i,e)));sync();}ui();};
 $("quake").addEventListener("change",()=>{if(!run&&!dead&&val("quake")>.03)msg(floors.every(braced)?"Der Boden bebt. Testlauf zeigt, ob die Aussteifung reicht.":"Achtung: Mindestens ein Geschoss ist nicht ausgesteift. Starten Sie den Testlauf.");});
 $("new").onclick=()=>{if(game){floors=startFloors(game.v);game.passed=false;stop();return;}reset();};
 function selected(){if(!sel)return null;const f=floors[sel.i];if(!f||(sel.el&&!f.el.includes(sel.el)))return sel=null;return sel.el||f;}
-function selName(){const o=selected();if(!o)return"ganzes Haus";return(!sel.el?"Decke über":{col:"Stütze",wall:"Wandscheibe",brace:"Verband"}[sel.el.t]+" in")+" Geschoss "+(sel.i+1);}
-let matState="";
-function matUI(){const o=selected(),ms=o?[o.m||"beton"]:floors.flatMap(f=>[f.m||"beton",...f.el.map(e=>e.m||"beton")]),one=ms.every(m=>m===ms[0])?ms[0]:"",name=selName(),key=name+one;
- if(key===matState)return;matState=key;$("target").textContent=name;document.querySelectorAll("#mats .row").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===one));press();}
-document.querySelectorAll("#mats .row").forEach(b=>b.onclick=()=>{const k=b.dataset.m,o=selected(),name=selName();if(o)o.m=k;else{mat=k;floors.forEach(f=>{f.m=k;f.el.forEach(e=>e.m=k);});}
- $("result").hidden=true;calm();crack(.15);msg((o?name:"Ganzes Haus")+" aus "+MAT[k].n+": "+MAT[k].info+".");});
+function selName(){const o=selected();if(!o)return"ganzes Haus";return(!sel.el?"Decke über":{col:"Stütze",wall:"Wandscheibe",brace:"Verband",strut:"Strebe"}[sel.el.t]+" in")+" Geschoss "+(sel.i+1);}
+function matUI(){}
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{audio();const on=!!+b.dataset.mode;if(on===!!game)return;if(dead)stop();setMode(on);});
 $("test").onclick=()=>{audio();if(game&&game.passed&&!run){loadLevel(game.k+1);return;}if(dead){gone=99;stop();return;}gone=99;start();};
+$("zoom").oninput=()=>{zoomOut=(50-$("zoom").value)/50;};
+$("zout").onclick=()=>setZoom(zoomOut+.25);$("zin").onclick=()=>setZoom(zoomOut-.25);
+cv.addEventListener("wheel",e=>{e.preventDefault();setZoom(zoomOut+e.deltaY*(e.deltaMode?.03:.0015));},{passive:false});
+let pinch=0;const spread=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+cv.addEventListener("touchstart",e=>{if(e.touches.length===2){drag=null;rodStart=null;pinch=spread(e);}},{passive:true});
+cv.addEventListener("touchmove",e=>{if(e.touches.length!==2||!pinch)return;e.preventDefault();drag=null;rodStart=null;const d=spread(e);setZoom(zoomOut-(d-pinch)/220);pinch=d;},{passive:false});
+$("stress").onclick=()=>{showU=!showU;$("stress").textContent=showU?"Beanspruchung ausblenden":"Beanspruchung zeigen";};
 $("again").onclick=()=>{gone=99;if(game&&game.passed){loadLevel(game.k+1);return;}stop();};
+$("hintbtn").onclick=askHint;$("solve").onclick=askSolution;document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{audio();if(!run&&!dead)setDiff(+b.dataset.diff);});$("hintx").onclick=()=>$("hint").hidden=true;
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";};
+addEventListener("keydown",ev=>{if(ev.key==="Escape"&&rodStart){rodStart=null;return msg(HINT.strut);}if((ev.key==="Delete"||ev.key==="Backspace")&&!run&&!dead&&sel&&sel.el&&selected()){ev.preventDefault();remove({f:floors[sel.i],el:sel.el});}});
 addEventListener("resize",size);
 reset();size();requestAnimationFrame(loop);setTimeout(size,50);
 </script></body></html>
