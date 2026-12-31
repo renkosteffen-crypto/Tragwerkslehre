@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tragwerkslehre – Übungen</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; color: #1f2328; }
+  a { display: block; padding: 1rem; margin: .75rem 0; border: 1px solid #d0d7de; border-radius: 8px; text-decoration: none; color: #0969da; font-size: 1.15rem; }
+  a:hover { background: #f6f8fa; }
+</style>
+</head>
+<body>
+<h1>Tragwerkslehre</h1>
+<p>Wähle eine Übung:</p>
+<main id="liste">
+  <a href="Topologie-Labor.html">Topologie-Labor</a>
+</main>
+<script>
+// Liest alle HTML-Dateien im Hauptordner des Repositorys aus.
+// Klappt das nicht, bleibt der feste Link oben stehen.
+(async () => {
+  const owner = location.hostname.split('.')[0];
+  const repo = location.pathname.split('/')[1];
+  if (!location.hostname.endsWith('.github.io') || !repo) return;
+  try {
+    const antwort = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
+    if (!antwort.ok) return;
+    const dateien = (await antwort.json())
+      .filter(d => d.type === 'file' && /\.html?$/i.test(d.name) && d.name.toLowerCase() !== 'index.html');
+    if (!dateien.length) return;
+    const liste = document.getElementById('liste');
+    liste.replaceChildren(...dateien.map(d => {
+      const a = document.createElement('a');
+      a.href = encodeURIComponent(d.name);
+      a.textContent = d.name.replace(/\.html?$/i, '').replace(/_/g, ' ');
+      return a;
+    }));
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
