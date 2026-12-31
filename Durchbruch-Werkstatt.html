@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Durchbruch-Werkstatt</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c232b;background:#dfe6ec}
+body{display:flex;flex-direction:column}
+#warn{flex:none;background:#ffd54a;border-bottom:2px solid #1c232b;text-align:center;font-weight:800;font-size:14px;padding:7px 10px}
+#app{display:flex;flex:1;min-height:0}
+#view{position:relative;flex:1;min-width:0;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{background:linear-gradient(#d5d9dd,#eceef0 70%,#dcdcda)}
+#ov{touch-action:none;cursor:crosshair}
+#msg{position:absolute;left:12px;right:12px;top:10px;font-weight:700;font-size:15px;pointer-events:none;text-shadow:0 0 6px #fff,0 0 6px #fff}
+#help{position:absolute;left:12px;bottom:8px;font-size:12px;color:#55606b;pointer-events:none}
+#side{width:340px;flex:none;background:#e9e5dd;border-left:2px solid #1c232b;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.box{background:#f8f7f3;border:1px solid #cfc8ba;border-radius:10px;padding:8px}
+h4{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b6453;margin-bottom:6px}
+button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid #1c232b;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:#1c232b}
+button[aria-pressed=true]{background:#1c232b;color:#fff}
+button.go{background:#d11f16;border-color:#8e140e;color:#fff;width:100%;padding:9px}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:600;margin:3px 0}
+select,input[type=range]{font:inherit;font-size:12px;width:170px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+summary{font-size:12px;font-weight:700;cursor:pointer}
+#task:empty{display:none}
+button.go.half{width:auto;flex:1}
+button.no{display:block;width:168px;background:#e4e2dd;border-color:#bdb8ac;color:#a39d90;text-decoration:line-through;cursor:not-allowed}
+button.link{border:0;background:none;padding:4px 0;font-size:12px;text-decoration:underline}
+.sum{font-weight:800;font-size:15px;padding:8px;border-radius:8px;background:#cfe8cf;color:#1f5b2a;margin-bottom:6px}.sum.bad{background:#fbd9d6;color:#a3120b}
+.amp{display:flex;gap:8px;font-size:13px;font-weight:600;margin:4px 0}.amp i{font-style:normal;font-weight:800;color:#1f7a33}.amp.bad i,.amp.bad span{color:#d11f16}.amp small{display:block;font-weight:500;color:#1c232b;font-size:12px}
+#steps span{font-size:11px;font-weight:700;text-align:center;padding:5px 2px;border-radius:6px;background:#e4dfd3;color:#8a826f}
+#steps span.on{background:#1c232b;color:#fff}
+#steps span.ok{background:#cfe8cf;color:#1f5b2a}
+.chk{display:grid;grid-template-columns:1fr auto;font-size:12px;font-weight:600;gap:0 6px;margin-bottom:5px}
+.chk b{font-variant-numeric:tabular-nums}
+.chk i{grid-column:1/3;height:5px;background:#e4dfd3;border-radius:3px;overflow:hidden}
+.chk i u{display:block;height:100%;background:#3c9a52}
+.chk.bad b{color:#d11f16}.chk.bad u{background:#d11f16}
+.chk small{grid-column:1/3;font-weight:500;color:#6b6453;font-size:11px}
+p.t{font-size:12px;line-height:1.4;margin-bottom:6px}
+@media(max-width:760px){#app{flex-direction:column}#side{width:auto;border-left:0;border-top:2px solid #1c232b;height:48%}}
+#side{width:232px;padding:6px;gap:5px;border-left-width:1px}
+.box{padding:6px 7px;border-radius:8px}
+#warn{font-size:12px;padding:3px 8px;border-bottom-width:1px}
+button{font-size:12px;padding:3px 7px;border-width:1px;border-radius:6px}
+button.go{padding:5px;margin-top:3px}
+.row{gap:3px}
+label{font-size:11px;margin:1px 0}select,input[type=range]{font-size:11px;width:108px}
+summary{font-size:11px}
+p.t{font-size:11px;margin-bottom:3px}
+#steps{display:block;list-style:none;counter-reset:s}
+#steps li>span{background:none;padding:0;color:inherit;font-size:inherit;text-align:left}
+#steps li{counter-increment:s;font-size:12px;font-weight:700;color:#8a826f;padding:2px 0}
+#steps li>span:first-child::before{content:counter(s);display:inline-block;width:16px;height:16px;line-height:16px;margin-right:6px;border-radius:50%;background:#e4dfd3;text-align:center;font-size:10px}
+#steps li.ok{color:#1f5b2a}#steps li.ok>span:first-child::before{content:"✓";background:#cfe8cf}
+#steps li.ok[data-i]:not([data-i=""])::after{content:attr(data-i);float:right;font-weight:500;font-size:10px;color:#6b6453}
+#steps li.on{color:#1c232b}#steps li.on>span:first-child::before{background:#1c232b;color:#fff}
+#act{margin:3px 0 4px 22px;color:#1c232b;font-weight:400}
+.sum{font-size:12px;padding:4px 6px;margin-bottom:3px}.amp{font-size:11px;gap:5px;margin:2px 0}.amp small{font-size:11px}
+#task{font-size:11px}
+@media(max-width:760px){#side{width:auto;height:42%}}
+#act button:not(.link){display:block;width:168px;flex:none;margin:3px 0;padding:5px 6px;text-align:center}
+#act .row{flex-direction:column;align-items:flex-start;gap:0;margin-top:0!important}
+#act button.go{background:#2e7d4f;border-color:#1f5b38;color:#fff}
+#act.err button.go{background:#c62f25;border-color:#8e140e}
+#act button.go{position:relative;border:0;border-radius:999px;padding:7px 10px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);
+ background:linear-gradient(180deg,#7fe08f 0%,#3fc466 48%,#2bb257 52%,#35c060 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 0 #1d8a41,0 5px 8px rgba(30,120,60,.3)}
+#act button.go::after{content:"";position:absolute;left:12%;right:12%;top:2px;height:38%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+#act button.go:hover{filter:brightness(1.06)}
+#act button.go:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 #1d8a41}
+#act.err button.go{background:linear-gradient(180deg,#ff8d80 0%,#e8503f 48%,#d63b2b 52%,#e24838 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #9c2418,0 5px 8px rgba(150,30,20,.3)}
+.chips{display:grid;gap:3px;width:168px;margin-bottom:5px}
+.chips b{grid-column:1/-1;font-size:10px;font-weight:700;color:#6b6453}
+#act button.chip{display:block;width:auto;margin:0;padding:3px 0;font-size:11px;color:#111}
+#act button.chip.no{color:#d11f16;border-color:#e39a94;background:#fdeceb}
+#act button.chip[aria-pressed=true]{background:#1c232b;color:#fff;border-color:#1c232b}
+#act button.chip.no[aria-pressed=true]{background:#d11f16;border-color:#8e140e;color:#fff}
+#msg.bad{color:#c4160d}
+</style>
+</head>
+<body>
+<div id="warn" role="note">⚠ Nur zu Demonstrationszwecken. Ersetzt keine Statik. Wanddurchbrüche müssen von einer Tragwerksplanerin oder einem Tragwerksplaner berechnet werden.</div>
+<div id="app">
+ <div id="view"><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="msg"></div><div id="help">Stein anklicken: heraushauen · auf der Wand ziehen: Öffnung · daneben ziehen oder rechte Maustaste: drehen · Mausrad: Zoom</div></div>
+ <div id="side">
+  <div class="box"><div class="row" id="modes"><button data-m="free" aria-pressed="true">Freies Üben</button><button data-m="game" aria-pressed="false">Aufgaben</button></div><p class="t" id="task" style="margin:6px 0 0"></p></div>
+  <details class="box" id="wallbox"><summary>Bestandswand einstellen</summary>
+   <label>Wanddicke<select id="t"><option value="0.115">11,5 cm</option><option value="0.24" selected>24 cm</option><option value="0.365">36,5 cm</option><option value="0.49">49 cm</option></select></label>
+   <label>Stein / Mörtel<select id="mas"><option value="0.6">Ziegel 12, Kalkmörtel (σ₀ 0,6)</option><option value="1.2" selected>Ziegel 12, MG II (σ₀ 1,2)</option><option value="1.6">Ziegel 20, MG II (σ₀ 1,6)</option><option value="2.1">Ziegel 28, MG IIa (σ₀ 2,1)</option></select></label>
+   <label>Wandlänge<select id="L"><option value="4.01">4,01 m</option><option value="5.01" selected>5,01 m</option><option value="6.01">6,01 m</option></select></label>
+   <label>Geschosshöhe<select id="h"><option value="2.5">2,50 m</option><option value="2.75" selected>2,75 m</option><option value="3">3,00 m</option></select></label>
+   <label>Geschosse darüber<select id="N"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+   <label>Lage der Wand<select id="pos"><option value="in" selected>Innenwand (Decken beidseits)</option><option value="out">Außenwand (Endauflager)</option></select></label>
+   <label>Deckenspannweite<select id="span"><option value="3">3,0 m</option><option value="4" selected>4,0 m</option><option value="5">5,0 m</option><option value="6">6,0 m</option></select></label>
+  </details>
+  <div class="box"><ol id="steps"><li><span>Öffnung planen</span></li><li><span>Träger wählen</span></li><li><span>Wand abfangen</span></li><li><span>Auflagertaschen</span></li><li><span>Auflager ertüchtigen</span></li><li><span>Träger einbauen</span></li><li><span>Ausmörteln</span></li><li><span>Nadelträger entfernen</span></li><li><span>Ausbrechen</span></li><li><span>Prüfen</span></li></ol><div id="act"></div></div>
+  <div class="box" id="checks"></div>
+  <div class="row"><button id="redo">↺ Wand neu</button><button id="flow" aria-pressed="true">Lastfluss zeigen</button></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>v<a?a:v>b?b:v,fmt=(v,d=2)=>v.toFixed(d).replace(".",",");
+const CO=1/12,GAMMA=18,EST=210000,SIGS=160;
+const IPE={80:[20,80.1,6,46],100:[34.2,171,8.1,55],120:[53,318,10.4,64],140:[77.3,541,12.9,73],160:[109,869,15.8,82],180:[146,1317,18.8,91],200:[194,1943,22.4,100],220:[252,2772,26.2,110],240:[324,3892,30.7,120],270:[429,5790,36.1,135],300:[557,8356,42.2,150],330:[713,11770,49.1,160],360:[904,16270,57.1,170],400:[1160,23130,66.3,180]};
+const bf=s=>IPE[s][3]/1000; // Flanschbreite in m
+// passt geometrisch: nicht breiter als die Wand; dicke Wände brauchen mindestens zwei Träger
+const geom=(s,n)=>n*bf(s)<=W.t+.001&&(W.t<.2?n*bf(s)>=.55*W.t:n>=2);
+let W,bricks=[],op=null,beam={s:160,n:2,a:.175},needles=[],sides=[],step=0,falling=[],fell=false,result=null,mode="free",level=0,flow=true,planned=false,pockets=false,ert=null,numsOpen=false,hadOp=false,knocked=[],mortar=false;
+const FEST=3.0;let PAD=0,PADN=0,FOOT=.25,padKeys=new Set(); // zul. Druckspannung Austauschmauerwerk; Polsterlager und Stützenfuß werden aus der Auflagerkraft bemessen
+const LEVELS=[
+ {n:"Die Zimmertür",txt:"Zwischen Flur und Zimmer soll eine Tür entstehen: mindestens 88,5 cm breit und 2,00 m hoch.",w:.885,h:2,set:{t:.24,mas:1.2,L:4.01,h:2.75,N:1,pos:"in",span:4}},
+ {n:"Der breite Durchgang",txt:"Küche und Essplatz verbinden: Durchgang mindestens 1,51 m breit, 2,08 m hoch.",w:1.51,h:2.08,set:{t:.24,mas:1.2,L:5.01,h:2.75,N:2,pos:"in",span:4}},
+ {n:"Die Wohnküche",txt:"Ein großer Raumzusammenhang: mindestens 2,76 m breit, 2,25 m hoch. Ohne Abfangung geht hier nichts.",w:2.76,h:2.25,set:{t:.24,mas:1.6,L:5.01,h:2.75,N:1,pos:"in",span:4}},
+ {n:"Fenster zum Garten",txt:"Außenwand im Altbau: Öffnung mindestens 2,01 m breit, 2,25 m hoch. Die Decke dreht sich am Endauflager.",w:2.01,h:2.25,set:{t:.365,mas:1.6,L:5.01,h:3,N:2,pos:"out",span:5}},
+ {n:"Alles offen",txt:"Mindestens 3,51 m breit, 2,25 m hoch, in einer 49er Wand. Wie viel Wand muss stehen bleiben?",w:3.51,h:2.25,set:{t:.49,mas:2.1,L:6.01,h:2.75,N:1,pos:"in",span:4}}];
+function readWall(){W={t:+$("t").value,s0:+$("mas").value,L:+$("L").value,h:+$("h").value,N:+$("N").value,out:$("pos").value==="out",span:+$("span").value};W.nc=Math.round(W.h/CO);W.h=W.nc*CO;}
+// ---------- Mauerwerk: Steine im Normalformat im Verband ----------
+function cutsFor(){return op?[op.x0,op.x1,op.x0-beam.a,op.x1+beam.a,op.x0-beam.a-PAD,op.x1+beam.a+PAD]:[];}
+// Kreuzverband: Läufer- und Binderschichten wechseln, jede zweite Läuferschicht ist um einen halben Stein versetzt
+function course(c,t){const rows=Math.max(1,Math.round((t+.01)/.125)),odd=c%2===1;
+ const d=rows===1?[["L",1]]:rows===2?(odd?[["B",2]]:[["L",1],["L",1]]):rows===3?(odd?[["L",1],["B",2]]:[["B",2],["L",1]]):(odd?[["B",2],["B",2]]:[["L",1],["B",2],["L",1]]);
+ let z=-t/2;return d.map(([k,n])=>{const p=[z,z+n*t/rows,k];z+=n*t/rows;return p;});}
+function joints(c,kind,L){const x=[0];if(kind==="B"&&c%2===1)for(let v=.125;v<L-.012;v+=.125)x.push(v);
+ else if(c%4===2){x.push(.1875);for(let v=.3125;v<L-.012;v+=.25)x.push(v);}else for(let v=.1875;v<L-.012;v+=.25)x.push(v);x.push(L);return x;}
+function build(){const t=W.t,cuts=cutsFor(),old=new Set(bricks.filter(b=>b.gone).map(b=>b.key));bricks=[];
+ for(let c=0;c<W.nc;c++)for(const[z0,z1,kind]of course(c,t)){const x=joints(c,kind,W.L);for(let i=1;i<x.length;i++){let seg=[[x[i-1],x[i]]];
+    for(const k of cuts)seg=seg.flatMap(([a,b])=>k>a+.012&&k<b-.012?[[a,k],[k,b]]:[[a,b]]);
+    for(const[a,b]of seg)if(b-a>.012){const br={x0:a,x1:b,u0:x[i-1],u1:x[i],c,z0,z1,j:Math.random()};br.key=c+"|"+z0.toFixed(3)+"|"+((a+b)/2).toFixed(2);br.gone=old.has(br.key)||knocked.some(k=>k.c===c&&Math.abs(k.z0-z0)<.001&&(a+b)/2>k.x0&&(a+b)/2<k.x1);bricks.push(br);}}}}
+// ---------- Geometrie der Öffnung und des Trägers ----------
+const opW=()=>op.x1-op.x0,opH=()=>op.hc*CO;
+const big=()=>op&&opW()>1.3;
+const beamCourses=()=>Math.ceil((beam.s/1000)/CO-.05);
+function beamZ(){const b=bf(beam.s),n=beam.n;return n===1?[0]:Array.from({length:n},(_,i)=>-W.t/2+b/2+i*(W.t-b)/(n-1));}
+const sideList=()=>beam.n===1?["mitte"]:["vorn","hinten"];
+const beamDone=()=>op&&sides.length===sideList().length;
+const inZone=b=>op&&b.c>=op.hc&&b.c<op.hc+beamCourses()&&b.x1>op.x0-beam.a+.005&&b.x0<op.x1+beam.a-.005;
+const inHole=b=>op&&b.c<op.hc&&b.x0>=op.x0-.013&&b.x1<=op.x1+.013;
+function needlesOk(){if(!big())return true;const xs=[...needles].sort((a,b)=>a-b);if(!xs.length)return false;if(xs[0]-op.x0>.76||op.x1-xs[xs.length-1]>.76)return false;return xs.every((x,i)=>!i||x-xs[i-1]<=1.26);}
+// ---------- Lasten und Nachweise ----------
+// Holzbalkendecke: Balken 20 × 24 cm im Raster von 80 cm, mittig auf die Wand verteilt; DECKE = Eigengewicht und Nutzlast in kN/m²
+const DECKE=3.5,HB=.24,BB=.2,joists=()=>{const n=Math.floor((W.L-BB)/.8)+1,a=(W.L-(n-1)*.8)/2;return Array.from({length:n},(_,i)=>a+i*.8);};
+// Deckenbalken: Auflager prüfen. Fehlt darunter mehr als die Hälfte, stürzt der Balken ab
+let downJ={},riskJ=[];
+// Deckenausmauerung und Wand des Geschosses darüber: auch diese Steine brauchen ein Auflager
+let UP=null;
+function ups(){if(UP)return UP;UP=[];const t=W.t,L=W.L,h=W.h,ch=HB/3,row=(y,hh)=>{const r={y,hh,b:[]};UP.push(r);return r;};
+ for(let k=0;k<3;k++){const r=row(h+k*ch,ch);let p=0;for(const q of[...joists(),L+BB/2]){const e=Math.min(L,q-BB/2);for(let a=p;a<e-.012;){const b=Math.min(e,(Math.floor((a+(k%2?.125:0))/.25+1e-6)+1)*.25-(k%2?.125:0));r.b.push({x0:a,x1:b,z0:-t/2,z1:t/2,y:r.y,hh:ch,j:.5,fill:true});a=b;}p=q+BB/2;}}
+ if(W.N>0)for(let k=0;k<W.nc;k++){const r=row(h+HB+k*CO,CO);for(const[z0,z1,kind]of course(k,t)){const x=joints(k,kind,L);for(let i=1;i<x.length;i++)r.b.push({x0:x[i-1],x1:x[i],z0,z1,y:r.y,hh:CO,j:((i*7+k*3)%5)/5});}}
+ return UP;}
+const gapsOf=have=>{have.sort((a,b)=>a[0]-b[0]);const g=[];let end=0;for(const[a,b]of have){if(a>end+.012)g.push([end,a]);end=Math.max(end,b);}if(end<W.L-.012)g.push([end,W.L]);return g.filter(([a,b])=>b-a>.4);};
+function dropUp(b,wait){b.gone=true;falling.push({x0:b.x0,x1:b.x1,z0:b.z0,z1:b.z1,j:b.j,c:W.nc,hh:b.hh,y:b.y,vy:0,vz:(camera().eye[2]>=0?1:-1)*(.3+Math.random()*.6),vx:(Math.random()-.5)*.3,dz:0,dx:0,wait});}
+// Was fehlt darunter? Lücken in der obersten Schicht setzen sich als 60°-Dreieck nach oben fort
+function settleUp(){const top=W.nc-1,have=bricks.filter(q=>!q.gone&&q.c===top).map(q=>[q.x0,q.x1]);
+ if(op&&sides.length&&top>=op.hc&&top<op.hc+beamCourses())have.push([op.x0-beam.a,op.x1+beam.a]);
+ const tris=gapsOf(have),held=joists().filter((x,i)=>!downJ[i]).map(x=>[x-BB/2,x+BB/2]);let below=have,n=0;
+ ups().forEach((r,k)=>{const gaps=gapsOf(below.slice());for(const b of r.b){if(b.gone)continue;const mid=(b.x0+b.x1)/2,d=(r.y-W.h)*.577;
+   if(tris.some(([a,e])=>mid>a+d&&mid<e-d)||gaps.some(([a,e])=>b.x0>=a-.012&&b.x1<=e+.012)){dropUp(b,.15+(r.y-W.h)*.18+Math.random()*.2);n++;}}
+  below=r.b.filter(b=>!b.gone).map(b=>[b.x0,b.x1]);if(k<3)below.push(...held);});
+ return n;}
+function joistCheck(){let fallen=0;riskJ=[];const top=W.nc-1;
+ joists().forEach((x,i)=>{if(downJ[i])return;const a=x-BB/2,b=x+BB/2,have=bricks.filter(q=>!q.gone&&q.c===top&&q.x1>a&&q.x0<b).map(q=>[q.x0,q.x1]);
+  if(op&&sides.length&&top>=op.hc&&top<op.hc+beamCourses())have.push([op.x0-beam.a,op.x1+beam.a]);
+  have.sort((p,q)=>p[0]-q[0]);let cov=0,end=a;for(const[p,q]of have){const u=Math.max(p,end),v=Math.min(q,b);if(v>u){cov+=v-u;end=v;}}
+  if(cov<BB*.5){downJ[i]=performance.now();fallen++;}else if(cov<BB*.95||knocked.some(k=>k.c>=top-5&&k.x1>x-.3&&k.x0<x+.3))riskJ.push(i);});
+ settleUp();
+ return fallen?"Achtung: "+(fallen>1?fallen+" Deckenbalken sind":"Ein Deckenbalken ist")+" heruntergestürzt!":riskJ.length?"Vorsicht, du gefährdest die Tragfähigkeit der Decke.":"";}
+function calc(){if(!op)return null;const w=opW(),sideN=W.out?1:2,slab=DECKE*W.span/2*sideN,wall=GAMMA*W.t*W.h,qTop=(W.N+1)*slab+W.N*wall;
+ const above=W.h-op.hc*CO,span0=w+beam.a,apex=.866*span0,room=W.N>0?above+W.h-.25:above-.15;
+ const piers=Math.min(op.x0,W.L-op.x1)>=opH()/5-.005,arch=apex<room&&piers;
+ const gAbove=GAMMA*W.t*Math.max(0,above),span=w+beam.a;
+ // Druckbogen: reicht das Mauerwerk über dem Träger für das 60°-Dreieck, trägt der Träger nur diesen Keil
+ // Deckenanteil: jede Decke, die das Dreieck schneidet, belastet den Träger auf der Dreiecksbreite in ihrer Höhe
+ let tri=GAMMA*W.t*.433*span*span,Mtri=tri*span/6,cut=0;
+ for(let k=0;k<=W.N;k++){const hk=above+k*W.h;if(hk<apex){const b=span*(1-hk/apex);for(const x of joists()){const d=Math.abs(x-(op.x0+op.x1)/2);if(d<b/2){const Fj=slab*.8;cut+=Fj;tri+=Fj;Mtri+=Fj*(span/2-d)/2;}}}}
+ const P=arch?tri:(qTop+gAbove)*span,M=arch?Mtri:P*span/8,q=8*M/(span*span);
+ const[Wy,I]=IPE[beam.s],n=beam.n;
+ const sig=M*1e6/(n*Wy*1e3),f=5*q*span**4*1e12/(384*EST*n*I*1e4)/1000*1000,flim=span*1000/500;
+ const F=P/2,bw=Math.min(n*bf(beam.s),W.t),post=ert==="stuetze";
+ // Polsterlager: nötig, wenn das Altmauerwerk direkt unter dem Träger überlastet ist. Länge so, dass die Kraft wieder mit zulässiger Spannung einfließt, Höhe aus der Ausbreitung unter 60°
+ const plain=F/(beam.a*bw)/1000,lreq=F/1000/(W.s0*bw);PAD=!post&&(plain>1.3*W.s0||ert==="polster"||ert==="stein")?Math.min(1,Math.ceil(Math.max(.0625,lreq-beam.a)/.0625-1e-6)*.0625):0;PADN=PAD?clamp(Math.ceil(PAD*1.732/CO),2,6):0;
+ FOOT=clamp(Math.ceil(F/1000/(W.s0*W.t)/.0625)*.0625,.25,1);
+ const press=post?0:ert==="polster"?F/((beam.a+PAD)*W.t)/1000:F/(beam.a*bw)/1000,plim=1.3*(ert==="stein"?Math.max(FEST,W.s0):W.s0);
+ const phi=!W.out?1:W.N===0?.333:W.span<=4.2?.9:1.6-W.span/6;
+ const pl=op.x0,pr=W.L-op.x1,rib=opH()/5;
+ const pier=len=>{if(len<.05)return 99;const le=Math.min(len,1.25),rest=arch?(qTop+gAbove)*span/2-F:0;return((post?0:F)+rest+(qTop+gAbove)*le)/(le*W.t)/1000;};
+ const sp=Math.max(pier(pl),pier(pr)),slim=W.s0*phi,ul=pier(pl)/slim,ur=pier(pr)/slim;
+ const high=op.hc*CO+beam.s/1000>W.h+.001,cover=geom(beam.s,n)&&!high;
+ return{plain,w,span,arch,P,q,qTop,phi,pl,pr,rib,press,plim,sp,ul,ur,sig,f,cover,
+  list:[
+   {k:"beam",n:"Träger: Biegespannung",u:sig/SIGS,v:fmt(sig,0)+" / "+SIGS+" N/mm²",s:arch?"Druckbogen: Auf dem Träger liegen das Mauerwerksdreieck"+(cut>0?" und die Deckenbalken darin ("+fmt(cut,0)+" kN).":"."):(piers?"Das 60°-Dreieck ist höher als das Mauerwerk darüber":"Die Wandstücke daneben sind zu schmal für den Bogenschub")+": volle Last auf dem Träger ("+fmt((qTop+gAbove),0)+" kN/m)."},
+   {k:"defl",n:"Träger: Durchbiegung",u:f/flim,v:fmt(f,1)+" / "+fmt(flim,1)+" mm",s:"Grenze l/500, sonst reißt das Mauerwerk darüber."},
+   {k:"press",n:"Druckspannung unter dem Auflager",u:press/plim,v:post?"Stütze":fmt(press)+" / "+fmt(plim)+" MN/m²",s:post?"Die Stütze führt "+fmt(F,0)+" kN in das Fundament.":"Auflagerkraft "+fmt(F,0)+" kN"+(ert==="polster"?", über das Betonpolster verteilt.":" auf "+fmt(beam.a*100,1)+" × "+fmt(bw*100,0)+" cm.")},
+   {k:"pier",n:"Restpfeiler neben der Öffnung",u:sp/slim,v:sp>50?"kein Pfeiler":fmt(sp)+" / "+fmt(slim)+" MN/m²",s:W.out?"Deckendrehwinkel am Endauflager: Abminderung Φ = "+fmt(phi)+".":"Innenwand: Decken beidseits, kein nennenswerter Deckendrehwinkel."},
+   {k:"rib",n:"Rippe an den Querwänden (≥ h/5)",u:rib/Math.max(.001,Math.min(pl,pr)),v:fmt(Math.min(pl,pr)*100,0)+" cm ≥ "+fmt(rib*100,0)+" cm",s:"Ein Fünftel der lichten Öffnungshöhe muss als aussteifende Wand stehen bleiben."},
+   {k:"cover",n:"Träger passen in die Wand",u:cover?.8:1.3,v:n+" × "+fmt(bf(beam.s)*100,1)+" cm in "+fmt(W.t*100,1)+" cm",s:high?"Der Träger ist höher als der Platz bis zur Decke.":cover?"Die Träger verschwinden in der Wand, der Zwischenraum wird ausgemörtelt.":n*bf(beam.s)>W.t?"Die Träger sind zusammen breiter als die Wand.":"Passt nicht zu dieser Wanddicke."}]};}
+// ---------- Ablauf ----------
+function msg(t){$("msg").textContent=t;$("msg").className=/^(Eingestürzt|Achtung|Das hält nicht)/.test(t)?"bad":"";}
+function reset(keepSet){sag=0;UP=null;readWall();op=null;needles=[];sides=[];step=0;falling=[];heap={};fell=false;result=null;planned=pockets=mortar=false;ert=null;knocked=[];downJ={};riskJ=[];beam={s:160,n:2,a:.175};bricks=[];build();if(CW)dist=clamp(topH()*2.35*Math.max(1,.95*CH/CW),9,22);if(!keepSet)msg("Ziehen Sie auf der Wand die gewünschte Öffnung auf.");ui();}
+function setOp(x0,x1,hc){op={x0,x1,hc};needles=[];sides=[];planned=pockets=mortar=false;ert=null;bricks=[];build();ui();}
+const ready=()=>beamDone()&&mortar&&!needles.length;
+function fillMortar(){mortar=true;msg(needles.length?"Kraftschlüssig ausgemörtelt. Nach dem Erhärten die Nadelträger entfernen.":"Kraftschlüssig ausgemörtelt. Nach dem Erhärten ausbrechen.");ui();anim();}
+function takeNeedles(){if(!mortar)return collapse("Eingestürzt: Zwischen Träger und Mauerwerk ist noch Luft. Erst kraftschlüssig ausmörteln, dann die Nadelträger entfernen.");
+ needles=[];msg("Die Nadelträger sind entfernt. Jetzt ausbrechen.");ui();anim();}
+const inBearing=(x)=>x<op.x0&&x>op.x0-beam.a||x>op.x1&&x<op.x1+beam.a;
+// Bereich des Polsterlagers: wird mit den Taschen ausgestemmt
+const padRegion=b=>{const x=(b.x0+b.x1)/2;return op&&b.c>=op.hc-PADN&&b.c<op.hc&&(x<op.x0&&x>op.x0-beam.a-PAD||x>op.x1&&x<op.x1+beam.a+PAD);};
+const inPad=b=>op&&ert==="polster"&&b.c>=op.hc-PADN&&b.c<op.hc&&(((b.x0+b.x1)/2<op.x0&&(b.x0+b.x1)/2>op.x0-beam.a-PAD)||((b.x0+b.x1)/2>op.x1&&(b.x0+b.x1)/2<op.x1+beam.a+PAD));
+const inStone=b=>op&&ert==="stein"&&b.c>=op.hc-PADN&&b.c<op.hc&&(((b.x0+b.x1)/2<op.x0&&(b.x0+b.x1)/2>op.x0-beam.a-PAD)||((b.x0+b.x1)/2>op.x1&&(b.x0+b.x1)/2<op.x1+beam.a+PAD));
+function cutPockets(){if(!needlesOk())return collapse("Eingestürzt: Bei dieser Spannweite muss die Wand zuerst mit Nadelträgern abgefangen werden.");
+ calc();build();padKeys=new Set(bricks.filter(b=>!b.gone&&padRegion(b)).map(b=>b.key));
+ pockets=true;for(const b of bricks)if(!b.gone&&(inZone(b)&&inBearing((b.x0+b.x1)/2)||padRegion(b))){b.gone=true;falling.push({...b,y:b.c*CO,vy:0,vz:(b.z0+b.z1>=0?1:-1)*(.4+Math.random()*.6),vx:(Math.random()-.5)*.3,dz:0,dx:0,wait:Math.random()*.3,chip:true});}
+ msg("Die Auflagertaschen sind offen. Prüfen Sie, ob das Mauerwerk darunter ertüchtigt werden muss.");ui();anim();}
+function strengthen(k){for(const b of bricks)if(padKeys.has(b.key))b.gone=false;ert=k;calc();build();
+ for(const b of bricks){if(k==="polster"&&padRegion(b))b.gone=true;
+  if(k==="stuetze"&&b.c<2&&!inHole(b)){const x=(b.x0+b.x1)/2;if(Math.abs(x-op.x0-.05)<FOOT/2||Math.abs(x-op.x1+.05)<FOOT/2)b.gone=true;}}
+ msg({keine:"Das Auflager bleibt, wie es ist. Jetzt die Träger einbringen.",stein:"Festere Steine in Zementmörtel sind eingebaut. Jetzt die Träger einbringen.",polster:"Die Betonpolster verteilen die Auflagerkraft. Jetzt die Träger einbringen.",stuetze:"Stahlstützen auf Fußpolstern von "+fmt(FOOT*100,0)+" cm. Darunter muss die Last bis ins Fundament weiter. Jetzt die Träger einbringen."}[k]);ui();}
+// Welche Ertüchtigung hält bei dieser Öffnung?
+function feasible(k){const keep=ert;ert=k;const c=calc(),u=n=>c.list.find(x=>x.k===n).u;let ok=u("press")<=1.0001&&u("pier")<=1.0001;
+ if((k==="polster"||k==="stein")&&plainNeeds(c)&&beam.a+PAD>Math.min(c.pl,c.pr)+.001)ok=false;ert=keep;calc();return ok;}
+const plainNeeds=c=>c.plain>1.3*W.s0;
+function removeNeed(){return bricks.filter(b=>inHole(b)&&!b.gone);}
+function collapse(why){fell=true;step=step||1;const mid=(op.x0+op.x1)/2,half=opW()/2+beam.a+.1;
+ for(const b of bricks){if(b.gone)continue;const y=b.c*CO,cx=(b.x0+b.x1)/2,dx=Math.abs(cx-mid);const tri=y>=op.hc*CO-.01&&dx<half-(y-op.hc*CO)*.58+.05;
+  if(tri||(inHole(b)&&y>op.hc*CO-.5)){b.gone=true;falling.push({...b,y,vy:-Math.random()*.6,vz:(Math.random()-.5)*1.1,vx:(Math.random()-.5)*.35,dz:0,dx:0,wait:(y-op.hc*CO)*.12+Math.random()*.25});}}
+ for(const r of ups())for(const b of r.b){const dx=Math.abs((b.x0+b.x1)/2-mid);if(!b.gone&&dx<half-(r.y-op.hc*CO)*.58+.05)dropUp(b,(r.y-op.hc*CO)*.12+Math.random()*.25);}
+ joistCheck();msg(why);ui();anim();}
+// Sandbox: jeder Stein lässt sich einzeln heraushauen. Was danach über mehr als 40 cm in der Luft hängt, fällt nach.
+function drop(b,wait){b.gone=true;falling.push({...b,y:b.c*CO,vy:0,vz:(camera().eye[2]>=0?1:-1)*(.3+Math.random()*.5),vx:(Math.random()-.5)*.3,dz:0,dx:0,wait});}
+function knock(x,y){const c=Math.floor(y/CO),side=camera().eye[2]>=0?1:-1;
+ const hit=bricks.filter(b=>!b.gone&&b.c===c&&x>=b.x0&&x<=b.x1).sort((a,b)=>side*((b.z0+b.z1)-(a.z0+a.z1)))[0];if(!hit)return;
+ drop(hit,0);falling[falling.length-1].chip=true;knocked.push({c:hit.c,z0:hit.z0,x0:hit.u0,x1:hit.u1,u:1});
+ for(const b of bricks)if(!b.gone&&b.c===hit.c&&Math.min(b.x1,hit.u1)-Math.max(b.x0,hit.u0)>(b.x1-b.x0)*.5)b.gone=true;
+ const n=settle();if(n)msg(falling.some(f=>f.c>=W.nc-2&&!f.chip)?"Achtung: Die Wand bricht ein. Hier trägt nichts mehr.":n+(n>1?" Steine sind":" Stein ist")+" nachgefallen.");
+ const jm=joistCheck();if(jm){msg(jm);$("msg").className="bad";}
+ if(ready()&&!result&&!removeNeed().length)finish();ui();anim();}
+// Was über einer Lücke keine Auflage mehr hat, fällt: das Dreieck unter dem 60°-Druckbogen
+function settle(){let n=0;const bc=op?beamCourses():0,tris=[];
+ for(let c=1;c<W.nc;c++){const have=bricks.filter(b=>!b.gone&&b.c===c-1).map(b=>[b.x0,b.x1]);
+  if(op&&pockets&&c-1>=op.hc&&c-1<op.hc+bc){if(sides.length)have.push([op.x0-beam.a,op.x1+beam.a]);else have.push([op.x0-beam.a,op.x0],[op.x1,op.x1+beam.a]);}
+  have.sort((a,b)=>a[0]-b[0]);const gaps=[];let end=0;for(const[a,b]of have){if(a>end+.012)gaps.push([end,a]);end=Math.max(end,b);}if(end<W.L-.012)gaps.push([end,W.L]);
+  for(const[a,e]of gaps)if(e-a>.4&&knocked.some(k=>k.u&&k.c===c-1&&k.x1>a+.02&&k.x0<e-.02))tris.push({r:c-1,a,e});
+  for(const b of bricks){if(b.gone||b.c!==c)continue;
+   if(needles.length&&needlesOk()&&c>=op.hc+bc&&b.x0>=op.x0-.3&&b.x1<=op.x1+.3)continue; // abgefangen
+   const mid=(b.x0+b.x1)/2,arch=tris.some(t=>{if(sides.length&&c>=op.hc&&t.r<op.hc)return false;const d=(c-t.r-1)*CO*.577;return mid>t.a+d&&mid<t.e-d;});
+   if(arch||gaps.some(([a,e])=>b.x0>=a-.012&&b.x1<=e+.012)){drop(b,(c%8)*.04+Math.random()*.15);knocked.push({c:b.c,z0:b.z0,x0:b.x0,x1:b.x1});n++;}}}
+ return n;}
+function removeAt(x,y){if(fell||!op)return;const hit=bricks.filter(b=>!b.gone&&Math.abs((b.x0+b.x1)/2-x)<.22&&Math.abs((b.c+.5)*CO-y)<.13&&b.c<op.hc&&(b.x0+b.x1)/2>op.x0&&(b.x0+b.x1)/2<op.x1);
+ if(!hit.length)return;if(!ready()){return collapse(sides.length?"Eingestürzt: Erst müssen alle Träger sitzen. Die zweite Wandhälfte war noch ungestützt.":"Eingestürzt: Sie haben Mauerwerk entfernt, bevor ein Träger die Last übernimmt.");}
+ step=4;for(const b of hit){b.gone=true;knocked.push({c:b.c,z0:b.z0,x0:b.x0,x1:b.x1,u:1});if(Math.random()<.5)falling.push({...b,y:b.c*CO,vy:0,vz:.5+Math.random()*.7,vx:(Math.random()-.5)*.6,dz:0,dx:0,wait:0,chip:true});}
+ settle();
+ const left=removeNeed().length;if(!left)finish();else msg("Noch "+left+" Steine in der Öffnung.");const jm=joistCheck();if(jm){msg(jm);$("msg").className="bad";}ui();anim();}
+function installSide(s){if(fell||sides.includes(s))return;if(!needlesOk())return collapse("Eingestürzt: Bei dieser Spannweite muss die Wand vor dem Schlitzen mit Nadelträgern abgefangen werden.");
+ const zs=beamZ();for(const b of bricks)if(inZone(b)){const cz=(b.z0+b.z1)/2;if(s==="mitte"||(s==="vorn"?cz>=-.001:cz<.001))b.gone=true;}
+ sides.push(s);step=3;slide[s]=performance.now();msg(beamDone()?"Die Träger sitzen. Jetzt die Fuge zum Mauerwerk kraftschlüssig ausmörteln.":"Erste Seite eingebaut. Die andere Wandhälfte trägt noch. Jetzt die zweite Seite.");ui();anim();}
+const slide={};
+function finish(){step=5;const c=calc(),bad=c.list.filter(x=>x.u>1.0001);needles=[];
+ let ok=!bad.length,why=bad.map(x=>x.n).join(", ");
+ if(mode==="game"){const L=LEVELS[level];if(c.w<L.w-.006||opH()<L.h-.045){ok=false;why=(why?why+", ":"")+"die geforderte Öffnungsgröße ist nicht erreicht";}}
+ const steel=beam.n*IPE[beam.s][2]*(c.w+2*beam.a);
+ result={ok,c,bad};msg(ok?"Geschafft: Die Öffnung steht. Verbaut: "+fmt(steel,0)+" kg Stahl."+(mode==="game"&&level<LEVELS.length-1?" Weiter zur nächsten Aufgabe.":""):"Das hält nicht: "+why+"."+(weak(c)?" Der Träger biegt sich durch, Mauerwerk und Deckenbalken sacken mit und reißen.":" Sehen Sie sich die roten Stellen an."));ui();anim();}
+// ---------- Bedienfeld ----------
+const SIMPLE={beam:["Träger ist stark genug","Größeres IPE-Profil oder mehr Träger wählen."],defl:["Träger biegt sich wenig durch","Höheres IPE-Profil wählen."],
+ press:["Steine unter dem Auflager halten","Auflager verlängern, Steine austauschen, Betonpolster oder Stütze."],pier:["Wandpfeiler daneben halten","Öffnung schmaler planen, festeres Mauerwerk wählen oder Stützen setzen."],
+ rib:["An den Ecken bleibt genug Wand","Öffnung schmaler oder weiter weg von der Ecke planen."],cover:["Träger passen in die Wand","Schmaleres Profil oder weniger Träger, ohne dass die Wand in der Luft hängt."]};
+function ui(){fitA();const c=calc(),s=stepNow();const lis=[...$("steps").children],info=op?[fmt(opW())+" × "+fmt(opH())+" m",beam.n+" × IPE "+beam.s,big()?"":"nicht nötig","","","","",big()?"":"nicht nötig"]:[];
+ lis.forEach((e,i)=>{e.className=i===s?"on":i<s?"ok":"";e.dataset.i=i<s&&info[i]?info[i]:"";});
+ if(hadOp!==!!op){hadOp=!!op;if(op)$("wallbox").open=false;}
+ let h="";const back=!sides.length?'<button class="link" data-a="change">← Träger ändern</button>':"";
+ if(fell)h='<p class="t">Die Wand ist eingestürzt.</p><button class="go" data-a="redo">↺ Noch einmal</button>';
+ else if(!op)h='<p class="t">Auf der Wand ein Rechteck aufziehen.</p>';
+ else if(result)h='<p class="t"><b>'+(result.ok?"Die Öffnung hält.":"Das hält nicht.")+'</b></p>'+(result.ok&&mode==="game"&&level<LEVELS.length-1?'<button class="go" data-a="next">Nächste Aufgabe ▶</button>':'<button class="go" data-a="redo">↺ Noch einmal</button>');
+ else if(!planned)h='<p class="t">Schwarz geht, <b style="color:#d11f16">rot geht nicht</b>.</p>'
+  +chips("n","Anzahl Träger",NS.filter(n=>Object.keys(IPE).some(k=>geom(+k,n))),3,v=>v,n=>Object.keys(IPE).some(k=>fits(+k,n)))
+  +chips("s","Profil IPE",Object.keys(IPE).map(Number).filter(k=>geom(k,beam.n)),4,v=>v,v=>fits(v,beam.n))
+  +pocketNote()+'<button class="go" data-a="plan">Träger festlegen</button>';
+ else if(!pockets)h=big()&&!needlesOk()?'<button class="go" data-a="autoneedle">Nadelträger setzen</button>'+back:'<button class="go" data-a="pocket">Auflagertaschen freistemmen</button>'+(big()?'':back);
+ else if(!beamDone()){
+  if(!ert){const o=[["keine","So lassen"],["stein","Festere Steine"],["polster","Betonpolster"],["stuetze","Stahlstütze"]].map(([k,n])=>[k,n,feasible(k)]),any=o.some(x=>x[2]);
+   h='<p class="t"><b style="color:'+(any?"#1f7a33":"#d11f16")+'">'+(o[0][2]?"✓ Das Auflager hält.":any?"Nur die grünen Möglichkeiten halten.":"✗ Nichts davon hält: schmaler planen.")+'</b></p>'+o.map(([k,n,ok])=>`<button class="${ok?"go":"no"}" data-a="ert" data-k="${k}" ${ok?"":"disabled"} style="margin-bottom:4px">${n}</button>`).join("")+back;}
+  else h='<div class="row">'+sideList().map(k=>`<button class="${sides.includes(k)?"":"go half"}" data-a="side" data-s="${k}" ${sides.includes(k)?"disabled":""}>${k==="mitte"?"Träger":"Träger "+k}</button>`).join("")+'</div>'+back;}
+ else if(!mortar)h='<p class="t">Fuge zwischen Träger und Mauerwerk satt schließen.</p><button class="go" data-a="mortar">Kraftschlüssig ausmörteln</button>';
+ else if(needles.length)h='<button class="go" data-a="unneedle">Nadelträger und Stützen entfernen</button>';
+ else h='<p class="t">Mit gedrückter Maus über die Steine fahren.</p><button class="go" data-a="rest">Rest ausbrechen</button>';
+ $("act").innerHTML=h;lis[Math.min(s,9)].appendChild($("act"));$("act").className=(fell||(c&&c.list.some(x=>x.u>1.0001)))&&!(pockets&&!ert&&!fell)?"err":"";
+ $("checks").style.display=c?"":"none";if(!c)$("checks").innerHTML="";
+ else{const n=c.list.filter(x=>x.u>1.0001).length;
+  $("checks").innerHTML=`<div class="sum ${n?"bad":""}">${n?"✗ Hält noch nicht: "+n+(n>1?" Punkte":" Punkt"):"✓ Alles hält"}</div>`+c.list.filter(x=>x.u>1.0001).map(x=>{const bad=true,[t,tip]=SIMPLE[x.k];return`<div class="amp ${bad?"bad":""}"><i>${bad?"✗":"✓"}</i><span>${t}${bad?"<small>→ "+tip+"</small>":""}</span></div>`;}).join("")
+  +`<details id="nums" ${numsOpen?"open":""}><summary>Alle Prüfungen</summary>`+c.list.map(x=>`<div class="amp ${x.u>1.0001?"bad":""}"><i>${x.u>1.0001?"✗":"✓"}</i><span>${SIMPLE[x.k][0]}</span></div>`).join("")+c.list.map(x=>`<div class="chk ${x.u>1.0001?"bad":""}"><span>${x.n}</span><b>${x.v}</b><i><u style="width:${Math.min(100,x.u*100)}%"></u></i><small>${x.s}</small></div>`).join("")+'</details>';
+  $("nums").ontoggle=e=>numsOpen=e.target.open;}
+ const L=LEVELS[level];$("task").innerHTML=mode==="game"?`<b>Aufgabe ${level+1} von ${LEVELS.length}: ${L.n}.</b> ${L.txt}`:"";
+ $("wallbox").style.display=mode==="game"?"none":"";draw();}
+function test(b){const o=beam;beam=b;const c=calc();beam=o;return c;}
+// Auflagerlänge: mindestens h/3 + 10 cm, sonst so lang, dass die Pressung passt; über 24 cm wird ertüchtigt
+const aMin=s=>s/3000+.1,TASCHEN=[.175,.24];
+function autoA(s,n){if(!op)return .24;for(const a of TASCHEN)if(a>=aMin(s)-1e-9&&passes(test({s,n,a}),["press"]))return a;return .24;}
+function fitA(){if(!op||planned)return;let{s,n}=beam,dirty=false;
+ const all=Object.keys(IPE).map(Number),room=W.h-op.hc*CO+.001,ok=(s,n)=>geom(s,n)&&s/1000<=room;
+ if(!ok(s,n)){const list=[];for(const m of[n,2,1,3])for(const k of all)if(ok(k,m))list.push([k,m]);
+  if(list.length){const same=list.filter(x=>x[1]===list[0][1]).map(x=>x[0]);n=list[0][1];s=same.filter(k=>k<=s).pop()||same[0];beam.s=s;beam.n=n;dirty=true;}}
+ const a=autoA(s,n);if(a!==beam.a){beam.a=a;dirty=true;}if(dirty)build();}
+function pocketNote(c){const e=ert;ert=null;const k=calc(),pad=PAD,rows=PADN;ert=e;calc();const need=k.P/2/1000/(Math.min(beam.n*bf(beam.s),W.t)*k.plim)*100;
+ return'<p class="t">Auflagertaschen: <b>'+fmt(beam.a*100,1)+' cm</b> je Seite, automatisch. Mindestmaß h/3 + 10 = '+fmt(aMin(beam.s)*100,1)+' cm, für die Pressung nötig '+fmt(need,1)+' cm.'+(need>beam.a*100+.05?' <b style="color:#d11f16">Das reicht nicht: Auflager ertüchtigen.</b>':'')+'<br>'+(pad?'Polsterlager: '+fmt((beam.a+pad)*100,0)+' cm lang, '+rows+' Schichten.':'Kein Polsterlager nötig.')+'</p>';}
+const passes=(c,keys)=>c.list.every(x=>!keys.includes(x.k)||x.u<=1.0001);
+const NS=[1,2,3],fits=(s,n)=>passes(test({s,n,a:autoA(s,n)}),["beam","defl","cover"]);
+function advice(){const all=[];for(const s of Object.keys(IPE).map(Number))for(const n of NS)all.push(test({s,n,a:autoA(s,n)}));
+ const carry=all.filter(c=>passes(c,["beam","defl","cover"]));
+ if(!carry.length)return"Zu breit: In diese "+fmt(W.t*100,1)+" cm dicke Wand passt dafür kein Träger.";
+ if(!passes(carry[0],["rib"]))return"Zu nah an der Ecke: mindestens "+fmt(carry[0].rib*100,0)+" cm Wand stehen lassen.";
+ if(!carry.some(c=>passes(c,["pier"])))return"Der Wandpfeiler daneben wird zu schwach: schmaler planen oder Stahlstützen setzen.";
+ return"";}
+function tell(){const a=advice(),c=calc(),u=Math.max(c.ul,c.ur);msg(a||(u>.75?"Geht noch, aber die Wandpfeiler sind fast ausgelastet.":"Passt. Für diese Öffnung gibt es Träger."));$("msg").className=a?"bad":"";}
+function chips(key,title,vals,cols,label,ok){return`<div class="chips" style="grid-template-columns:repeat(${cols},1fr)"><b>${title}</b>`+vals.map(v=>`<button class="chip ${ok(v)?"":"no"}" data-b="${key}" data-v="${v}" aria-pressed="${beam[key]===v}">${label(v)}</button>`).join("")+"</div>";}
+const stepNow=()=>!op?0:result?9:!planned?1:!pockets?(big()&&!needlesOk()?2:3):beamDone()?(!mortar?6:needles.length?7:8):!ert?4:5;
+$("act").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+ if(b.dataset.b){beam[b.dataset.b]=+b.dataset.v;build();ui();return;}
+ if(a==="redo")reset();else if(a==="next"){level++;loadLevel();}else if(a==="autoneedle"){const w=opW(),n=Math.max(2,Math.ceil((w-1.0)/1.2)+1);needles=Array.from({length:n},(_,i)=>op.x0+.45+(w-.9)*i/(n-1));msg("Abgefangen. Jetzt die Auflagertaschen freistemmen.");ui();}
+ else if(a==="side")installSide(b.dataset.s);
+ else if(a==="plan"){planned=true;msg(big()?"Jetzt die Nadelträger setzen.":"Jetzt die Auflagertaschen freistemmen.");ui();}
+ else if(a==="mortar")fillMortar();else if(a==="unneedle")takeNeedles();
+ else if(a==="pocket")cutPockets();else if(a==="ert")strengthen(b.dataset.k);
+ else if(a==="change"){planned=pockets=mortar=false;ert=null;needles=[];falling=[];bricks=[];build();ui();}
+ else if(a==="rest"){for(const br of removeNeed()){br.gone=true;if(Math.random()<.25)falling.push({...br,y:br.c*CO,vy:0,vz:.4+Math.random()*.9,vx:(Math.random()-.5)*.6,dz:0,dx:0,wait:Math.random()*.4,chip:true});}finish();}});
+$("act").addEventListener("change",e=>{const k=e.target.dataset.b;if(!k)return;beam[k]=+e.target.value;build();ui();});
+function loadLevel(){const L=LEVELS[level];for(const[k,v]of Object.entries(L.set))$(k).value=v;beam={s:160,n:2,a:.175};reset(true);msg(L.n+": Planen Sie die Öffnung.");}
+$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;for(const x of $("modes").children)x.setAttribute("aria-pressed",x===b);if(mode==="game"){level=0;loadLevel();}else reset();};
+for(const id of["t","mas","L","h","N","pos","span"])$(id).onchange=()=>reset();
+$("redo").onclick=()=>reset();$("flow").onclick=()=>{flow=!flow;$("flow").setAttribute("aria-pressed",flow);draw();};
+// ---------- 3D (WebGL) ----------
+const gl=$("gl").getContext("webgl",{antialias:true,premultipliedAlpha:false}),ov=$("ov"),ctx=ov.getContext("2d");
+const VS="attribute vec3 p;attribute vec4 c;attribute vec2 uv;attribute vec2 sz;uniform mat4 M;uniform mat4 LM;varying vec4 vc;varying vec2 m;varying vec2 s;varying vec3 lp;void main(){gl_Position=M*vec4(p,1.0);lp=(LM*vec4(p,1.0)).xyz*0.5+0.5;vc=c;m=uv*sz;s=sz;}";
+const FS="precision mediump float;varying vec4 vc;varying vec2 m;varying vec2 s;uniform float ew;uniform sampler2D sm;varying vec3 lp;float dep(vec2 o){return dot(texture2D(sm,lp.xy+o/1024.0),vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}void main(){float d=min(min(m.x,s.x-m.x),min(m.y,s.y-m.y));vec3 col=vc.rgb;if(d<ew)col=mix(col,vec3(0.62,0.62,0.61),0.85);float lit=0.0;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)lit+=step(lp.z-0.004,dep(vec2(float(i),float(j))*1.3));lit/=9.0;gl_FragColor=vec4(col*(0.82+0.18*lit),vc.a);}";
+const prog=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(prog,s);}gl.linkProgram(prog);gl.useProgram(prog);
+const buf=gl.createBuffer(),loc=n=>gl.getAttribLocation(prog,n),uM=gl.getUniformLocation(prog,"M"),uE=gl.getUniformLocation(prog,"ew");
+gl.bindBuffer(gl.ARRAY_BUFFER,buf);[["p",3,0],["c",4,12],["uv",2,28],["sz",2,36]].forEach(([n,k,o])=>{gl.enableVertexAttribArray(loc(n));gl.vertexAttribPointer(loc(n),k,gl.FLOAT,false,44,o);});
+let V=[],VA=[],LD=[-.4,.75,.53];
+// Schattenkarte: Tiefe aus Sicht der Lichtquelle
+const sp=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,"attribute vec3 p;uniform mat4 LM;void main(){gl_Position=LM*vec4(p,1.0);}"],[gl.FRAGMENT_SHADER,"precision highp float;void main(){vec4 e=fract(gl_FragCoord.z*vec4(1.0,255.0,65025.0,16581375.0));gl_FragColor=e-e.yzww*vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0);}"]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(sp,s);}
+gl.bindAttribLocation(sp,loc("p"),"p");gl.linkProgram(sp);
+const SM=1024,stex=gl.createTexture(),sfb=gl.createFramebuffer(),srb=gl.createRenderbuffer();gl.bindTexture(gl.TEXTURE_2D,stex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SM,SM,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+gl.bindRenderbuffer(gl.RENDERBUFFER,srb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,SM,SM);gl.bindFramebuffer(gl.FRAMEBUFFER,sfb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,stex,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,srb);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+function lightMatrix(){const c=[W.L/2,topH()/2,0],R=Math.max(W.L,topH())*1.05,f=LD.map(v=>-v),n=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);},x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],r=n(x(f,[0,1,0])),u=x(r,f),k=1/R,kz=1/(2*R);
+ return new Float32Array([r[0]*k,u[0]*k,f[0]*kz,0, r[1]*k,u[1]*k,f[1]*kz,0, r[2]*k,u[2]*k,f[2]*kz,0, -d(r,c)*k,-d(u,c)*k,-d(f,c)*kz,1]);}
+const FACES=[[[0,0,1],[1,0,1],[1,1,1],[0,1,1],[0,0,1]],[[1,0,0],[0,0,0],[0,1,0],[1,1,0],[0,0,-1]],[[1,0,1],[1,0,0],[1,1,0],[1,1,1],[1,0,0]],[[0,0,0],[0,0,1],[0,1,1],[0,1,0],[-1,0,0]],[[0,1,1],[1,1,1],[1,1,0],[0,1,0],[0,1,0]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,-1,0]]];
+// Zu schwacher Träger: Er biegt sich durch, alles darüber sackt mit (überhöht dargestellt)
+let WARP=null,sag=0;
+const weak=c=>c&&(c.sig>SIGS||c.list[1].u>1);
+function sagTarget(){if(!op||fell)return 0;if(result)return result.ok?0:weak(result.c)?1:0;
+ if(!beamDone()||!mortar||needles.length||!weak(calc()))return 0;const all=bricks.filter(inHole);return all.length?all.filter(b=>b.gone).length/all.length:0;}
+function dipAt(x,y){if(sag<.001||!op)return 0;const yo=op.hc*CO;if(y<yo-.002)return 0;const a=op.x0-beam.a/2,b=op.x1+beam.a/2;if(x<=a||x>=b)return 0;
+ const c=calc(),A=Math.min(.17,.06*Math.sqrt(Math.max(1,c.f/(c.span*2),c.sig/SIGS)));return A*sag*Math.sin(Math.PI*(x-a)/(b-a))*(1-.3*clamp((y-yo)/(topH()-yo),0,1));}
+// Das Lastdreieck (60°) sitzt auf dem Träger und geht voll mit; das Mauerwerk darüber wölbt sich und sackt weniger
+const inPyr=(x,y)=>op&&y-op.hc*CO<((opW()+beam.a)/2-Math.abs(x-(op.x0+op.x1)/2))*1.732;
+const share=(x,y)=>inPyr(x,y)?1:.6;
+// Risse: Treppenrisse entlang der Dreiecksflanken, senkrechte Biegerisse in der Zugzone über dem Träger
+function sagCracks(C,z){if(sag<.04)return;const yb=(op.hc+beamCourses())*CO,yo=op.hc*CO,mid=(op.x0+op.x1)/2,half=(opW()+beam.a)/2,H=topH(),apex=Math.min(H,yo+half*1.732);
+ const head=(y,want)=>{const up=y>=W.h+HB-.001,cc=up?Math.round((y-W.h-HB)/CO):Math.round(y/CO),xs=joints((cc+4)%4,cc%2?"B":"L",W.L);return xs.reduce((p,q)=>Math.abs(q-want)<Math.abs(p-want)?q:p,xs[0]);};
+ const seg=(pts,w)=>line(C,pts.map(([u,v])=>[u,v-dipAt(u,v)*.8,z]),"#17110d",w);
+ const top=yb+(apex-yb)*Math.min(1,sag*1.15);
+ for(const d of[1,-1]){let px=null;for(let y=yb;y<top-.02;y+=CO){const want=mid-d*Math.max(0,half-(y+CO/2-yo)*.577),nx=head(y+CO/2,want);
+   const w=Math.max(1.2,4.5*Math.min(1,sag*1.3)*(1-.5*(y-yb)/Math.max(.1,apex-yb)));if(px!==null)seg([[px,y],[nx,y]],w);seg([[nx,y],[nx,y+CO]],w);px=nx;}}
+ for(const[off,h,w0]of[[0,.55,5],[-.3,.34,3.5],[.3,.34,3.5]]){const x=mid+off*half,n=Math.round((apex-yb)*h*sag/CO);
+  for(let k=0;k<n;k++){const y=yb+k*CO,j=(k%2?.028:-.028);seg([[x-j,y],[x+j,y+CO]],Math.max(1,w0*(1-k/(n+.5))));}}}
+function box(x0,x1,y0,y1,z0,z1,col,a=1,edges=true,ux=null){const d=[x1-x0,y1-y0,z1-z0],o=[x0,y0,z0],out=a<1?VA:V;
+ for(const f of FACES){const sh=.8+.32*Math.max(0,f[4][0]*LD[0]+f[4][1]*LD[1]+f[4][2]*LD[2]),P=f.slice(0,4).map(q=>[o[0]+q[0]*d[0],o[1]+q[1]*d[1],o[2]+q[2]*d[2]]),len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),su=edges?len(P[0],P[1]):9,sv=edges?len(P[1],P[2]):9,uv=edges?[[0,0],[1,0],[1,1],[0,1]]:[[.5,.5],[.5,.5],[.5,.5],[.5,.5]];
+  const xu=ux&&Math.abs(P[1][0]-P[0][0])>1e-6,xv=ux&&Math.abs(P[2][0]-P[1][0])>1e-6,W_=ux?ux[1]-ux[0]:0;
+  for(const i of[0,1,2,0,2,3])out.push(P[i][0],WARP?P[i][1]-WARP(P[i][0],P[i][1],P[i][2]):P[i][1],P[i][2],Math.min(1,col[0]*sh),Math.min(1,col[1]*sh),Math.min(1,col[2]*sh),a,xu?(P[i][0]-ux[0])/W_:uv[i][0],xv?(P[i][0]-ux[0])/W_:uv[i][1],xu?W_:su,xv?W_:sv);}}
+const BR=[.93,.93,.915],STEEL=[.34,.36,.39],PROP=[.55,.56,.57];
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const stress=u=>u>1?[.86,.08,.06]:u>.75?mix([.98,.78,.1],[.95,.5,.08],(u-.75)*4):mix([.25,.66,.3],[.62,.74,.2],clamp((u-.4)/.35,0,1));
+function heat(u){return u>1?[.88,.12,.1]:u>.75?mix([.95,.62,.1],[.88,.3,.1],(u-.75)*4):mix(BR,[.95,.62,.1],clamp((u-.35)/.4,0,1));}
+// Zwei Räume beidseits der Trennwand. Puppenhaus-Schnitt: Außenwände nur auf der abgewandten Seite
+// Alle übrigen Wände im selben Mauerwerk: Läufer- und Binderschichten, Öffnungen ausgespart
+function brickRun(u0,u1,y1,holes,put){ // put(p,q,y0,y1,col,reihe) mit reihe=[von,bis] in Anteilen der Wanddicke
+for(let c=0;c*CO<y1-.01;c++){const y=c*CO,x=joints(c,c%2?"B":"L",u1-u0);
+ for(let i=1;i<x.length;i++){let seg=[[u0+x[i-1],u0+x[i]]];
+  for(const[a,b,h0,h1]of holes)if(y+CO/2>h0&&y+CO/2<h1)seg=seg.flatMap(([p,q])=>q<=a||p>=b?[[p,q]]:[[p,Math.min(q,a)],[Math.max(p,b),q]]);
+  for(const[p,q]of seg)if(q-p>.012)for(const[row,d]of(c%2?[[[0,1],0]]:[[[0,.5],0],[[.5,1],2]]))put(p,q,y,Math.min(y1,y+CO),BR.map(v=>v*(.97+((i*7+c*3+d)%5)*.012)),row);}}}
+function rooms(){const L=W.L,ROOM=W.L,t=W.t,h=W.h,eye=camera().eye,wall=[.9,.88,.83],wood=[.55,.38,.24],white=[.93,.93,.9],green=[.3,.55,.3];
+ for(const s of[1,-1]){const z=d=>s*(t/2+d),bx=(x0,x1,y0,y1,d0,d1,c,a=1,e=false)=>box(x0,x1,y0,y1,Math.min(z(d0),z(d1)),Math.max(z(d0),z(d1)),c,a,e);
+  bx(-.24,L+.24,-.16,0,-t/2,ROOM+.24,[.66,.66,.65]); // grauer Estrich
+  const far=s*eye[2]<0;
+  if(far)brickRun(-.24,L+.24,h,[],(p,q,y0,y1,c,[m,n])=>bx(p,q,y0,y1,ROOM+.24*m,ROOM+.24*n,c,1,true)); // Rückwand
+  brickRun(-t/2,ROOM+.24,eye[0]<-.6?.25:h,[],(p,q,y0,y1,c,[m,n])=>bx(-.24+.24*m,-.24+.24*n,y0,y1,p-t/2,q-t/2,c,1,true)); // Flurwand (Querwand)
+  const run=(top,holes)=>brickRun(-t/2,ROOM+.24,top,holes,(p,q,y0,y1,c,[m,n])=>bx(L+.24*m,L+.24*n,y0,y1,p,q,c,1,true));
+  if(eye[0]>L+.3)run(.25,[]); // Fassade von außen: aufgeschnitten
+  else{ // Fassade (Querwand): jeder Raum hat hier zwei Fenster
+   const win=[[ROOM*.2,ROOM*.2+1.01],[ROOM*.6,ROOM*.6+1.01]];
+   run(h,win.map(([a,b])=>[a,b,10*CO,27*CO]));
+   for(const[a,b]of win){
+    bx(L+.14,L+.17,10*CO,27*CO,a,b,[.8,.84,.87],.45);
+    for(const[p,q]of[[a,a+.05],[b-.05,b],[(a+b)/2-.02,(a+b)/2+.02]])bx(L+.11,L+.2,10*CO,27*CO,p,q,white);
+    for(const y of[10*CO,27*CO-.05])bx(L+.11,L+.2,y,y+.05,a,b,white);bx(L-.07,L+.02,10*CO-.03,10*CO+.01,a-.04,b+.04,white);
+    } // ohne Lichtfleck: ruhiges Weißmodell
+   }
+  }}
+// ---------- Scheibenmodell (FEM, ebener Spannungszustand) für Lastfluss und Farben ----------
+function ticks(b,d){b=[...new Set(b.map(v=>Math.round(v*1e4)/1e4))].sort((a,c)=>a-c).filter((v,i,a)=>!i||v-a[i-1]>.015||i===a.length-1);const o=[b[0]];
+ for(let i=1;i<b.length;i++){const n=Math.max(1,Math.round((b[i]-b[i-1])/d));for(let k=1;k<=n;k++)o.push(b[i-1]+(b[i]-b[i-1])*k/n);}return o;}
+function quad(a,b){const nu=.15,f=1/(1-nu*nu),D=[[f,f*nu,0],[f*nu,f,0],[0,0,f*(1-nu)/2]],g=.5773502692,K=new Float64Array(64),S=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ const Bm=(s,t)=>{const B=[[],[],[]];S.forEach(([p,q],i)=>{const dx=p*(1+q*t)/4*2/a,dy=q*(1+p*s)/4*2/b;B[0][2*i]=dx;B[0][2*i+1]=0;B[1][2*i]=0;B[1][2*i+1]=dy;B[2][2*i]=dy;B[2][2*i+1]=dx;});return B;};
+ for(const s of[-g,g])for(const t of[-g,g]){const B=Bm(s,t);for(let i=0;i<8;i++)for(let j=0;j<8;j++){let v=0;for(let m=0;m<3;m++)for(let n=0;n<3;n++)v+=B[m][i]*D[m][n]*B[n][j];K[i*8+j]+=v*a*b/4;}}
+ const B0=Bm(0,0),DB=D.map(r=>B0[0].map((_,j)=>r[0]*B0[0][j]+r[1]*B0[1][j]+r[2]*B0[2][j]));return{K,DB};}
+function solveWall(o){const{L,H,h,x0,x1,yo,a,bh,dx,dy,gone}=o;
+ const xs=ticks([0,x0-a,x0,x1,x1+a,L].filter(v=>v>=0&&v<=L),dx),ys=ticks([0,yo,yo+bh,h,h+HB,H].filter(v=>v<=H),dy),nx=xs.length-1,ny=ys.length-1,N=(nx+1)*(ny+1),n=2*N,bw=2*(nx+3)+1,W1=bw+1;
+ const A=new Float64Array(n*W1),F=new Float64Array(n),E=new Float64Array(nx*ny),els=[],cache={};
+ for(let j=0;j<ny;j++){const b=ys[j+1]-ys[j],yc=ys[j]+b/2;for(let i=0;i<nx;i++){const w=xs[i+1]-xs[i],xc=xs[i]+w/2,e=j*nx+i;
+   let E_=1;if(xc>x0&&xc<x1&&yc<yo)E_=1e-4;else if(gone&&gone(xc,yc))E_=.02;
+   const mid=(x0+x1)/2,sp=x1-x0+a;if(yc>yo&&yc-yo<.866*sp*(1-Math.abs(xc-mid)*2/sp))E_=.03;
+   if(yc>yo-2*CO&&yc<yo+Math.max(bh,dy*.9)&&((xc>x0-a&&xc<=x0)||(xc>=x1&&xc<x1+a)))E_=.08;E[e]=E_;
+   const key=w.toFixed(4)+"|"+b.toFixed(4),q=cache[key]||(cache[key]=quad(w,b));
+   const p=j*(nx+1)+i,nd=[p,p+1,p+nx+2,p+nx+1],dof=[];for(const m of nd)dof.push(2*m,2*m+1);els.push({q,dof,nd});
+   for(let r=0;r<8;r++)for(let c=0;c<8;c++){const R=dof[r],C=dof[c];if(C<=R)A[R*W1+C-R+bw]+=E_*q.K[r*8+c];}
+   // Lasten: Eigengewicht, Auflast oben, Deckenlast
+   if(E_>.5){const g=.12*w*b/4;for(const m of nd)F[2*m+1]-=g;}
+   if(j===ny-1){F[2*(p+nx+1)+1]-=w/2;F[2*(p+nx+2)+1]-=w/2;}
+   if(Math.abs(ys[j]-h)<1e-3)for(const[qi,q]of joists().entries()){if(downJ[qi])continue;const ov=Math.max(0,Math.min(xs[i+1],q+BB/2)-Math.max(xs[i],q-BB/2)),g=.2*ov/BB/2;F[2*p+1]-=g;F[2*(p+1)+1]-=g;}}}
+ for(let i=0;i<=nx;i++){A[2*i*W1+bw]+=1e7;A[(2*i+1)*W1+bw]+=1e7;}
+ for(let i=0;i<n;i++){const ri=i*W1-i+bw,lo=Math.max(0,i-bw); // Cholesky in Bandform
+  for(let j=lo;j<=i;j++){const rj=j*W1-j+bw;let s=A[ri+j];for(let k=Math.max(lo,j-bw);k<j;k++)s-=A[ri+k]*A[rj+k];A[ri+j]=i===j?Math.sqrt(Math.max(s,1e-12)):s/A[rj+j];}}
+ for(let i=0;i<n;i++){let s=F[i];for(let k=Math.max(0,i-bw);k<i;k++)s-=A[i*W1+k-i+bw]*F[k];F[i]=s/A[i*W1+bw];}
+ for(let i=n-1;i>=0;i--){let s=F[i];for(let k=i+1;k<=Math.min(n-1,i+bw);k++)s-=A[k*W1+i-k+bw]*F[k];F[i]=s/A[i*W1+bw];}
+ const sy=new Float64Array(N),tx=new Float64Array(N),cnt=new Float64Array(N);
+ els.forEach((el,e)=>{if(E[e]<.5)return;let y=0,t=0;for(let k=0;k<8;k++){y+=el.q.DB[1][k]*F[el.dof[k]];t+=el.q.DB[2][k]*F[el.dof[k]];}
+  for(const m of el.nd){sy[m]+=y*E[e];tx[m]+=t*E[e];cnt[m]++;}});
+ for(let m=0;m<N;m++)if(cnt[m]){sy[m]/=cnt[m];tx[m]/=cnt[m];}
+ const find=(a,v)=>{let l=0,r=a.length-2;while(l<r){const m=(l+r+1)>>1;a[m]<=v?l=m:r=m-1;}return l;};
+ return{L,H,h,x0,x1,yo,at(x,y){const i=find(xs,x),j=find(ys,y),e=j*nx+i;if(E[e]<.5)return null;
+   const u=clamp((x-xs[i])/(xs[i+1]-xs[i]),0,1),v=clamp((y-ys[j])/(ys[j+1]-ys[j]),0,1),p=j*(nx+1)+i,m=(f)=>(f[p]*(1-u)+f[p+1]*u)*(1-v)+(f[p+nx+1]*(1-u)+f[p+nx+2]*u)*v;return[m(tx),m(sy)];}};}
+let field=null,fieldKey="",paths=null;
+const holes=()=>[...bricks.filter(b=>b.gone&&b.z0<0).map(b=>({x0:b.x0,x1:b.x1,y:b.c*CO,hh:CO})),...ups().flatMap(r=>r.b.filter(b=>b.gone&&b.z0<0))];
+function flowField(c){if(!op){ // unberührte oder von Hand angeschlagene Wand
+  const G=holes(),key=["frei",W.L,W.h,W.N,G.length,Object.keys(downJ)].join();if(key===fieldKey)return field;fieldKey=key;
+  field=solveWall({L:W.L,H:topH(),h:W.h,x0:W.L/2,x1:W.L/2,yo:0,a:0,bh:0,dx:.1,dy:CO,gone:G.length?(x,y)=>G.some(b=>x>b.x0&&x<b.x1&&y>b.y&&y<b.y+b.hh):null});
+  // Vergleichswert: Spannung am Wandfuß der unversehrten Wand
+  field.ref=(topH()*W.L*0+W.L+joists().length*.2+.12*W.L*topH())/W.L;makePaths();return field;}
+ if(!c)return null;const t=!!(drag&&drag.plan),gk=bricks.reduce((s,b)=>s+(b.gone?1:0),0),a=beam.a+(ert==="polster"?PAD:0),sand=!pockets&&gk>0;
+ const key=[op.x0,op.x1,op.hc,W.L,W.h,W.N,a,beam.s,t?1:0,sand?gk:0,Object.keys(downJ)].join();if(key===fieldKey)return field;fieldKey=key;
+ let gone=null;if(sand){const G=holes();gone=(x,y)=>G.some(b=>x>b.x0&&x<b.x1&&y>b.y&&y<b.y+b.hh);}
+ field=solveWall({L:W.L,H:topH(),h:W.h,x0:op.x0,x1:op.x1,yo:op.hc*CO,a,bh:beam.s/1000,dx:t?.2:.1,dy:t?CO*2:CO,gone});
+ field.mean=[[0,op.x0],[op.x1,W.L]].map(([p,q])=>{let sum=0,m=0;for(let i=0;i<8;i++){const s=field.at(p+(q-p)*(i+.5)/8,field.yo*.5);if(s){sum-=s[1];m++;}}return m?sum/m:0;});
+ makePaths();
+ return field;}
+function makePaths(){
+ // Lastpfade: zwischen zwei Linien fließt in jeder Höhe derselbe Lastanteil (Balkenlasten verteilen sich so weich).
+ // Unterhalb der Auflager breitet sich die Last im Pfeiler unter 60° aus
+ const n=2*Math.round(W.L/.5),dx=.02,m=Math.round(W.L/dx),rows=110,X=Array.from({length:n},()=>[]),Y=[],yo=field.yo;
+ for(let k=0;k<=rows;k++){const y=(field.H-.004)*(1-k/rows)+.002,F=[0];for(let i=0;i<m;i++){const v=field.at((i+.5)*W.L/m,y);F.push(F[i]+(v?Math.max(0,-v[1]):0));}
+  Y.push(y);for(let l=0,i=0;l<n;l++){const t=F[m]*(l+.5)/n;while(i<m-1&&F[i+1]<t)i++;X[l].push((i+clamp((t-F[i])/Math.max(1e-9,F[i+1]-F[i]),0,1))*W.L/m);}}
+ const S=X.map(a=>a.map((_,k)=>{let sum=0,w=0;for(let d=-6;d<=6;d++){const q=clamp(k+d,0,rows),g=7-Math.abs(d);sum+=a[q]*g;w+=g;}return sum/w;}));
+ if(!op){ // Linien weich um Löcher herumführen, jede bleibt auf ihrer Seite
+  paths=S.map(a=>{let side=0;const p=a.map((x,k)=>{const y=Y[k];if(!field.at(x,y))for(let d=.04;d<W.L;d+=.04)for(const g of side?[side]:[-1,1]){const q=x+g*d;if(q>0&&q<W.L&&field.at(q,y)){side=g;return q;}}return x;});
+   let q=p;if(side){const env=p.map((_,k)=>(side<0?Math.min:Math.max)(...p.slice(Math.max(0,k-4),k+5)));q=env.map((_,k)=>{const w=env.slice(Math.max(0,k-5),k+6),v=w.reduce((t,u)=>t+u,0)/w.length;return side<0?Math.min(v,p[k]):Math.max(v,p[k]);});}
+   return q.map((x,k)=>[x,Y[k]]);});return;}
+ const kb=Y.findIndex(y=>y<=yo+.12),mid=(op.x0+op.x1)/2,nl=S.filter(a=>a[kb]<mid).length;
+ paths=S.map((a,l)=>{const left=l<nl,len=left?op.x0:W.L-op.x1,even=left?len*(l+.5)/nl:op.x1+len*(l-nl+.5)/(n-nl);
+  return a.map((x,k)=>{const y=Y[k];if(k>kb){const t=clamp((Y[kb]-y)*.577/Math.max(.1,len*.6),0,1),e=t*t*(3-2*t);x=a[kb]+(even-a[kb])*e;x=left?Math.min(x,op.x0):Math.max(x,op.x1);}return[x,y];});});}
+// Farbe: örtliche Druckspannung, stufenlos bezogen auf die Auslastung der Pfeiler; Rot nur, wo sie zu hoch ist
+const RAMP=[[.3,[.93,.93,.915]],[.45,[.68,.86,.72]],[.6,[.42,.74,.42]],[.73,[.78,.84,.28]],[.85,[1,.82,.1]],[.98,[.97,.54,.08]],[1.12,[.88,.16,.08]],[1.5,[.62,.02,.06]]];
+function ramp(v){if(v<=RAMP[0][0])return RAMP[0][1];for(let i=1;i<RAMP.length;i++)if(v<RAMP[i][0])return mix(RAMP[i-1][1],RAMP[i][1],(v-RAMP[i-1][0])/(RAMP[i][0]-RAMP[i-1][0]));return RAMP[RAMP.length-1][1];}
+function flowTint(c,col,x,y){const f=field;if(!f)return col;const s=f.at(x,y);if(!s)return col;
+ if(!op){const u0=clamp((W.N+1)*DECKE*W.span/2*(W.out?1:2)/W.t/1000/W.s0+.3,.45,.7),q=Math.max(0,-s[1]),ex=q/(1+(y<f.h?joists().length*.2/W.L:0)+.12*(f.H-y)),v=.38+.35*u0*q/f.ref+Math.max(0,ex-1.1)*.6;return mix(col,ramp(v),.9);} // ex: Überhöhung gegenüber der unversehrten Wand
+ const left=x<(op.x0+op.x1)/2,len=left?c.pl:c.pr,u=len<c.rib-.005?1.3:left?c.ul:c.ur,peak=u*Math.max(0,-s[1])/Math.max(.01,f.mean[left?0:1]),t=y<f.yo&&len>0?clamp((f.yo-y)*.577/Math.max(.1,len*.6),0,1):0,loc=peak*(1-t)+Math.min(peak,u*.95)*t;
+ const show=u<=1&&loc>.85?.85+.13*(1-Math.exp(-(loc-.85)/.3)):loc;
+ return mix(col,ramp(show),clamp((show-.3)/.15,0,1)*.94);}
+function legend(open){ ctx.font="600 12px system-ui";ctx.fillStyle="#1c232b";ctx.textAlign="right";if(open){ctx.fillText("── Wandlast läuft an den Taschen vorbei",CW-12,CH-44);ctx.fillText("- - - Lastdreieck über Träger ins Auflager",CW-12,CH-28);}ctx.fillText("Druckspannung im Mauerwerk",CW-12,CH-82);const gx=CW-192,g=ctx.createLinearGradient(gx,0,gx+180,0);
+ RAMP.forEach(([v,k])=>g.addColorStop((v-.3)/1.2,`rgb(${k.map(n=>n*255|0)})`));ctx.fillStyle=g;ctx.fillRect(gx,CH-76,180,9);ctx.fillStyle="#1c232b";ctx.fillText("zu hoch",CW-12,CH-59);ctx.textAlign="left";ctx.fillText("gering",gx,CH-59);}
+function flowLines(C,c,z){if(!flowField(c))return;ctx.globalAlpha=.85;for(const p of paths)line(C,p.map(([x,y])=>[x,y-dipAt(x,y),z]),"#5a0d08",1.5);
+ if(!op){ctx.globalAlpha=1;legend(false);return;}
+ const a=beam.a+(ert==="polster"?PAD:0),mid=(op.x0+op.x1)/2,sp=op.x1-op.x0+a,yo=op.hc*CO,yb=yo+beam.s/2000,n=Math.max(3,Math.round(sp/.3));
+ for(let i=0;i<n;i++){const x=mid-sp/2+sp*(i+.5)/n,top=Math.min(topH(),yo+.866*sp*(1-Math.abs(x-mid)*2/sp))-.05;if(top<yb+.05)continue;
+  const l=x<mid,len=l?op.x0:W.L-op.x1,f=(i+.5)/n,q=l?1-f*2:f*2-1,bx=l?op.x0-a*(.25+.5*q):op.x1+a*(.25+.5*q),end=l?bx-Math.min(bx-.02,.577*yo*q):bx+Math.min(W.L-.02-bx,.577*yo*q);
+  line(C,[[x,top-dipAt(x,top),z],[x,yb+.18-dipAt(x,yb+.18),z],[x+(bx-x)*.3,yb-dipAt(x+(bx-x)*.3,yb),z],[bx,yb,z],[bx,yo,z],[end,0,z]],"#5a0d08",1.5,[5,4]);}
+ ctx.globalAlpha=1;
+ legend(true);}
+function scene(){V=[];VA=[];const c=calc(),t=W.t,L=W.L,h=W.h,done=beamDone();if(flow)flowField(c);WARP=null;
+ const TRI=[.72,.74,.77],inTri=(x,y)=>{if(!c||!c.arch||!flow||fell||result)return false;const dy=y+CO/2-op.hc*CO;return dy>0&&Math.abs(x-(op.x0+op.x1)/2)<c.span/2*(1-dy/(.866*c.span));};
+ const lim=c?W.s0*c.phi:1;
+ const dip=sag>.001?(x,y)=>dipAt(x,y)*.6:null,dipFor=(x,y)=>{if(sag<=.001)return null;const k=share(x,y);return(u,v)=>dipAt(u,v)*k;};WARP=dip;
+ for(const b of bricks){if(b.gone)continue;const y=b.c*CO,cx=(b.x0+b.x1)/2;let col=BR.map(v=>v*(.96+b.j*.07));
+  if(c&&!fell){ if(inTri(cx,y)&&!result)col=mix(col,TRI,.45); else if(op&&inHole(b))col=mix(col,[.7,.75,.82],.4); else if(op&&inZone(b)&&!sides.length)col=mix(col,[.55,.65,.8],.45);
+   else if(flow){col=flowTint(c,col,cx,y+CO/2);const d=cx<op.x0?op.x0-cx:cx-op.x1;if(y>op.hc*CO-.2&&y<op.hc*CO-.01&&d>0&&d<beam.a)col=mix(col,stress(c.press/c.plim),.85);}}
+  if(!c&&flow&&!fell)col=flowTint(null,col,cx,y+CO/2);
+  if(inPad(b))continue;if(inStone(b))col=[.16,.34,.78];WARP=dipFor(cx,y+CO/2);
+  box(b.x0,b.x1,y,y+CO,b.z0,b.z1,col,1,true,[b.u0,b.u1]);}
+ if(op&&!fell&&ert==="polster")for(const[a,b]of[[op.x0-beam.a-PAD,op.x0],[op.x1,op.x1+beam.a+PAD]])box(Math.max(0,a),Math.min(L,b),(op.hc-PADN)*CO,op.hc*CO,-t/2-.004,t/2+.004,[.56,.63,.74]);
+ // Geisterbild des Polsterlagers, solange noch nicht entschieden ist
+ if(op&&!fell&&!result&&!ert&&!pockets&&!sides.length&&PAD)for(const[a,b]of[[op.x0-beam.a-PAD,op.x0],[op.x1,op.x1+beam.a+PAD]])box(Math.max(0,a),Math.min(L,b),(op.hc-PADN)*CO,op.hc*CO,-t/2-.012,t/2+.012,[.08,.38,.95],.68,false);
+ if(op&&!fell&&ert==="stuetze")for(const x of[op.x0,op.x1-.1]){box(Math.max(0,x+.05-FOOT/2),Math.min(L,x+.05+FOOT/2),0,2*CO,-t/2-.03,t/2+.03,[.56,.63,.74]);box(x,x+.1,2*CO,op.hc*CO,-t/2-.012,t/2+.012,STEEL);box(x-.04,x+.14,2*CO,2*CO+.04,-t/2-.04,t/2+.04,STEEL);}
+ // Querwände an den Enden (Aussteifung), Boden, Decken und Geschosse darüber
+ WARP=null;rooms();WARP=dip;
+ // Decke über dem Raum und darauf die Wand des nächsten Geschosses in voller Höhe
+ {const J=joists();ups().forEach((r,k)=>{for(const b of r.b){if(b.gone)continue;const mx=(b.x0+b.x1)/2,y=r.y;WARP=dipFor(mx,y+r.hh/2);let col=b.fill?BR:BR.map(v=>v*(.97+b.j*.06));
+    if(flow&&!fell)col=flowTint(c,col,mx,y+r.hh/2);if(!b.fill&&inTri(mx,y-.2))col=mix(col,TRI,.45);box(b.x0,b.x1,y,y+r.hh,b.z0,b.z1,col);}});
+  J.forEach((x,i)=>{const z0=W.out?-t/2:-t/2-L,z1=t/2+L;if(!downJ[i]){const d=dipAt(x,h+.001)*share(x,h),col=riskJ.includes(i)?[.9,.2,.12]:[.72,.55,.34],al=riskJ.includes(i)?.5:d>.01?.55:.22;
+    if(d<.001){WARP=null;box(x-BB/2,x+BB/2,h,h+HB,z0,z1,col,al,false);}
+    else{WARP=(u,v,z)=>d*Math.max(0,1-Math.abs(z)/z1);box(x-BB/2,x+BB/2,h,h+HB,z0,0,col,al,false);box(x-BB/2,x+BB/2,h,h+HB,0,z1,col,al,false);}
+    WARP=dip;return;}WARP=null;
+   // abgestürzt: bricht zuerst am fehlenden Auflager, die Enden folgen
+   const el=(performance.now()-downJ[i])/1000,N=14;for(let k=0;k<N;k++){const za=z0+(z1-z0)*k/N,zb=z0+(z1-z0)*(k+1)/N,far=Math.abs((za+zb)/2)/Math.max(-z0,z1),tt=Math.max(0,el-far*.7),y=Math.max(.01*(i%3),h-4.9*tt*tt);
+    box(x-BB/2,x+BB/2,y,y+HB,za,zb,[.66,.47,.27],1,false);}WARP=dip;});}
+ WARP=sag>.001?(x,y)=>dipAt(x,y):null;
+ if(op&&!fell){const zs=beamZ(),b=beam.s/1000,w=bf(beam.s),y0=op.hc*CO,now=performance.now();
+  zs.forEach((z,i)=>{const side=beam.n===1?"mitte":z>=-.001?"vorn":"hinten",have=sides.includes(side);
+   if(pockets&&!have)return;const k=have?clamp((now-slide[side])/900,0,1):1,off=have?(1-k*k*(3-2*k))*(side==="hinten"?-.9:.9):0;
+   const x0=op.x0-beam.a,x1=op.x1+beam.a,N=16,al=have?1:.35;
+   for(let s=0;s<N;s++){const xa=x0+(x1-x0)*s/N,xb=x0+(x1-x0)*(s+1)/N,d=0;
+    box(xa,xb,y0+d,y0+d+b*.13,z-w/2+off,z+w/2+off,STEEL,al,false);box(xa,xb,y0+d+b*.87,y0+d+b,z-w/2+off,z+w/2+off,STEEL,al,false);box(xa,xb,y0+d+b*.13,y0+d+b*.87,z-w*.05+off,z+w*.05+off,STEEL.map(v=>v*.85),al,false);}});
+  const ny=(op.hc+beamCourses())*CO;
+  if(mortar){const a=op.x0-beam.a,e=op.x1+beam.a;for(let k=0;k<16;k++)box(a+(e-a)*k/16,a+(e-a)*(k+1)/16,Math.min(y0+b,ny-.022),ny,-t/2-.003,t/2+.003,[.72,.72,.71],1,false);}
+  for(const x of needles){box(x-.06,x+.06,ny,ny+.12,-t/2-.45,t/2+.45,STEEL);for(const z of[-t/2-.36,t/2+.36]){box(x-.035,x+.035,0,ny,z-.035,z+.035,PROP);box(x-.11,x+.11,0,.04,z-.11,z+.11,PROP);box(x-.08,x+.08,ny-.03,ny,z-.08,z+.08,PROP);}}}
+ WARP=null;
+ for(const f of falling)box(f.x0+f.dx,f.x1+f.dx,f.y,f.y+(f.hh||CO),f.z0+f.dz,f.z1+f.dz,BR.map(v=>v*(.85+f.j*.2)),1,false);}
+let yaw=-.4,pitch=.36,dist=7.2,M=null,CW=0,CH=0;
+const topH=()=>W.N>0?2*W.h+HB:W.h+HB;
+function camera(){const L=W.L,tg=[L/2,topH()*.51,0],cp=Math.cos(pitch),eye=[tg[0]+dist*cp*Math.sin(yaw),tg[1]+dist*Math.sin(pitch),tg[2]+dist*cp*Math.cos(yaw)];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const f=nrm(sub(tg,eye)),r=nrm(cross(f,[0,1,0])),u=cross(r,f),asp=CW/CH,fit=Math.max(1,(L+1.4)/(asp*(topH()+1.6))*1.0),th=Math.tan(.36)*fit;
+ return{eye,f,r,u,th,asp,dot,sub};}
+function matrix(C){const{eye,f,r,u,th,asp,dot}=C,n=.1,fa=60,sx=1/(th*asp),sy=1/th,A=(fa+n)/(fa-n),B=-2*fa*n/(fa-n);
+ const tr=-dot(r,eye),tu=-dot(u,eye),tf=-dot(f,eye);
+ return new Float32Array([sx*r[0],sy*u[0],A*f[0],f[0], sx*r[1],sy*u[1],A*f[1],f[1], sx*r[2],sy*u[2],A*f[2],f[2], sx*tr,sy*tu,A*tf+B,tf]);}
+function proj(C,p){const d=C.sub(p,C.eye),z=C.dot(d,C.f);return[CW/2+C.dot(d,C.r)/(z*C.th*C.asp)*CW/2,CH/2-C.dot(d,C.u)/(z*C.th)*CH/2];}
+function frontZ(C){return C.eye[2]>=0?W.t/2:-W.t/2;}
+function pick(e){const C=camera(),rc=ov.getBoundingClientRect(),nx=(e.clientX-rc.left)/CW*2-1,ny=1-(e.clientY-rc.top)/CH*2;
+ const d=C.f.map((v,i)=>v+C.r[i]*nx*C.th*C.asp+C.u[i]*ny*C.th),k=(frontZ(C)-C.eye[2])/d[2];if(!(k>0))return null;return{x:C.eye[0]+d[0]*k,y:C.eye[1]+d[1]*k};}
+function label(C,p,text,bg="#fff",fg="#1c232b"){const q=proj(C,p);ctx.font="700 12px system-ui,sans-serif";const w=ctx.measureText(text).width+10;ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(q[0]-w/2,q[1]-9,w,18,6);ctx.fill();ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,q[0],q[1]+.5);}
+function line(C,pts,col,w=2,dash=[]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.beginPath();pts.forEach((p,i)=>{const q=proj(C,p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.stroke();ctx.setLineDash([]);}
+function arrow(C,a,b,col){line(C,[a,b],col,3);const p=proj(C,a),q=proj(C,b),an=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-9*Math.cos(an-.45),q[1]-9*Math.sin(an-.45));ctx.lineTo(q[0]-9*Math.cos(an+.45),q[1]-9*Math.sin(an+.45));ctx.fill();}
+function draw(){if(!W||!CW)return;{const a=yaw-.65,el=.6;LD=[Math.cos(el)*Math.sin(a),Math.sin(el),Math.cos(el)*Math.cos(a)];}scene();const C=camera(),dpr=devicePixelRatio||1;
+ const LM=lightMatrix();gl.useProgram(sp);gl.bindFramebuffer(gl.FRAMEBUFFER,sfb);gl.viewport(0,0,SM,SM);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+ gl.uniformMatrix4fv(gl.getUniformLocation(sp,"LM"),false,LM);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,V.length/11);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.useProgram(prog);gl.uniformMatrix4fv(gl.getUniformLocation(prog,"LM"),false,LM);gl.bindTexture(gl.TEXTURE_2D,stex);
+ gl.viewport(0,0,CW*dpr,CH*dpr);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.uniformMatrix4fv(uM,false,matrix(C));gl.uniform1f(uE,.006);
+ for(const[arr,depth]of[[V,true],[VA,false]]){gl.depthMask(depth);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,arr.length/11);}gl.depthMask(true);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);const z=frontZ(C)*1.04,c=calc();
+ // Geisterumrisse der Deckenbalken in der Deckenebene
+ ctx.globalAlpha=.5;for(const[i,x]of joists().entries()){if(downJ[i])continue;const a=x-BB/2,b=x+BB/2,y0=W.h,y=W.h+HB,z0=W.out?-W.t/2:-W.t/2-W.L,z1=W.t/2+W.L,f=frontZ(C);const d=dipAt(x,y0+.001)*share(x,y0);line(C,[[a,y,z0],[a,y-d,0],[a,y,z1],[b,y,z1],[b,y-d,0],[b,y,z0],[a,y,z0]],"#8a5a22",1.2);line(C,[[a,y0-d,f],[a,y-d,f],[b,y-d,f],[b,y0-d,f],[a,y0-d,f]],"#8a5a22",1.8);}ctx.globalAlpha=1;
+ const c2=c;if(!c2){if(flow&&!fell)flowLines(C,c,z);return;}
+ const x0=op.x0,x1=op.x1,y=op.hc*CO;
+ if(!result&&!fell){line(C,[[x0,0,z],[x0,y,z],[x1,y,z],[x1,0,z]],"#1667d9",2.5,[7,4]);
+  if(flow&&c.arch&&!pockets){const mid=(x0+x1)/2,half=(x1-x0+beam.a)/2;line(C,[[mid-half,y,z],[mid,y+half*1.732,z],[mid+half,y,z]],"#a3120b",2,[3,3]);}}
+ if(flow&&!fell&&(!result||beamDone()))flowLines(C,c,z);
+ if(drag&&drag.plan){label(C,[(x0+x1)/2,-.24,z],fmt(x1-x0)+" m");label(C,[x1+.02,y/2,z],"h "+fmt(y)+" m");
+  for(const[a,b]of[[0,x0],[x1,W.L]])if(b-a>.02){const bad=b-a<c.rib-.005;line(C,[[a,-.06,z],[b,-.06,z]],bad?"#d11f16":"#3c9a52",4);label(C,[(a+b)/2,-.42,z],fmt((b-a)*100,0)+" cm · "+Math.round((a===0?c.ul:c.ur)*100)+" %",bad?"#d11f16":"#fff",bad?"#fff":"#1c232b");}}
+ // ausgetauschtes Mauerwerk bzw. Polster deutlich umranden
+ if(!fell&&PAD&&(ert==="stein"||ert==="polster"||!ert&&!result&&!sides.length))for(const[a,b]of[[Math.max(0,x0-beam.a-PAD),x0],[x1,Math.min(W.L,x1+beam.a+PAD)]]){const y0=y-PADN*CO;line(C,[[a,y0,z],[b,y0,z],[b,y,z],[a,y,z],[a,y0,z]],ert==="stein"?"#ffd400":"#1667d9",3);}
+ if(!fell&&ert==="stuetze")for(const x of[x0+.05,x1-.05]){const a=Math.max(0,x-FOOT/2),b=Math.min(W.L,x+FOOT/2),h=2*CO;line(C,[[a,0,z],[a,h,z],[b,h,z],[b,0,z],[a,0,z]],"#1667d9",3);}
+ if(result&&!result.ok){for(const k of result.bad){if(k.k==="press")for(const x of[x0-beam.a/2,x1+beam.a/2])crackAt(C,x,y-.04,z);if(k.k==="pier"){const x=c.pl<c.pr?x0/2:(x1+W.L)/2;crackAt(C,x,y*.6,z);}if(k.k==="rib"){const x=c.pl<c.pr?x0/2:(x1+W.L)/2;crackAt(C,x,y*.35,z);}}}
+ if(!fell&&sag>.04){sagCracks(C,z);const mx=(x0+x1)/2;label(C,[mx,y-dipAt(mx,y)-.2,z],"Durchbiegung "+fmt(c.f,0)+" mm, zulässig "+fmt(c.span*2,0)+" mm (überhöht gezeigt)","#d11f16","#fff");}}
+function crackAt(C,x,y,z){line(C,[[x-.03,y,z],[x+.05,y-.14,z],[x-.04,y-.26,z],[x+.06,y-.4,z],[x,y-.55,z]],"#17110d",3);}
+let raf=0,last=0;
+let heap={};
+function sweep(dt){falling=falling.filter(f=>!(f.chip&&f.rest&&(f.age=(f.age||0)+dt)>1.2));}
+function anim(){if(raf)return;last=performance.now();const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;let busy=false;
+  for(const f of falling){if(f.wait>0){f.wait-=dt;busy=true;continue;}if(!f.rest){f.vy-=9.81*dt;f.y+=f.vy*dt;f.dz+=f.vz*dt;f.dx+=f.vx*dt;
+   const key=Math.round(((f.x0+f.x1)/2+f.dx)/.2)+"|"+Math.round(((f.z0+f.z1)/2+f.dz)/.2),ground=Math.min(.5,heap[key]||0);
+   if(f.vy<0&&f.y<=ground){f.y=ground;f.rest=true;heap[key]=ground+CO*.55;} // liegen bleiben, Schutthaufen wächst
+   busy=true;}}
+  sweep(dt);if(falling.some(f=>f.chip))busy=true;
+  if(falling.length>1400)falling.splice(0,falling.length-1400);
+  {const g=sagTarget(),d=g-sag;if(Math.abs(d)>.002){sag+=Math.sign(d)*Math.min(Math.abs(d),dt*(d>0?.65:3));busy=true;}else sag=g;}
+  if(Object.values(slide).some(t=>now-t<950)||Object.values(downJ).some(t=>now-t<3000))busy=true;
+  draw();raf=busy?requestAnimationFrame(tick):0;};raf=requestAnimationFrame(tick);}
+// ---------- Maus und Finger ----------
+let drag=null;
+ov.oncontextmenu=e=>e.preventDefault();
+const snapX=x=>Math.round(x/.125)*.125;
+ov.onpointerdown=e=>{ov.setPointerCapture(e.pointerId);const p=pick(e),onWall=p&&p.x>-.02&&p.x<W.L+.02&&p.y>-.05&&p.y<W.h+.05;
+ if(e.button===2||!onWall||fell){drag={rot:true,x:e.clientX,y:e.clientY};return;}
+ if(ready()&&!result&&p.x>op.x0&&p.x<op.x1&&p.y<op.hc*CO){drag={chisel:true};removeAt(p.x,p.y);return;}
+ drag={click:true,x:e.clientX,y:e.clientY,p};};
+ov.onpointermove=e=>{if(!drag)return;if(drag.rot){yaw-=(e.clientX-drag.x)*.006;pitch=clamp(pitch+(e.clientY-drag.y)*.005,-.02,1.1);drag.x=e.clientX;drag.y=e.clientY;draw();return;}
+ const p=pick(e);if(!p)return;if(drag.chisel){removeAt(p.x,p.y);return;}
+ if(drag.click){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=8)return;drag=!pockets&&!result?{plan:true,a:drag.p}:{rot:true,x:e.clientX,y:e.clientY};if(drag.rot)return;}
+ const n=Math.max(5,Math.round((Math.abs(p.x-drag.a.x)-.01)/.125)),w=Math.min(n*.125+.01,snapX(W.L)),left=Math.min(drag.a.x,p.x);
+ let x0=clamp(snapX(left),0,W.L-w),hc=clamp(Math.round(Math.max(p.y,drag.a.y)/CO),12,W.nc-3);setOp(x0,x0+w,hc);tell();};
+ov.onpointerup=ov.onpointercancel=e=>{if(drag&&drag.click&&e.type==="pointerup")knock(drag.p.x,drag.p.y);else if(drag&&drag.plan&&op){const a=advice();msg(a||"Öffnung geplant. Jetzt den Träger wählen.");$("msg").className=a?"bad":"";}drag=null;draw();};
+ov.onwheel=e=>{e.preventDefault();dist=clamp(dist*Math.exp(e.deltaY*.001),3,24);draw();};
+function resize(){const r=$("view").getBoundingClientRect(),d=devicePixelRatio||1;CW=r.width;CH=r.height;for(const c of[$("gl"),ov]){c.width=CW*d;c.height=CH*d;}dist=clamp(topH()*2.35*Math.max(1,.95*CH/CW),9,22);draw();}
+reset();resize();addEventListener("resize",resize);
+</script>
+</body>
+</html>
