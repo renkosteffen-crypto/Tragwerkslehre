@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balken-Labor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 "Nunito Sans",Arial,sans-serif;color:#111;background:#fff}
+header{padding:14px 20px 0}h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:#555}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:12px 20px 24px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+canvas{width:100%;display:block;touch-action:none}
+aside{border-left:1px solid #222;padding-left:16px}
+h2{font-size:15px;margin:14px 0 6px}h2:first-child{margin-top:0}
+button,select{font:inherit;border:1px solid #222;background:#fff;padding:5px 9px;cursor:pointer}
+button.on{background:#111;color:#fff}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+label{display:grid;grid-template-columns:96px 1fr 72px;gap:8px;align-items:center;margin:3px 0;font-size:13px}
+label span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#111}
+.load{border-top:1px solid #ccc;padding:6px 0}.load b{font-size:13px}.load button{float:right;padding:0 7px;font-size:12px}
+#legend{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}#bar{height:12px;flex:1;max-width:320px}
+#out{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid #222;margin-top:10px;padding-top:8px;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:#666;margin-top:10px}
+</style></head><body>
+<header><h1>Balken-Labor</h1><p>Blau ist Druck, Rot ist Zug. Lasten, Auflager und Öffnungen verschieben (im Bild ziehen) und beobachten, was der Träger tut.</p></header>
+<main><section>
+<canvas id="c"></canvas>
+<div id="legend"><span id="lmin"></span><div id="bar"></div><span id="lmax"></span></div>
+<p id="tnote" class="note" style="margin-top:4px">Trajektorien zeigen die Richtung der Hauptspannungen: dunkelrot für Zug, dunkelblau für Druck. Sie kreuzen sich rechtwinklig. Jede Linie läuft durch; je dicker sie ist, desto größer ist dort die Spannung. Dafür wird der Träger als Scheibe mit finiten Elementen berechnet und gedrungen (Höhe = ein Fünftel der Länge) und unverformt gezeigt; die Verformung steht darunter.</p>
+<div id="out"></div>
+<p class="note">Lehrmodell, kein Nachweis: Balkentheorie mit Rechteckquerschnitt, ohne Eigengewicht und Knicken. Die Farben sind aus Biege- und Schubspannung berechnet; mit Trajektorien oder Öffnungen kommen sie aus einem einfachen Scheibenmodell, das auch den Einfluss der Öffnungen auf die Verformung liefert.</p>
+</section>
+<aside>
+<h2>System</h2>
+<div class="row" id="presets"><button data-p="0">Einfeldträger</button><button data-p="1">ein Kragarm</button><button data-p="2">zwei Kragarme</button><button data-p="3">Kragträger</button></div>
+<div id="sys"></div>
+<h2>Lasten</h2>
+<div class="row"><button id="addP">+ Punktlast</button><button id="addQ">+ Streckenlast</button></div>
+<div id="loads"></div>
+<h2>Öffnungen</h2>
+<div class="row"><button id="addR">+ rechteckig</button><button id="addC">+ rund</button></div>
+<div id="holes"></div>
+<h2>Querschnitt und Material</h2>
+<div id="sec"></div>
+<h2>Darstellung</h2>
+<div class="row" id="modes"><button data-m="s">Zug / Druck</button><button data-m="v">Gesamtbeanspruchung</button><button id="traj">Trajektorien</button></div>
+<div id="view"></div>
+</aside></main>
+<script>
+const N=160, MAT={Holz:{E:11000,ref:10},Stahl:{E:210000,ref:160}};
+let S={L:8,a:0,b:8,ta:"g",tb:"g",mat:"Holz",w:140,h:400,amp:15,mode:"s",auto:false,traj:false,
+ loads:[{t:"q",x1:0,x2:8,v:2},{t:"p",x1:4,v:5}],holes:[],more:[]};
+const $=id=>document.getElementById(id), fmt=(v,d=1)=>(Math.abs(v)<0.5*10**-d?0:v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const snap=x=>Math.round(Math.max(0,Math.min(S.L,x))/S.L*N)*S.L/N, idx=x=>Math.round(x/S.L*N);
+
+function sups(){
+ const out=[];
+ [{n:"A",x:S.a,t:S.ta,set:v=>S.a=v},{n:"B",x:S.b,t:S.tb,set:v=>S.b=v},...S.more.map((o,i)=>({n:"CDEFGH"[i],x:o.x,t:o.t,set:v=>o.x=v}))]
+  .forEach(o=>{if(o.t==="-")return;const k=out.findIndex(p=>idx(p.x)===idx(o.x));if(k<0)out.push(o);else if(o.t==="e"&&out[k].t!=="e")out[k]=o;});
+ return out;
+}
+const indeterminate=()=>sups().reduce((n,o)=>n+(o.t==="e"?2:1),0)>2;
+function solve(){
+ const le=S.L/N, I=S.w/1000*(S.h/1000)**3/12, EI=MAT[S.mat].E*1000*I, n=2*(N+1);
+ const q=new Array(N).fill(0), F=new Array(n).fill(0);
+ for(const l of S.loads){
+  if(l.t==="p") F[2*idx(l.x1)]+=l.v;
+  else for(let e=idx(Math.min(l.x1,l.x2));e<idx(Math.max(l.x1,l.x2));e++) q[e]+=l.v;
+ }
+ const k=EI/le**3, ke=[[12,6*le,-12,6*le],[6*le,4*le*le,-6*le,2*le*le],[-12,-6*le,12,-6*le],[6*le,2*le*le,-6*le,4*le*le]].map(r=>r.map(v=>v*k));
+ const K=Array.from({length:n},()=>new Float64Array(7)); // band: K[i][j-i+3]
+ const pe=e=>[q[e]*le/2,q[e]*le*le/12,q[e]*le/2,-q[e]*le*le/12];
+ for(let e=0;e<N;e++){const p=pe(e);for(let i=0;i<4;i++){F[2*e+i]+=p[i];for(let j=0;j<4;j++)K[2*e+i][j-i+3]+=ke[i][j];}}
+ const fixed=[];
+ for(const {x,t} of sups()){ const i=2*idx(x); fixed.push(i); if(t==="e")fixed.push(i+1); }
+ const clamp=sups().some(o=>o.t==="e"), two=sups().length>1;
+ if(!clamp&&!two) return null;
+ const R=F.slice();
+ for(const d of fixed){for(let o=-3;o<=3;o++){const j=d+o;if(j<0||j>=n)continue;K[d][o+3]=0;K[j][3-o]=0;}K[d][3]=1;R[d]=0;}
+ for(let i=0;i<n;i++)for(let r=i+1;r<Math.min(n,i+4);r++){const f=K[r][i-r+3]/K[i][3];if(!f)continue;for(let j=i;j<Math.min(n,i+4);j++)K[r][j-r+3]-=f*K[i][j-i+3];R[r]-=f*R[i];}
+ const u=new Float64Array(n);
+ for(let i=n-1;i>=0;i--){let s=R[i];for(let j=i+1;j<Math.min(n,i+4);j++)s-=K[i][j-i+3]*u[j];u[i]=s/K[i][3];}
+ const el=[], nodal=new Array(n).fill(0);
+ for(let e=0;e<N;e++){const p=pe(e),f=[0,1,2,3].map(i=>ke[i].reduce((s,v,j)=>s+v*u[2*e+j],0)-p[i]);
+  const Ml=f[1],Ql=-f[0]; el.push({Ml,Ql,Mr:-f[3],Qr:f[2],M:Ml+Ql*le/2-q[e]*le*le/8,Q:Ql-q[e]*le/2,q:q[e]});
+  for(let i=0;i<4;i++)nodal[2*e+i]+=f[i];}
+ // Lagerkräfte: positiv nach oben
+ const react=x=>{const i=2*idx(x);let P=0;for(const l of S.loads)if(l.t==="p"&&idx(l.x1)===idx(x))P+=l.v;return {V:P-nodal[i],M:nodal[i+1]};};
+ return {u,el,react,le};
+}
+
+// Öffnung: Maße in Metern der gezeichneten Scheibe; rund = Kreis, Rand mindestens 8 % der Höhe
+function box(h,hd){const H=Math.min(.7,h.h),hm=H*hd,cy=Math.max(.08+H/2,Math.min(.92-H/2,h.y))*hd;return{w:h.t==="c"?hm:h.w,h:hm,cy};}
+const stops={v:[[0,[46,139,87]],[.4,[154,205,50]],[.6,[255,214,0]],[.8,[255,140,0]],[1,[204,0,0]]],
+ s:[[0,[20,60,190]],[.25,[70,135,230]],[.5,[248,248,248]],[.75,[235,100,75]],[1,[190,0,0]]]};
+function col(t){const s=stops[S.mode];t=Math.max(0,Math.min(1,t));let i=1;while(s[i][0]<t)i++;const[a,ca]=s[i-1],[b,cb]=s[i],f=(t-a)/(b-a);return"rgb("+ca.map((v,k)=>Math.round(v+(cb[k]-v)*f))+")";}
+
+const cv=$("c"),g=cv.getContext("2d");let geo={};
+function draw(){
+ const W=cv.clientWidth,H=830,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";g.setTransform(dpr,0,0,dpr,0,0);
+ const m=40,sx=(W-2*m)/S.L,X=x=>m+x*sx,y0=200,full=S.traj||S.holes.length>0,hp=full?Math.min(150,S.L/5*sx):Math.max(22,Math.min(110,S.h*0.2));geo={m,sx,y0,hp};
+ const r=solve();g.font="12px Arial";g.textAlign="center";
+ if(!r){g.fillStyle="#c00";g.font="16px Arial";g.fillText("Das System ist beweglich: zwei Lager an verschiedenen Stellen oder eine Einspannung wählen.",W/2,60,W-20);$("out").textContent="";return;}
+ const {u,el,le}=r;let react=r.react;const A=S.w*S.h,Wm=S.w*S.h*S.h/6;
+ // Öffnungen: Zusatzverformung aus zwei Scheibenrechnungen mit der eingestellten Höhe (mit minus ohne Loch)
+ const u0=Float64Array.from(u);
+ if(S.holes.length){const a=fem(S.h/1000,24),b=fem(S.h/1000,24,[]),k=1e7/(MAT[S.mat].E*1000);for(let i=0;i<=N;i++)u[2*i]+=(a.v[i]-b.v[i])*k;
+  if(indeterminate()){const d=a.re.map((o,m)=>({x:o.x,V:o.V-b.re[m].V,C:o.C-b.re[m].C}));
+   el.forEach((e,n)=>{let dQ=0,l=0,m=0,q=0;for(const o of d)if(idx(o.x)<=n){dQ+=o.V;l+=o.V*(n*le-o.x)-o.C;m+=o.V*((n+.5)*le-o.x)-o.C;q+=o.V*((n+1)*le-o.x)-o.C;}
+    e.Ml+=l;e.M+=m;e.Mr+=q;e.Ql+=dQ;e.Qr+=dQ;e.Q+=dQ;});
+   const base=r.react;react=x=>{const R=base(x),o=d.find(o=>idx(o.x)===idx(x));return o?{V:R.V+o.V,M:R.M-o.C}:R;};}}
+ let amp=S.amp;const wy=i=>y0+u[2*i]*amp*sx;
+ let smax=0,Mmax=0,Mmin=0,Qmax=1e-9,wmax=0,xw=0;
+ for(const e of el){for(const M of[e.Ml,e.M,e.Mr]){Mmax=Math.max(Mmax,M);Mmin=Math.min(Mmin,M);}Qmax=Math.max(Qmax,Math.abs(e.Ql),Math.abs(e.Qr));}
+ for(const e of el){const s=Math.abs(e.M)*1e6/Wm,t=1.5*Math.abs(e.Q)*1000/A;smax=Math.max(smax,s,S.mode==="v"?Math.sqrt(3)*t:0);}
+ for(let i=0;i<=N;i++)if(Math.abs(u[2*i])>Math.abs(wmax)){wmax=u[2*i];xw=i*le;}
+ amp=Math.min(S.amp,80/(Math.abs(wmax)*sx+1e-12));
+ if(full)amp=0; // unverformt: nur so bleiben die rechten Winkel erhalten
+ const ref=S.auto?Math.max(smax,1e-9):MAT[S.mat].ref, rows=24;
+ const scheibe=full?fem(hp/sx):null;
+ if(scheibe){const k=(hp/sx/(S.h/1000))**2/1000/ref, ph=scheibe.dy*sx;
+  for(const q of scheibe.el){const sig=q.sx*k;g.fillStyle=col(S.mode==="v"?Math.abs(sig):0.5+sig/2);g.fillRect(X(q.i*le),y0-hp/2+q.j*ph,le*sx+.6,ph+.6);}}
+ else for(let e=0;e<N;e++)for(let j=0;j<rows;j++){
+  const eta=(j+.5)/rows*2-1, sig=el[e].M*1e6/Wm*eta, tau=1.5*el[e].Q*1000/A*(1-eta*eta);
+  g.fillStyle=col(S.mode==="v"?Math.sqrt(sig*sig+3*tau*tau)/ref:0.5+sig/ref/2);
+  const top=-hp/2+j*hp/rows,x1=X(e*le),x2=X((e+1)*le);
+  g.beginPath();g.moveTo(x1,wy(e)+top);g.lineTo(x2+.6,wy(e+1)+top);g.lineTo(x2+.6,wy(e+1)+top+hp/rows+.6);g.lineTo(x1,wy(e)+top+hp/rows+.6);g.fill();
+ }
+ g.strokeStyle="#111";g.lineWidth=1;
+ for(const s of[-hp/2,hp/2]){g.beginPath();for(let i=0;i<=N;i++)g[i?"lineTo":"moveTo"](X(i*le),wy(i)+s);g.stroke();}
+ g.setLineDash([4,4]);g.strokeStyle="#777";g.beginPath();g.moveTo(X(0),y0);g.lineTo(X(S.L),y0);g.stroke();g.setLineDash([]);g.strokeStyle="#111";
+ if(S.traj&&scheibe)trajectories(scheibe,m,sx,y0-hp/2);
+ geo.holes=S.holes.map(h=>{const b=box(h,hp/sx);return{h,x:X(h.x),y:y0-hp/2+b.cy*sx,w:b.w*sx,hh:b.h*sx};});
+ for(const o of geo.holes){g.beginPath();if(o.h.t==="r")g.rect(o.x-o.w/2,o.y-o.hh/2,o.w,o.hh);else g.arc(o.x,o.y,o.hh/2,0,7);
+  g.fillStyle="#fff";g.fill();g.lineWidth=1.5;g.strokeStyle="#111";g.stroke();g.lineWidth=1;
+  g.fillStyle="#111";g.fillRect(o.x+o.w/2-4,o.y+o.hh/2-4,8,8);}
+ // Lasten
+ const arrow=(x,y1,y2)=>{g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.moveTo(x-4,y2-7);g.lineTo(x,y2);g.lineTo(x+4,y2-7);g.stroke();};
+ let ql=0;g.fillStyle="#111";let up=0;for(let i=0;i<=N;i++)up=Math.max(up,-u[2*i]*amp*sx);
+ const qEnd=y0-hp/2-12-up;
+ for(const l of S.loads){
+  if(l.t==="q"){const a=Math.min(l.x1,l.x2),b=Math.max(l.x1,l.x2),end=qEnd-ql*34,top=end-26;ql++;
+   if(b>a&&l.v>0){g.beginPath();g.moveTo(X(a),top);g.lineTo(X(b),top);g.stroke();const c=Math.max(1,Math.round((X(b)-X(a))/28));
+    for(let i=0;i<=c;i++){const x=a+(b-a)*i/c;arrow(X(x),top,end);}
+    g.fillText(fmt(l.v)+" kN/m",X(a+(b-a)*.2),top-5);}}
+  else if(l.v>0){const y=wy(idx(l.x1))-hp/2-1,top=y-(S.loads.some(o=>o.t==="q"&&o.v>0)?64:30)-l.v*1.6;g.lineWidth=2;arrow(X(l.x1),top,y);g.lineWidth=1;g.fillText(fmt(l.v)+" kN",X(l.x1),top-5);}
+ }
+ // Lager
+ const out=[];
+ const Vmax=Math.max(.05,...sups().map(o=>Math.abs(react(o.x).V)));
+ for(const{n:name,x,t}of sups()){
+  const px=X(x),yb=y0+hp/2;g.fillStyle="#fff";g.lineWidth=1.5;
+  if(t==="g"){g.beginPath();g.moveTo(px,yb);g.lineTo(px-11,yb+18);g.lineTo(px+11,yb+18);g.closePath();g.fill();g.stroke();}
+  else{g.beginPath();g.moveTo(px,y0-hp/2-10);g.lineTo(px,yb+10);g.stroke();for(let y=y0-hp/2-10;y<yb+10;y+=7){g.beginPath();g.moveTo(px,y);g.lineTo(px+(x>S.L/2?8:-8),y+7);g.stroke();}}
+  g.fillStyle="#111";const R=react(x);
+  // Pfeillänge und -dicke im Verhältnis zur größten Lagerkraft
+  if(Math.abs(R.V)>=.05){const k=Math.abs(R.V)/Vmax,len=14+44*k,w=1.5+6*k,hw=4+w,hl=6+w,d=R.V>0?1:-1,tip=R.V>0?yb+21:yb+21+len,tail=tip+d*len;
+   g.beginPath();g.moveTo(px,tip);g.lineTo(px-hw,tip+d*hl);g.lineTo(px-w/2,tip+d*hl);g.lineTo(px-w/2,tail);g.lineTo(px+w/2,tail);g.lineTo(px+w/2,tip+d*hl);g.lineTo(px+hw,tip+d*hl);g.closePath();g.fill();}
+  g.lineWidth=1;g.font="bold 14px Arial";const tx=Math.max(t==="e"?108:62,Math.min(W-(t==="e"?108:62),px));
+  g.fillText(name+" = "+fmt(Math.abs(R.V))+" kN"+(t==="e"?",  M = "+fmt(Math.abs(R.M))+" kNm":""),tx,yb+98);
+  g.font="12px Arial";out.push("Lager "+name+": "+fmt(Math.abs(R.V))+" kN "+(R.V<-0.05?"nach unten (Lager hält fest)":"nach oben")+(t==="e"?", Einspannmoment "+fmt(Math.abs(R.M))+" kNm":""));
+ }
+ // Schnittgrößen
+ const diag=(base,title,pts,scale,color)=>{g.textAlign="left";g.fillStyle="#111";g.font="bold 13px Arial";g.fillText(title,m,base-70);g.font="12px Arial";
+  g.beginPath();g.moveTo(X(0),base);for(const[x,v]of pts)g.lineTo(X(x),base+v*scale);g.lineTo(X(S.L),base);g.closePath();g.fillStyle=color;g.fill();g.strokeStyle="#111";g.stroke();
+  g.beginPath();g.moveTo(X(0),base);g.lineTo(X(S.L),base);g.stroke();g.textAlign="center";g.fillStyle="#111";};
+ const mp=[],qp=[];el.forEach((e,i)=>{mp.push([i*le,e.Ml],[(i+.5)*le,e.M],[(i+1)*le,e.Mr]);qp.push([i*le,e.Ql],[(i+1)*le,e.Qr]);});
+ const ms=48/Math.max(Mmax,-Mmin,1e-9);
+ const wp=[];for(let i=0;i<=N;i++)wp.push([i*le,u[2*i]*1000]);
+ diag(475,"Verformungslinie (größter Wert "+fmt(Math.abs(wmax)*1000)+" mm)",wp,48/Math.max(Math.abs(wmax)*1000,1e-9),"#e8edf5");
+ if(S.holes.length){const k=48/Math.max(Math.abs(wmax)*1000,1e-9);g.setLineDash([5,4]);g.strokeStyle="#777";g.beginPath();for(let i=0;i<=N;i++)g[i?"lineTo":"moveTo"](X(i*le),475+u0[2*i]*1000*k);g.stroke();g.setLineDash([]);g.strokeStyle="#111";
+  g.textAlign="right";g.fillStyle="#666";g.fillText("gestrichelt: ohne Öffnung ("+fmt(Math.max(...Array.from({length:N+1},(_,i)=>Math.abs(u0[2*i])))*1000)+" mm)",W-m,405);g.textAlign="center";g.fillStyle="#111";}
+ for(const{x}of sups()){g.beginPath();g.arc(X(x),475,3.5,0,7);g.fill();}
+ diag(610,"Momente M (auf der Zugseite gezeichnet)",mp,ms,"#ddd");
+ const label=(v,base,s,unit)=>{if(Math.abs(v)<.05)return;const p=mp.find(p=>Math.abs(p[1]-v)<1e-9);if(p)g.fillText(fmt(v)+" "+unit,Math.max(m+28,Math.min(W-m-28,X(p[0]))),base+v*s+(v>0?14:-5));};
+ label(Mmax,610,ms,"kNm");label(Mmin,610,ms,"kNm");
+ diag(760,"Querkraft Q (größter Wert "+fmt(Qmax<1e-6?0:Qmax)+" kN)",qp,-48/Qmax,"#eee");
+ $("out").innerHTML=["größte Verformung <b>"+fmt(Math.abs(wmax)*1000)+" mm</b> "+(wmax<0?"nach oben":"nach unten")+" bei x = "+fmt(xw,2)+" m",
+  "größte Biegespannung <b>"+fmt(Math.max(Mmax,-Mmin)*1e6/Wm)+" N/mm²</b>",...out,...(S.holes.length?["Verformung mit Öffnung; "+(indeterminate()?"M, Q und Lagerkräfte mit Öffnung gerechnet":"M, Q und Lagerkräfte ändern sich durch die Öffnung nicht")+"; Biegespannung ohne Öffnung"]:[]),full?"Träger oben unverformt dargestellt":"Darstellung "+fmt(amp,amp<10?1:0)+"-fach überhöht"].map(t=>"<span>"+t+"</span>").join("");
+ $("lmin").textContent=S.mode==="v"?"0":"Druck "+fmt(ref,0);$("lmax").textContent=(S.mode==="v"?"":"Zug ")+fmt(ref,0)+" N/mm²"+(S.auto?"":" und mehr");
+ $("bar").style.background="linear-gradient(90deg,"+stops[S.mode].map(([t,c])=>"rgb("+c+") "+t*100+"%")+")";
+}
+
+// Trajektorien: ebene Scheibe (FEM, Viereckelemente mit Zusatzansätzen), Koordinaten x nach rechts, y nach unten
+const femCache=new Map();
+function fem(hd,rows,holes=S.holes){
+ const nx=N, dx=S.L/nx, ny=rows||Math.max(8,Math.round(hd/dx)), dy=hd/ny, key=JSON.stringify([S.L,sups().map(o=>[idx(o.x),o.t]),S.w,S.loads,holes,ny,dy]);
+ if(femCache.has(key))return femCache.get(key);
+ const nu=.2,E=1e7,c=E/(1-nu*nu),D=[[c,c*nu,0],[c*nu,c,0],[0,0,c*(1-nu)/2]],th=S.w/1000;
+ const xs=[-1,1,1,-1],es=[-1,-1,1,1];
+ const Bm=(x,y)=>{const B=[new Array(12).fill(0),new Array(12).fill(0),new Array(12).fill(0)];
+  for(let i=0;i<4;i++){const gx=xs[i]*(1+es[i]*y)/2/dx,gy=es[i]*(1+xs[i]*x)/2/dy;B[0][2*i]=gx;B[1][2*i+1]=gy;B[2][2*i]=gy;B[2][2*i+1]=gx;}
+  const ax=-4*x/dx,ay=-4*y/dy;B[0][8]=ax;B[2][9]=ax;B[2][10]=ay;B[1][11]=ay;return B;};
+ const K=Array.from({length:12},()=>new Array(12).fill(0)),g3=1/Math.sqrt(3);
+ for(const x of[-g3,g3])for(const y of[-g3,g3]){const B=Bm(x,y),DB=D.map(r=>B[0].map((_,j)=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+  for(let i=0;i<12;i++)for(let j=0;j<12;j++)K[i][j]+=(B[0][i]*DB[0][j]+B[1][i]*DB[1][j]+B[2][i]*DB[2][j])*dx*dy/4*th;}
+ for(let p=11;p>=8;p--)for(let i=0;i<p;i++){const f=K[i][p]/K[p][p];for(let j=0;j<p;j++)K[i][j]-=f*K[p][j];}
+ const nid=(i,j)=>i*(ny+1)+j, n=2*(nx+1)*(ny+1), bw=2*(ny+3), W=bw+1, A=new Float64Array(n*W), F=new Float64Array(n);
+ const gone=new Uint8Array(nx*ny);
+ for(const h of holes){const b=box(h,hd);for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const u=((i+.5)*dx-h.x)/(b.w/2),v=((j+.5)*dy-b.cy)/(b.h/2);if(h.t==="r"?Math.abs(u)<=1&&Math.abs(v)<=1:u*u+v*v<=1)gone[i*ny+j]=1;}}
+ const dofs=(i,j)=>[nid(i,j),nid(i+1,j),nid(i+1,j+1),nid(i,j+1)].flatMap(q=>[2*q,2*q+1]);
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if(gone[i*ny+j])continue;const d=dofs(i,j);for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(d[a]>=d[b])A[d[a]*W+d[a]-d[b]]+=K[a][b];}
+ const add=(i,v)=>F[2*nid(Math.max(0,Math.min(nx,i)),0)+1]+=v;
+ for(const l of S.loads){
+  if(l.t==="p"){const r=Math.max(2,Math.round(ny*.2));for(let d=-r+1;d<r;d++)add(idx(l.x1)+d,l.v*(r-Math.abs(d))/(r*r));}
+  else for(let e=idx(Math.min(l.x1,l.x2));e<idx(Math.max(l.x1,l.x2));e++){add(e,l.v*dx/2);add(e+1,l.v*dx/2);}
+ }
+ const fix=new Set(), clamp=sups().some(o=>o.t==="e"); let xfix=clamp;
+ for(const{x,t}of sups()){ const i=idx(x);
+  if(t==="e")for(let j=0;j<=ny;j++){fix.add(2*nid(i,j));fix.add(2*nid(i,j)+1);}
+  else{fix.add(2*nid(i,ny)+1); // nur ein Knoten, sonst wirkt das Lager teilweise eingespannt
+    if(!xfix){fix.add(2*nid(i,ny));xfix=true;}}}
+ for(let d=0;d<n;d++)if(!A[d*W])fix.add(d); // Knoten ohne Material
+ const F0=F.slice();
+ for(const d of fix){for(let k=1;k<W;k++){if(d-k>=0)A[d*W+k]=0;if(d+k<n)A[(d+k)*W+k]=0;}A[d*W]=1;F[d]=0;}
+ for(let j=0;j<n;j++){let s=A[j*W];for(let k=Math.max(0,j-bw);k<j;k++)s-=A[j*W+j-k]**2;const Ljj=Math.sqrt(s);A[j*W]=Ljj;
+  for(let i=j+1;i<Math.min(n,j+W);i++){let t=A[i*W+i-j];for(let k=Math.max(0,i-bw);k<j;k++)t-=A[i*W+i-k]*A[j*W+j-k];A[i*W+i-j]=t/Ljj;}}
+ for(let i=0;i<n;i++){let s=F[i];for(let k=Math.max(0,i-bw);k<i;k++)s-=A[i*W+i-k]*F[k];F[i]=s/A[i*W];}
+ for(let i=n-1;i>=0;i--){let s=F[i];for(let k=i+1;k<Math.min(n,i+W);k++)s-=A[k*W+k-i]*F[k];F[i]=s/A[i*W];}
+ const B0=Bm(0,0),nodes=(nx+1)*(ny+1),sx=new Float64Array(nodes),sy=new Float64Array(nodes),t=new Float64Array(nodes),cnt=new Float64Array(nodes),el=[];
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if(gone[i*ny+j])continue;const d=dofs(i,j),eps=B0.map(r=>d.reduce((s,q,a)=>s+r[a]*F[q],0)),sg=D.map(r=>r[0]*eps[0]+r[1]*eps[1]+r[2]*eps[2]);
+  el.push({i,j,sx:sg[0]});for(const q of[nid(i,j),nid(i+1,j),nid(i+1,j+1),nid(i,j+1)]){sx[q]+=sg[0];sy[q]+=sg[1];t[q]+=sg[2];cnt[q]++;}}
+ for(let q=0;q<nodes;q++)if(cnt[q]){sx[q]/=cnt[q];sy[q]/=cnt[q];t[q]/=cnt[q];}
+ // Lagerkräfte der Scheibe: V nach oben positiv, C = Kräftepaar der Einspannung um die Trägerachse
+ const Fi=new Float64Array(n);
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if(gone[i*ny+j])continue;const d=dofs(i,j),ue=d.map(q=>F[q]);for(let a=0;a<8;a++){let s=0;for(let b=0;b<8;b++)s+=K[a][b]*ue[b];Fi[d[a]]+=s;}}
+ const re=sups().map(({x,t})=>{const i=idx(x);let V=0,C=0;for(let j=t==="e"?0:ny;j<=ny;j++){const q=nid(i,j);V-=Fi[2*q+1]-F0[2*q+1];if(t==="e")C+=(Fi[2*q]-F0[2*q])*(j*dy-hd/2);}return{x:i*dx,V,C};});
+ const v=new Float64Array(nx+1);for(let i=0;i<=nx;i++)v[i]=(F[2*nid(i,0)+1]+F[2*nid(i,ny)+1])/2;
+ const out={nx,ny,dx,dy,sx,sy,t,el,nid,gone,v,re};if(femCache.size>5)femCache.clear();femCache.set(key,out);return out;
+}
+// gleichmäßig verteilte Linien über die ganze Scheibe
+function trajectories(f,m,sc,top){
+ const Wp=S.L*sc,Hp=f.ny*f.dy*sc,sep=17,step=2.5;
+ let ref=0;for(let q=0;q<f.sx.length;q++)ref=Math.max(ref,Math.abs(f.sx[q]),Math.abs(f.t[q]));if(ref<1e-9)return;
+ const dir=(x,y,k,prev)=>{const gx=x/sc/f.dx,gy=y/sc/f.dy,i=Math.max(0,Math.min(f.nx-1,Math.floor(gx))),j=Math.max(0,Math.min(f.ny-1,Math.floor(gy))),u=Math.max(0,Math.min(1,gx-i)),v=Math.max(0,Math.min(1,gy-j));
+  if(f.gone[i*f.ny+j])return null;
+  const q=[f.nid(i,j),f.nid(i+1,j),f.nid(i+1,j+1),f.nid(i,j+1)],w=[(1-u)*(1-v),u*(1-v),u*v,(1-u)*v],at=a=>w[0]*a[q[0]]+w[1]*a[q[1]]+w[2]*a[q[2]]+w[3]*a[q[3]];
+  const d=at(f.sx)-at(f.sy),t=at(f.t);if(Math.hypot(d/2,t)<ref*1e-7)return null;
+  const a=.5*Math.atan2(2*t,d)+k*Math.PI/2;let r=[Math.cos(a),Math.sin(a)];if(r[0]*prev[0]+r[1]*prev[1]<0)r=[-r[0],-r[1]];return r;};
+ const mag=(x,y,k)=>{const q=f.nid(Math.max(0,Math.min(f.nx,Math.round(x/sc/f.dx))),Math.max(0,Math.min(f.ny,Math.round(y/sc/f.dy))));
+  return Math.abs((f.sx[q]+f.sy[q])/2+(k?-1:1)*Math.hypot((f.sx[q]-f.sy[q])/2,f.t[q]));};
+ const all=Array.from(f.sx,(v,q)=>Math.abs((v+f.sy[q])/2)+Math.hypot((v-f.sy[q])/2,f.t[q])).sort((a,b)=>a-b),big=all[Math.floor(all.length*.97)]||1;
+ g.lineCap="round";
+ for(const[k,color]of[[0,"#6b0000"],[1,"#001c5e"]]){
+  const hash=new Map(), key=(a,b)=>a*1000+b;
+  const far=(x,y,d)=>{const a=Math.floor(x/sep),b=Math.floor(y/sep);for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++)for(const p of hash.get(key(i,j))||[])if((p[0]-x)**2+(p[1]-y)**2<d*d)return false;return true;};
+  const seeds=[];for(let x=Wp/2;x>0;x-=sep){seeds.push([x,Hp/2]);seeds.push([Wp-x,Hp/2]);}
+  for(let x=2;x<Wp;x+=5)for(let y=2;y<Hp;y+=5)seeds.push([x,y]);
+  g.strokeStyle=color;
+  for(const[x0,y0]of seeds){if(!far(x0,y0,sep))continue;const first=dir(x0,y0,k,[1,0]);if(!first)continue;
+   const half=way=>{const pts=[];let x=x0,y=y0,prev=[first[0]*way,first[1]*way];
+    for(let n=0;n<900;n++){const tip=v=>{if(S.holes.length)pts.push([x+v[0]*6,y+v[1]*6]);};const d1=dir(x,y,k,prev);if(!d1){tip(prev);break;}const d=dir(x+d1[0]*step/2,y+d1[1]*step/2,k,d1);if(!d){tip(d1);break;}
+     let nx=x+d[0]*step,ny=y+d[1]*step;
+     if(nx<0||nx>Wp||ny<0||ny>Hp){pts.push([Math.max(0,Math.min(Wp,nx)),Math.max(0,Math.min(Hp,ny))]);break;}
+     x=nx;y=ny;prev=d;pts.push([x,y]);if(n>20&&Math.hypot(x-x0,y-y0)<step)break;}
+    return pts;};
+   const line=[...half(-1).reverse(),[x0,y0],...half(1)];if(line.length<5||line.filter(p=>!far(p[0],p[1],4)).length>line.length*.4)continue;
+   for(let i=0;i+1<line.length;i+=3){const e=Math.min(i+3,line.length-1),c=line[Math.min(i+1,e)];
+    g.lineWidth=.7+1.5*Math.min(1,Math.sqrt(mag(c[0],c[1],k)/big));g.beginPath();g.moveTo(m+line[i][0],top+line[i][1]);for(let j=i+1;j<=e;j++)g.lineTo(m+line[j][0],top+line[j][1]);g.stroke();}
+   for(const p of line){const h=key(Math.floor(p[0]/sep),Math.floor(p[1]/sep));(hash.get(h)||hash.set(h,[]).get(h)).push(p);}
+  }
+ }
+ g.lineWidth=1;g.lineCap="butt";g.strokeStyle="#111";
+}
+function slider(parent,name,min,max,step,val,unit,d,fn){
+ const l=document.createElement("label");l.innerHTML="<span>"+name+"</span><input type=range min="+min+" max="+max+" step="+step+"><span></span>";
+ const i=l.children[1],o=l.children[2];i.value=val;const show=v=>o.textContent=fmt(v,d)+" "+unit;show(val);
+ i.oninput=()=>{const v=+i.value;fn(v);show(v);draw();};parent.appendChild(l);
+}
+function select(parent,name,opts,val,fn){
+ const l=document.createElement("label");l.innerHTML="<span>"+name+"</span><select>"+opts.map(([v,t])=>"<option value='"+v+"'>"+t+"</option>").join("")+"</select>";
+ l.children[1].value=val;l.children[1].onchange=e=>{fn(e.target.value);ui();};parent.appendChild(l);
+}
+function ui(){
+ const st=S.L/N,T=[["g","gelenkig"],["e","eingespannt"],["-","kein Lager"]];
+ const s=$("sys");s.innerHTML="";
+ slider(s,"Länge",4,12,0.5,S.L,"m",1,v=>{const f=v/S.L;S.L=v;S.holes.forEach(h=>{h.x*=f;h.w*=f;});S.more.forEach(o=>o.x=snap(o.x*f));S.a=snap(S.a*f);S.b=snap(S.b*f);S.loads.forEach(l=>{l.x1=snap(l.x1*f);if(l.t==="q")l.x2=snap(l.x2*f);});ui();});
+ select(s,"Lager A",T,S.ta,v=>S.ta=v);slider(s,"Ort A",0,S.L,st,S.a,"m",2,v=>S.a=snap(v));
+ select(s,"Lager B",T,S.tb,v=>S.tb=v);slider(s,"Ort B",0,S.L,st,S.b,"m",2,v=>S.b=snap(v));
+ S.more.forEach((o,i)=>{const n="CDEFGH"[i],d=document.createElement("div");d.className="load";d.innerHTML="<button>entfernen</button><b>Lager "+n+"</b>";
+  d.firstChild.onclick=()=>{S.more.splice(i,1);ui();};
+  select(d,"Art",[["g","gelenkig"],["e","eingespannt"]],o.t,v=>o.t=v);slider(d,"Ort "+n,0,S.L,st,o.x,"m",2,v=>o.x=snap(v));s.appendChild(d);});
+ if(S.more.length<6){const row=document.createElement("div");row.className="row";row.innerHTML="<button>+ Auflager</button>";
+  row.firstChild.onclick=()=>{const xs=[0,...sups().map(o=>o.x),S.L].sort((a,b)=>a-b);let best=S.L/2,gap=0;for(let i=1;i<xs.length;i++)if(xs[i]-xs[i-1]>gap){gap=xs[i]-xs[i-1];best=(xs[i]+xs[i-1])/2;}
+   S.more.push({t:"g",x:snap(best)});ui();};s.appendChild(row);}
+ const L=$("loads");L.innerHTML="";
+ S.loads.forEach((l,i)=>{const d=document.createElement("div");d.className="load";d.innerHTML="<button>entfernen</button><b>"+(l.t==="p"?"Punktlast":"Streckenlast")+"</b>";
+  d.firstChild.onclick=()=>{S.loads.splice(i,1);ui();};
+  if(l.t==="p"){slider(d,"Größe",0,30,0.5,l.v,"kN",1,v=>l.v=v);slider(d,"Ort",0,S.L,st,l.x1,"m",2,v=>l.x1=snap(v));}
+  else{slider(d,"Größe",0,15,0.5,l.v,"kN/m",1,v=>l.v=v);slider(d,"von",0,S.L,st,l.x1,"m",2,v=>l.x1=snap(v));slider(d,"bis",0,S.L,st,l.x2,"m",2,v=>l.x2=snap(v));}
+  L.appendChild(d);});
+ const O=$("holes");O.innerHTML="";
+ S.holes.forEach((h,i)=>{const d=document.createElement("div");d.className="load";d.innerHTML="<button>entfernen</button><b>"+(h.t==="r"?"Rechteck":"Kreis")+"</b>";
+  d.firstChild.onclick=()=>{S.holes.splice(i,1);ui();};
+  slider(d,"Ort",0,S.L,st,h.x,"m",2,v=>h.x=snap(v));
+  slider(d,"Höhenlage",15,85,1,Math.round(h.y*100),"% von oben",0,v=>h.y=v/100);
+  if(h.t==="r")slider(d,"Breite",.2,3,.05,h.w,"m",2,v=>h.w=v);
+  slider(d,h.t==="r"?"Höhe":"Durchmesser",15,70,1,Math.round(h.h*100),"% von h",0,v=>h.h=v/100);
+  O.appendChild(d);});
+ const c=$("sec");c.innerHTML="";
+ select(c,"Material",[["Holz","Holz"],["Stahl","Stahl (als Rechteck)"]],S.mat,v=>S.mat=v);
+ slider(c,"Höhe h",80,600,10,S.h,"mm",0,v=>S.h=v);slider(c,"Breite b",40,300,10,S.w,"mm",0,v=>S.w=v);
+ const vw=$("view");vw.innerHTML="";
+ slider(vw,"Überhöhung",1,100,1,S.amp,"×",0,v=>S.amp=v);
+ select(vw,"Farbskala",[["f","fest"],["a","an Größtwert angepasst"]],S.auto?"a":"f",v=>S.auto=v==="a");
+ document.querySelectorAll("#modes button[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
+ $("traj").classList.toggle("on",S.traj);$("tnote").style.display=S.traj?"block":"none";
+ draw();
+}
+$("traj").onclick=()=>{S.traj=!S.traj;ui();};
+document.querySelectorAll("#modes button[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ui();});
+document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{
+ const L=S.L,p=+b.dataset.p;S.more=[];S.ta=p===3?"e":"g";S.tb=p===3?"-":"g";
+ S.a=snap([0,0,.2*L,0][p]);S.b=snap([L,.72*L,.8*L,L][p]);ui();});
+$("addP").onclick=()=>{S.loads.push({t:"p",x1:snap(S.L*.75),v:5});ui();};
+$("addQ").onclick=()=>{S.loads.push({t:"q",x1:0,x2:snap(S.L/2),v:3});ui();};
+$("addR").onclick=()=>{S.holes.push({t:"r",x:snap(S.L*(S.holes.length?.7:.3)),y:.5,w:S.L*.12,h:.4});ui();};
+$("addC").onclick=()=>{S.holes.push({t:"c",x:snap(S.L*(S.holes.length?.7:.3)),y:.5,w:0,h:.45});ui();};
+let drag=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-geo.m)/geo.sx,y:e.clientY-r.top};};
+cv.onpointerdown=e=>{const p=pos(e),near=x=>Math.abs(x-p.x)*geo.sx<18;if(p.y>360)return;
+ const px=p.x*geo.sx+geo.m;
+ for(const o of geo.holes||[]){const h=o.h,hp=geo.hp;
+  if(Math.abs(px-o.x-o.w/2)<10&&Math.abs(p.y-o.y-o.hh/2)<10)drag=(x,y)=>{h.h=Math.max(.15,Math.min(.7,2*(y-o.y)/hp));if(h.t==="r")h.w=Math.max(.2,Math.min(3,2*Math.abs(x-h.x)));};
+  else if(Math.abs(px-o.x)<o.w/2&&Math.abs(p.y-o.y)<o.hh/2){const ox=h.x-p.x,oy=o.y-p.y;drag=(x,y)=>{h.x=snap(x+ox);h.y=Math.max(.15,Math.min(.85,(y+oy-(geo.y0-hp/2))/hp));};}
+  if(drag){cv.setPointerCapture(e.pointerId);return;}}
+ if(p.y>geo.y0){const o=sups().find(o=>near(o.x));if(o)drag=x=>o.set(x);}
+ else{const l=S.loads.find(l=>l.t==="p"&&near(l.x1));if(l)drag=x=>l.x1=x;}
+ if(drag)cv.setPointerCapture(e.pointerId);};
+let due=false;
+cv.onpointermove=e=>{if(drag){const p=pos(e);drag(snap(p.x),p.y);if(!due){due=true;requestAnimationFrame(()=>{due=false;draw();});}}};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=null;ui();}};
+addEventListener("resize",draw);
+ui();
+</script></body></html>
