@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schnittgrößen-Slotmaschine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;background:#fff;color:#111}
+main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
+h1{font-size:20px;margin:0}header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#score,#name{font-size:14px;color:#555}#name{margin:2px 0 4px}
+button{font:inherit;font-size:15px;border:1px solid #222;background:#fff;color:#111;padding:8px 16px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}button.main{background:#111;color:#fff}
+#sys,.drumrow{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px;align-items:center}
+#sys svg{grid-column:2;width:100%;display:block}
+.drumrow{margin-top:8px}
+.drumrow>button{padding:0;height:100%;font-size:22px;border-color:#bbb}
+.view{perspective:700px;position:relative;touch-action:none;cursor:grab;overflow:hidden}
+.drum{position:relative;transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.8,.3,1.15)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:linear-gradient(90deg,#e4e4e4,#fff 14%,#fff 86%,#e4e4e4);border:1px solid #999}
+.face svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:6px;top:2px;font-weight:700;font-size:14px;z-index:5;pointer-events:none}
+.dots{position:absolute;right:6px;top:4px;font-size:11px;color:#777;z-index:5;pointer-events:none}
+.ok .view{outline:3px solid #2e7d32}.no .view{outline:3px solid #c62828}
+#bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+#msg{text-align:center;min-height:22px;margin-top:8px;font-size:15px;font-weight:700}
+.note{font-size:12.5px;color:#666;margin-top:14px;line-height:1.45}
+#hud{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin:6px 0;padding:6px 0;border-top:2px solid #111;border-bottom:2px solid #111}
+#hud b{font-size:18px;font-variant-numeric:tabular-nums}#streak{color:#c25e00;font-weight:800}#best{margin-left:auto;color:#666}
+#mute{padding:2px 8px;border-color:#bbb}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:54px;font-weight:900;color:#111;text-shadow:0 0 14px #ffd54a,0 0 30px #ffd54a,0 0 4px #fff;pointer-events:none;opacity:0;z-index:21;white-space:nowrap;text-align:center}
+#pop.go{animation:pop 1.7s ease-out}
+@keyframes pop{0%{opacity:0;scale:.3}18%{opacity:1;scale:1.25}35%{scale:1}80%{opacity:1}100%{opacity:0;translate:0 -50px}}
+.win .view{animation:glow .5s ease-in-out 4 alternate}
+@keyframes glow{from{box-shadow:0 0 0 #ffc400}to{box-shadow:0 0 26px 7px #ffc400}}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{translate:-9px 0}40%,80%{translate:9px 0}}
+#end{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:10}#end[hidden]{display:none}
+#end>div{background:#fff;padding:26px 30px;text-align:center;max-width:90%}#end h2{margin:4px 0}#stars{font-size:46px;color:#f5b301;letter-spacing:6px}
+
+/* Automat */
+body{background:radial-gradient(circle at 50% 0,#5a1420,#14070a 70%) fixed;min-height:100vh}
+main{max-width:600px;padding:14px 26px 24px 14px}
+.cab{position:relative;padding:14px;border-radius:44px 44px 18px 18px;border:3px solid #2a1206;
+ background:repeating-linear-gradient(93deg,#0000 0 7px,#3a150433 7px 9px,#0000 9px 17px,#ffcf8a22 17px 19px),repeating-linear-gradient(88deg,#0000 0 31px,#2a0e0255 31px 34px),linear-gradient(90deg,#4a2008,#9a5524 12%,#7b3d16 50%,#9a5524 88%,#4a2008);
+ box-shadow:0 18px 40px #000b,inset 0 3px 2px #ffd9a077,inset 0 -5px 10px #0008}
+header{display:block;text-align:center;position:relative;border-radius:30px 30px 10px 10px;padding:6px 8px;border:4px solid #f3c556;background:linear-gradient(#e3202c,#8d0711);box-shadow:inset 0 10px 14px #fff4,0 3px 6px #0008}
+h1{font-size:clamp(19px,5.6vw,30px);letter-spacing:1px;color:#ffe27a;text-shadow:0 2px 0 #7a3b00,0 0 14px #ffb300;font-weight:900;line-height:1.05}
+h1 span{display:block;font-size:.55em;color:#fff;letter-spacing:6px}
+#mute{position:absolute;right:5px;top:5px;border-radius:50%;width:26px;height:26px;font-size:12px;padding:0;background:#0004;border-color:#f3c556}
+#hud{margin:10px 0;padding:5px 12px;border:3px solid #c9ced3;border-radius:8px;background:#120303;color:#ff6a5a;box-shadow:inset 0 0 14px #000;font-family:ui-monospace,monospace;font-size:13px}
+#hud b{color:#ffd54a;text-shadow:0 0 8px #ffb300;font-size:19px}#streak{color:#7dff8a}#best{color:#c99}
+.screen{border:5px solid;border-color:#eef1f4 #8b9198 #6d737a #cfd4da;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#fff,#e9edf0);padding:5px 0;box-shadow:0 4px 8px #0008}
+#name{text-align:center;color:#333;font-weight:700;font-size:13px;padding:0 8px}
+#ssvg{max-width:420px;margin:0 auto}
+#sys{display:block}
+.reels{margin-top:10px;padding:8px 6px 10px;border-radius:14px;background:linear-gradient(#f7f9fb,#8d949c 18%,#e8ebee 50%,#6f767e 85%,#c9ced3);box-shadow:0 4px 8px #0008,inset 0 0 0 2px #fff8}
+.drumrow{margin-top:6px}.drumrow:first-child{margin-top:0}
+.view{border-radius:8px;background:#222;box-shadow:inset 0 0 0 2px #333}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;z-index:4;background:linear-gradient(#0006,#0000 16%,#fff9 24%,#fff1 40%,#0000 75%,#0007)}
+.ok .view{outline:4px solid #19c43b;box-shadow:0 0 14px #19c43b}.no .view{outline:4px solid #ff1f2d;box-shadow:0 0 14px #ff1f2d}
+.drumrow>button,#bar button{border-radius:999px;border:0;font-weight:900;cursor:pointer;position:relative}
+.drumrow>button{width:34px;height:34px;align-self:center;color:#fff;font-size:24px;line-height:1;background:radial-gradient(circle at 35% 28%,#ff9a9a,#e3121f 45%,#85000a);box-shadow:0 0 0 3px #d8dde2,0 4px 5px #0009}
+.drumrow>button:active,#bar button:not(:disabled):active{translate:0 3px;box-shadow:0 0 0 3px #d8dde2,0 1px 2px #0009}
+#msg{color:#ffe9b0;margin-top:10px}
+#bar{align-items:center;gap:14px;margin:10px 0 4px}
+#bar button{padding:11px 16px;font-size:13px;color:#3a2300;background:linear-gradient(#fff6c2,#ffcc2f 45%,#d18b00);box-shadow:0 0 0 3px #7a4a10,0 5px 6px #0009,inset 0 2px 1px #fff}
+#bar #check{width:96px;height:96px;font-size:17px;color:#fff;text-shadow:0 2px 2px #0009;background:radial-gradient(circle at 36% 26%,#ffc0c0,#ff2430 30%,#c3000f 65%,#6c0007);box-shadow:0 0 0 6px #d8dde2,0 0 0 9px #777d84,0 10px 12px #000b,inset 0 -6px 10px #0006;order:-1;margin:6px 100% 4px}
+#bar #check{margin:6px 0 4px}#bar{flex-wrap:wrap}#bar::before{content:"";flex-basis:100%;order:0;height:0}#bar button:not(#check){order:1}
+#bar button:disabled{opacity:1;filter:grayscale(.7) brightness(.75)}
+details{color:#e8d6c0;margin-top:12px;font-size:13px}summary{cursor:pointer}.note{color:#cbb8a4}
+#pop{color:#c3000f}
+html{background:#14070a}
+/* kompakt */
+main{max-width:520px;padding:6px 26px 8px 14px;margin:0 auto}
+.cab{padding:9px;border-radius:26px 26px 14px 14px}
+header{display:block;border-width:2px;border-radius:16px 16px 8px 8px;padding:5px 34px;background:linear-gradient(#a8222b,#6c0a12);box-shadow:inset 0 6px 8px #fff2,0 2px 4px #0006;border-color:#c99c45}
+h1{font-size:19px;text-shadow:0 1px 0 #7a3b00;white-space:nowrap}h1 span{display:inline;font-size:.62em;letter-spacing:2px;color:#f6e3c0}
+#mute{right:5px;top:4px}
+#hud{margin:6px 0;padding:2px 10px;border-width:2px;font-size:12px;gap:12px}#hud b{font-size:15px;text-shadow:none}
+.screen{border-width:3px;padding:2px 0}#name{font-size:12px;line-height:1.3}
+#ssvg{height:104px;max-width:100%}
+.reels{margin-top:6px;padding:5px 5px 6px}.drumrow{margin-top:4px}
+.drumrow>button{width:30px;height:30px;font-size:21px}
+.tag{font-size:12px}
+#msg{margin-top:5px;min-height:18px;font-size:13px;line-height:1.3}
+#bar{flex-wrap:nowrap;gap:11px;margin:7px 0 3px;justify-content:center}#bar::before{display:none}
+#bar button{padding:8px 10px;font-size:12px;box-shadow:0 0 0 2px #7a4a10,0 3px 4px #0009,inset 0 2px 1px #fff}
+#bar #check{width:66px;height:66px;font-size:12px;padding:0;margin:4px 0;flex:none;box-shadow:0 0 0 4px #d8dde2,0 0 0 6px #777d84,0 6px 8px #000b,inset 0 -4px 7px #0006}
+details{margin-top:6px}
+/* einarmiger Bandit */
+main{max-width:560px;padding-right:66px}
+#lever{position:absolute;right:-60px;top:12%;width:58px;height:330px;border:0;padding:0;background:none;cursor:pointer}
+#lever u{position:absolute;left:0;bottom:38px;width:30px;height:86px;border-radius:0 16px 16px 0;background:linear-gradient(90deg,#5b6067,#eef1f4 45%,#7d848c);box-shadow:0 5px 8px #000a}
+#lever u::after{content:"";position:absolute;left:5px;top:31px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8b9198 60%,#3d4248)}
+#lever i{position:absolute;left:23px;top:40px;width:13px;height:214px;border-radius:7px;background:linear-gradient(90deg,#4d5258,#fff 40%,#aab0b6 65%,#565b61);box-shadow:3px 4px 6px #0008;transition:top .28s ease-in,height .28s ease-in}
+#lever b{position:absolute;left:3px;top:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 27%,#ffd0d0,#ff2a36 28%,#c3000f 62%,#5c0006);box-shadow:0 7px 10px #000b,inset 0 -5px 9px #0007;transition:top .28s ease-in,transform .28s}
+#lever.pull b{top:208px;transform:scale(1.12)}#lever.pull i{top:236px;height:30px}
+#pot{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+#track{flex:1;height:16px;border-radius:9px;background:#120303;border:2px solid #c9ced3;overflow:hidden}
+#flow{height:100%;width:100%;background-image:linear-gradient(#fff8,#fff0 45%,#0003),repeating-linear-gradient(115deg,#fff0 0 9px,#fff5 9px 15px);animation:flow .7s linear infinite;transition:width .1s linear}
+@keyframes flow{from{background-position:0 0,0 0}to{background-position:0 0,-33px 0}}
+#potval{min-width:96px;text-align:right;color:#ffe27a;font-size:16px;font-variant-numeric:tabular-nums}
+#pot.low #potval{color:#ff6a5a;animation:beat .6s ease-in-out infinite alternate}@keyframes beat{to{opacity:.45}}
+#joker small{display:block;font-size:10px;font-weight:600;opacity:.85;line-height:1.1}
+#joker.new{animation:jnew .5s ease-in-out 4 alternate}@keyframes jnew{to{transform:scale(1.14);filter:brightness(1.6) drop-shadow(0 0 8px #ffd54a)}}
+#pot.boost #track{border-color:#ffd54a;box-shadow:0 0 10px #ffb300}
+#hud{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#hud{gap:10px;font-size:13px;padding-left:8px;padding-right:8px}#hud i{font-style:normal}#hud b{font-size:17px}
+@media(max-width:600px){#hud{gap:8px;font-size:12px}#hud .wide,#best{display:none}#hud b{font-size:15px}}
+/* Zeitbalken leise: dünner Strich, eine ruhige Farbe, kein Blinken, kein Fließmuster */
+#pot{margin:0 4px 5px;gap:10px}
+#track{height:4px;border:0;border-radius:2px;background:#0006}
+#flow{background:#d9b877;animation:none;border-radius:2px;transition:width .2s linear}
+#potval{min-width:0;font-size:12px;font-weight:600;color:#e8cfa0}
+#pot.boost #track{box-shadow:none}
+#potval{font-size:15px;color:#ffd54a;white-space:nowrap}
+#tlabel{margin-left:auto;font-size:11px;color:#d9c4a0;white-space:nowrap}
+#track{flex:0 1 170px}
+#bonusval{font-size:12px;font-weight:600;color:#e8cfa0;min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+#pot.boost #potval{text-shadow:0 0 8px #ffb300}
+#next{display:none!important}
+#lever.ready b{animation:ready .8s ease-in-out infinite alternate}@keyframes ready{to{box-shadow:0 0 22px 8px #ffd54a,inset 0 -5px 9px #0007}}
+/* Las-Vegas-Schild: Neonrahmen, Goldschrift, stehende Glühbirnen, nichts blinkt */
+header{border:0;border-radius:22px;padding:11px 30px 11px 10px;background:radial-gradient(ellipse at 50% 0,#7a1490,#330545 70%,#1d022c);box-shadow:0 0 0 2px #ff4fd8,0 0 12px 3px #ff2bc2,inset 0 0 0 2px #46e6ff88,inset 0 0 16px #ff2bc277}
+header::before,header::after{content:"";position:absolute;left:18px;right:18px;height:6px;background:radial-gradient(circle,#fffbe0 0 2px,#ffc93c 2.6px,#ffb00000 3.6px) 0 0/14px 6px repeat-x}
+header::before{top:2px}header::after{bottom:2px}
+h1{font-family:"Arial Black","Nunito Sans",system-ui,sans-serif;font-style:italic;font-size:clamp(17px,4.6vw,27px);letter-spacing:0;text-shadow:none;display:flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap}
+h1 em{position:relative;z-index:0;font-style:italic;background:linear-gradient(#fffef0 10%,#ffe259 45%,#ff9d00 75%,#fff0a0);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 3px;filter:drop-shadow(0 2px 0 #9b0b3c) drop-shadow(0 0 7px #ff9d00)}
+h1 span{font-size:.82em;letter-spacing:2px;color:#fff;text-shadow:0 0 3px #fff,0 0 8px #46e6ff,0 0 16px #00b7ff}
+h1 .st{font-style:normal;font-size:.85em;color:#fff3a0;text-shadow:0 0 6px #ffd000,0 0 14px #ff2bc2}
+@media(max-width:600px){header{padding-left:4px;padding-right:28px}h1{gap:4px;font-size:clamp(14px,4.2vw,18px)}h1 .st:first-child{display:none}}
+#mute{top:50%;transform:translateY(-50%);right:6px}
+#potval,#tlabel{flex-shrink:0}
+/* Fenster für das System: breit wie die Walzen, Titel linksbündig */
+.screen{margin:0 43px;padding:0;border-width:3px;overflow:hidden}
+#name{text-align:left;padding:5px 9px 0;font-size:12.5px;line-height:1.25;min-height:2.5em;transition:opacity .2s}
+#sys{display:block;position:relative;height:132px;overflow:hidden}
+#ssvg,#sys .ghost{display:block;width:100%;height:132px;max-width:none;margin:0}
+#sys .ghost{position:absolute;left:0}
+#msg{font-size:12.5px}
+#bar{gap:6px}
+#info{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#000a;padding:12px}#info[hidden]{display:none}
+#info>div{max-height:100%;overflow:auto;width:min(420px,100%);border-radius:18px;padding:14px 18px;background:linear-gradient(#3a0a48,#1d022c);color:#fff;box-shadow:0 0 0 2px #ff4fd8,0 0 18px #ff2bc2}
+#info h2{margin:4px 0 6px;font-size:17px;color:#ffe259}#info table{width:100%;border-collapse:collapse;font-size:13px}
+#info td,#info th{padding:4px 0;border-bottom:1px solid #fff2;text-align:left}#info th{text-align:right;color:#ffd54a;white-space:nowrap;padding-left:8px}
+#info ol{margin:0 0 10px;padding-left:22px;font-size:14px}#info li span{display:block;font-size:11px;color:#cbb}
+#close{display:block;margin:0 auto;border:0;border-radius:999px;padding:8px 20px;font-weight:900;background:linear-gradient(#ffe27a,#f0a800);color:#3a1d00;cursor:pointer}
+#bar button{white-space:nowrap}
+@media(max-width:600px){#bar{gap:4px}#bar button{font-size:11px;padding-left:8px;padding-right:8px}#check{padding:0}}
+/* Bedientasten rechts an den Walzen */
+.drumrow{grid-template-columns:minmax(0,1fr) 34px;gap:4px}
+.reels{padding:6px 10px}
+.keys{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.drumrow .keys button{width:32px;height:32px;padding:0 0 1px;border:0;border-radius:50%;cursor:pointer;color:#fff;font-size:13px;line-height:1;background:radial-gradient(circle at 35% 28%,#ff9a9a,#e3121f 45%,#85000a);box-shadow:0 0 0 3px #d8dde2,0 4px 5px #0009}
+.drumrow .keys button:active{translate:0 2px;box-shadow:0 0 0 3px #d8dde2,0 1px 2px #0009}
+/* Fenster wie an einem Automaten: polierter Chromrahmen, vier Schrauben, Glas */
+.bezel{position:relative;padding:11px 48px 11px 10px;border-radius:12px;background:linear-gradient(135deg,#fdfefe 0,#aeb5bd 18%,#f4f6f8 34%,#777e87 52%,#e9edf0 68%,#8b929b 84%,#d9dde1 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px #0006,0 4px 8px #0009,0 0 0 1px #4a5058}
+.bezel .screen{margin:0;border:2px solid #2b3036;border-radius:6px;box-shadow:inset 0 3px 9px #0007,0 0 0 1px #fff9;position:relative}
+.bezel .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#fff0 30%,#ffffff8c 38%,#fff0 46%,#fff0 60%,#ffffff55 64%,#fff0 68%)}
+.bezel>i{position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(var(--a,35deg),#0000 40%,#3a4047 42% 58%,#0000 60%),radial-gradient(circle at 35% 30%,#fff,#aab1b9 55%,#5b626a);box-shadow:0 1px 2px #0009,0 0 0 1px #6b727b}
+.bezel>i:nth-child(1){left:1px;top:1px}.bezel>i:nth-child(2){right:15px;top:14px;--a:110deg;width:11px;height:11px}.bezel>i:nth-child(3){left:1px;bottom:1px;--a:150deg}.bezel>i:nth-child(4){right:15px;bottom:14px;--a:70deg;width:11px;height:11px}
+/* 70er/80er-Automat: gefasste Walze für das System, mechanische Zählwerke, gleich große Tasten */
+.bezel{padding:8px 48px 8px 10px;border-radius:14px;background:linear-gradient(#f7f9fb,#8d949c 18%,#e8ebee 50%,#6f767e 85%,#c9ced3);box-shadow:0 4px 8px #0008,inset 0 0 0 2px #fff8}
+.bezel .screen{border:0;border-radius:8px;background:#fbfbf8;box-shadow:inset 0 0 0 2px #333}
+.bezel .screen::after{z-index:4;background:linear-gradient(#0007,#0000 14%,#fff9 22%,#fff0 36%,#0000 78%,#0008)}
+#hud{background:linear-gradient(#ecd9a4,#b8934c 45%,#d9be7e 70%,#8d6c2f);border:1px solid #5a4014;border-radius:8px;box-shadow:inset 0 1px 0 #fff8,0 2px 4px #0007;color:#3a2606;font-family:Georgia,"Times New Roman",serif;font-weight:700;text-shadow:0 1px 0 #fff6;align-items:center;padding-top:3px;padding-bottom:3px}
+#hud b{display:inline-block;min-width:1.5em;padding:0 5px;text-align:center;color:#161208;text-shadow:none;border-radius:3px;border:1px solid #2a2010;background:linear-gradient(#6b6557,#f6f0dc 30%,#fffaea 55%,#f0e9d2 72%,#6b6557);font-variant-numeric:tabular-nums lining-nums}
+#streak{color:#8a0d0d}#best{color:#4a340c}
+#bar{display:flex;justify-content:center;align-items:center;gap:8px}
+#bar button:not(#check):not(#next){flex:0 0 82px;width:82px;height:50px;margin:0;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 13px/1.15 "Nunito Sans",system-ui,sans-serif;white-space:normal;border:0;border-radius:9px;color:#3a1d00;background:linear-gradient(#fff3c4,#f6c647 55%,#d99a12);box-shadow:0 0 0 3px #cfd4da,0 0 0 4px #555c64,0 5px 6px 2px #0009,inset 0 2px 1px #fff9,inset 0 -3px 4px #7a4b0088}
+#bar button:not(#check):not(:disabled):active{translate:0 3px;box-shadow:0 0 0 3px #cfd4da,0 0 0 4px #555c64,0 2px 3px #0009,inset 0 2px 4px #7a4b0088}
+#bar button:not(#check):disabled{filter:grayscale(.7) brightness(.8)}
+#joker small{font-size:10px}
+@media(max-width:600px){#bar{gap:6px}#bar button:not(#check):not(#next){flex-basis:66px;width:66px;height:46px;font-size:12px}#joker small{font-size:9px}}
+/* Prüfen sitzt rechts, unter den roten Pfeiltasten */
+#bar{width:100%;justify-content:flex-start;padding:0 4px}
+#bar #check{order:9;margin:0 0 0 auto;flex:0 0 auto}
+#ssvg,#sys .ghost{left:0;right:0}
+@media(max-width:600px){#bar{gap:4px;padding:0}#bar button:not(#check):not(#next){flex-basis:54px;width:54px;padding:0;font-size:10.5px}#joker small{font-size:8px}#bar #check{width:54px;height:54px;font-size:10.5px}}
+/* Beide Fenster gleich: Chromplatte mit Schrauben, Scheibe vertieft dahinter */
+.reels{position:relative;padding:11px 10px;border-radius:14px}
+#drums{position:relative}
+.reels>i{position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(var(--a,35deg),#0000 40%,#3a4047 42% 58%,#0000 60%),radial-gradient(circle at 35% 30%,#fff,#aab1b9 55%,#5b626a);box-shadow:0 1px 2px #0009,0 0 0 1px #6b727b}
+.reels>i:nth-child(1){left:1px;top:1px}.reels>i:nth-child(2){right:1px;top:1px;--a:110deg}.reels>i:nth-child(3){left:1px;bottom:1px;--a:150deg}.reels>i:nth-child(4){right:1px;bottom:1px;--a:70deg}
+.bezel{padding-top:11px;padding-bottom:11px}
+/* Glas: nur innerhalb des Rahmens, mit Absatzschatten und leiser Spiegelung */
+#drums::after,.bezel .screen::before{content:"";position:absolute;pointer-events:none;z-index:6;border-radius:8px;
+ background:linear-gradient(112deg,#fff0 18%,#ffffff40 27%,#ffffff14 36%,#fff0 37%,#fff0 58%,#ffffff2e 61%,#fff0 70%),linear-gradient(#dff1ff1c,#fff0 45%);
+ box-shadow:inset 0 5px 7px -1px #0009,inset 4px 0 6px -2px #0007,inset -3px 0 5px -2px #0005,inset 0 -2px 2px #fff9,0 0 0 2px #2b3036,0 0 0 3px #fff9,0 -3px 3px 2px #0003}
+#drums::after{left:0;top:0;bottom:0;right:38px}
+.bezel .screen::before{inset:0}
+.bezel .screen{box-shadow:0 0 0 2px #2b3036,0 0 0 3px #fff9;overflow:hidden}
+.bezel .screen::after{background:linear-gradient(#0006,#0000 14%,#fff7 22%,#fff0 36%,#0000 78%,#0007)}
+.bezel .screen::before{box-shadow:inset 0 5px 7px -1px #0009,inset 4px 0 6px -2px #0007,inset -3px 0 5px -2px #0005,inset 0 -2px 2px #fff9}
+#cracks{position:absolute;left:0;top:0;width:calc(100% - 38px);height:100%;pointer-events:none;z-index:7;overflow:hidden;border-radius:8px;fill:none;stroke-linejoin:round}
+#cracks .sh{stroke:#1a2430;stroke-width:1.1;opacity:.45}#cracks .hl{stroke:#fff;stroke-width:.9;opacity:.95;transform:translate(1px,1px)}
+/* Kopfzeilen groß, über die ganze Breite */
+#hud{justify-content:space-between;gap:10px;font-size:19px;padding:6px 14px}
+#hud b{font-size:26px;line-height:1.15}
+#streak:empty{display:none}#streak{font-size:17px}#best{margin-left:0;font-size:15px}
+#pot{margin:0 4px 8px;gap:12px}
+#potval{font-size:24px}#tlabel{margin-left:0;font-size:16px;font-weight:700}
+#track{flex:1;height:14px;border-radius:7px}#flow{border-radius:7px}
+#bonusval{font-size:20px;font-weight:800;min-width:40px}
+@media(max-width:600px){#hud{font-size:15px;padding:5px 8px;gap:4px}#hud b{font-size:20px;padding:0 3px;min-width:1.2em}#streak{font-size:12px}#pot{gap:8px}#potval{font-size:19px}#tlabel{display:none}#track{height:12px}#bonusval{font-size:17px;min-width:32px}}
+/* Rekord in eigener Zeile, nichts wird abgeschnitten */
+#hud{flex-wrap:wrap;overflow:visible;row-gap:2px}
+#best{display:block;flex-basis:100%;text-align:center;margin:0;font-size:15px;border-top:1px solid #5a401466;padding-top:2px}#best:empty{display:none}
+/* Gehäuse aus schwarzem Bakelit: tiefschwarz, glänzend, leicht bräunlich gewölkt */
+.cab{border-color:#050403;background:radial-gradient(ellipse 60% 26% at 22% 5%,#ffffff2e,#fff0 70%),radial-gradient(ellipse 45% 35% at 85% 62%,#5a3a2a40,#0000 70%),radial-gradient(ellipse 55% 30% at 12% 82%,#4a302440,#0000 70%),linear-gradient(90deg,#050404,#2b2624 5%,#141110 12%,#191514 50%,#100d0c 88%,#2b2624 95%,#050404);
+ box-shadow:0 18px 40px #000c,0 0 0 1px #6a605a,inset 0 2px 1px #ffffff55,inset 0 0 0 2px #ffffff12,inset 0 -8px 14px #000,inset 0 10px 18px #ffffff14}
+/* Serie steht an derselben Stelle wie der Rekord */
+#streak{flex-basis:100%;text-align:center;border-top:1px solid #5a401466;padding-top:2px;line-height:1.2}#best{line-height:1.2}
+#hud{padding-top:4px;padding-bottom:3px;row-gap:1px}
+</style></head><body><main><div class="cab">
+<header><h1><i class="st">★</i><em data-t="SCHNITTGRÖSSEN">SCHNITTGRÖSSEN</em> <span>SLOT</span><i class="st">★</i></h1><button id="mute" aria-label="Ton">🔊</button></header>
+<div id="hud"><span>Level <b id="level">1</b></span><span><i class="wide">Aufgabe </i><b id="round">1</b>/20</span><span>Punkte <b id="pts">0</b></span><span id="streak"></span><span id="best"></span></div>
+<div id="pot" role="timer" aria-label="erreichbare Punkte"><b id="potval"></b><span id="tlabel">Zeitbonus</span><div id="track"><div id="flow"></div></div><b id="bonusval"></b></div>
+<div class="bezel"><i></i><i></i><i></i><i></i><div class="screen"><div id="name"></div>
+<div id="sys"><svg id="ssvg" viewBox="0 0 640 220" role="img" aria-label="statisches System"></svg></div></div></div>
+<div class="reels"><i></i><i></i><i></i><i></i><div id="drums"></div></div>
+<div id="msg" aria-live="polite"></div>
+<div id="info" hidden><div role="dialog" aria-label="Punkte und Bestenliste"><h2>So gibt es Punkte</h2>
+<table><tr><td>Richtige Kombination</td><th>100</th></tr><tr><td>Zeitbonus, läuft in 2 Minuten ab</td><th>bis +40</th></tr><tr><td>2. / 3. / weiterer Versuch</td><th>60 · 30 · 15 %</th></tr><tr><td>Serie: richtig im ersten Versuch hintereinander</td><th>×2, dann ×3</th></tr><tr><td>Level 2 / Level 3</td><th>×2 / ×3</th></tr><tr><td>Mit Joker (stellt eine Walze)</td><th>halbe Punkte</th></tr><tr><td>Ab dem dritten Fehlversuch</td><th>Das Glas springt</th></tr><tr><td>Neuer Joker</td><th>alle 2000</th></tr><tr><td>Zurückblättern: offene Aufgaben nachholen</td><th>keine doppelten Punkte</th></tr></table>
+<h2>Bestenliste</h2><ol id="top"></ol><button id="close">Weiterspielen</button></div></div>
+<div id="bar"><button id="check">PRÜFEN</button><button id="back" aria-label="eine Aufgabe zurück">◀<br>Zurück</button><button id="joker">Joker (2)</button><button id="solve">Lösung</button><button id="help">Punkte<br>Regeln</button><button id="next" hidden>Überspringen</button></div>
+<button id="lever" aria-label="Hebel ziehen" title="Hebel ziehen"><u></u><i></i><b></b></button>
+</div>
+<details><summary>Spielregeln und Bedienung</summary>
+<p class="note"><b>Spielregeln:</b> 20 Aufgaben je Spiel in drei Levels: 7 einfache, 7 zusammengesetzte, 6 knifflige. In Level 2 zählen die Punkte doppelt, in Level 3 dreifach. Der Balken zeigt, was noch zu holen ist: 100 Punkte für die richtige Lösung, dazu bis zu 40 Zeitbonus, der in zwei Minuten langsam abfließt. Die 100 Punkte bleiben immer stehen. Alle 2000 Punkte gibt es einen neuen Joker (höchstens 3 auf Vorrat). Ein zweiter Versuch bringt 60 Prozent davon, ein dritter 30, danach 15. Mehrere Erstversuche in Folge verdoppeln und verdreifachen die Punkte. Ein Joker stellt eine Walze richtig ein und halbiert die Punkte der Aufgabe.</p>
+<p class="note">Walzen mit den Pfeilen oder durch Wischen drehen (der Hebel holt das nächste System, auch wenn die Aufgabe noch ungelöst ist; sie zählt dann ohne Punkte), bis Normalkraft N, Querkraft Q und Biegemoment M zum System passen. N und Q sind positiv nach oben aufgetragen, das Moment auf der Zugseite, also positiv nach unten. Die gestrichelte Linie am System ist die Bezugsfaser. Die Verläufe sind im Maßstab frei; Zahlenwerte erscheinen erst mit der Lösung.</p>
+</details>
+</main>
+<canvas id="fx"></canvas><div id="pop"></div>
+<div id="end" hidden><div><div id="stars"></div><h2 id="rank"></h2><p id="sum"></p><button id="again" class="main">Noch einmal spielen</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+// ---------- Systeme: Stab von s=0 bis L, Winkel ang; Lasten global (x rechts, y oben) ----------
+const P=(s,F,fx=0)=>({k:"P",s,fx,fy:-F});
+const H=(s,F)=>({k:"P",s,fx:F,fy:0});
+const q=(a,b,w)=>({k:"q",a,b,qx:0,qy:-w});
+const w=(a,b,v)=>({k:"q",a,b,qx:v,qy:0});
+const pin=s=>({s,t:"pin"}),rol=s=>({s,t:"rol"}),fix=s=>({s,t:"fix"});
+const Ss=[pin(0),rol(6)],S8=[pin(0),rol(6)];
+const LEVELS=[
+[ // Level 1: einfach
+["Einfeldträger, Einzellast in der Mitte",6,0,Ss,[P(3,10)]],
+["Einfeldträger, Einzellast außermittig",6,0,Ss,[P(2,12)]],
+["Einfeldträger, Gleichlast",6,0,Ss,[q(0,6,3)]],
+["Einfeldträger, zwei Einzellasten",6,0,Ss,[P(2,8),P(4,8)]],
+["Kragarm, Einzellast am Ende",4,0,[fix(0)],[P(4,8)]],
+["Kragarm, Gleichlast",4,0,[fix(0)],[q(0,4,4)]],
+["Kragarm, rechts eingespannt",4,0,[fix(4)],[P(0,8)]],
+["Kragarm, Zugkraft am Ende",4,0,[fix(0)],[H(4,8)]],
+["Einfeldträger, Druckkraft am rechten Ende",6,0,Ss,[H(6,-8)]],
+["Fahnenmast mit Zugkraft an der Spitze",5,90,[fix(0)],[H(5,5)]],
+],[ // Level 2: zusammengesetzt
+["Einfeldträger, Gleichlast auf der linken Hälfte",6,0,Ss,[q(0,3,5)]],
+["Einfeldträger mit Kragarm, Gleichlast",8,0,S8,[q(0,8,3)]],
+["Einfeldträger, Einzellast am Kragarmende",8,0,S8,[P(8,8)]],
+["Träger mit zwei Kragarmen, Gleichlast",8,0,[pin(1.6),rol(6.4)],[q(0,8,3)]],
+["Zwei Kragarme, Einzellasten an den Enden",8,0,[pin(2),rol(6)],[P(0,8),P(8,8)]],
+["Einfeldträger, schräge Einzellast",6,0,Ss,[P(3,10,-7)]],
+["Einfeldträger, Einzellast und Horizontalkraft",6,0,Ss,[P(2,12),H(6,6)]],
+["Kragarm, Einzellast und Zugkraft",4,0,[fix(0)],[P(4,8),H(4,6)]],
+["Kragarm, Gleichlast und Druckkraft",4,0,[fix(0)],[q(0,4,4),H(4,-7)]],
+["Fahnenmast: Zug der Fahne und Eigengewicht an der Spitze",5,90,[fix(0)],[{k:"P",s:5,fx:5,fy:-6}]],
+["Stütze: Auflast und Anprall in halber Höhe",4,90,[fix(0)],[P(4,14),H(2,6)]],
+],[ // Level 3: knifflig
+["Gelenkträger (Gerberträger), Gleichlast",10,0,[pin(0),rol(5),rol(10)],[q(0,10,3)],6],
+["Gelenkträger mit Einzellast und Horizontalkraft",10,0,[pin(0),rol(5),rol(10)],[P(8,10),H(10,-6)],6],
+["Mast mit Windlast und Eigengewicht",5,90,[fix(0)],[w(0,5,2),q(0,5,2)]],
+["Schräger Träger (Sparren), Gleichlast",6,30,[pin(0),rol(6)],[q(0,6,3)]],
+["Sparren mit Gleichlast und Windlast",6,30,[pin(0),rol(6)],[q(0,6,3),w(0,6,2)]],
+["Kragdach, schräg, Gleichlast",5,20,[fix(0)],[q(0,5,3)]],
+["Kragarmträger: Gleichlast, Horizontalkraft am Kragarmende",8,0,S8,[q(0,8,3),H(8,7)]],
+["Einfeldträger mit Kragarm: Last im Feld und am Ende",8,0,S8,[P(3,12),P(8,6)]],
+["Gleichlast nur auf dem Kragarm, dazu Horizontalkraft",8,0,S8,[q(6,8,6),H(8,-6)]],
+["Einfeldträger, Gleichlast und Horizontalkraft in Feldmitte",6,0,Ss,[q(0,6,3),H(3,8)]],
+]];
+const SYS=LEVELS.flat(),PLAN=[7,7,6]; // Aufgaben je Level
+function solve([name,L,ang,sups,loads,hinge]){
+ const c=Math.cos(ang*Math.PI/180),sn=Math.sin(ang*Math.PI/180),loc=(x,y)=>[x*c+y*sn,-x*sn+y*c];
+ const unk=[];for(const o of sups){if(o.t!=="rol")unk.push({s:o.s,v:loc(1,0),m:0});unk.push({s:o.s,v:loc(0,1),m:0});if(o.t==="fix")unk.push({s:o.s,v:[0,0],m:1});}
+ const pts=[],dist=[];for(const l of loads){if(l.k==="P"){const[a,n]=loc(l.fx,l.fy);pts.push({s:l.s,a,n});}else{const[a,n]=loc(l.qx,l.qy);dist.push({a0:l.a,b:l.b,a,n});}}
+ // Gleichgewicht: ΣA, ΣQ, ΣM um s=0, ggf. M am Gelenk = 0
+ const rows=[[],[],[]],rhs=[0,0,0];
+ for(const u of unk){rows[0].push(u.v[0]);rows[1].push(u.v[1]);rows[2].push(u.v[1]*u.s+u.m);}
+ for(const p of pts){rhs[0]-=p.a;rhs[1]-=p.n;rhs[2]-=p.n*p.s;}
+ for(const d of dist){const l=d.b-d.a0;rhs[0]-=d.a*l;rhs[1]-=d.n*l;rhs[2]-=d.n*l*(d.a0+d.b)/2;}
+ if(hinge!==undefined){const g=hinge;rows.push(unk.map(u=>u.s<g?u.v[1]*(g-u.s)-u.m:0));let r=0;for(const p of pts)if(p.s<g)r-=p.n*(g-p.s);for(const d of dist){const b=Math.min(d.b,g),l=b-d.a0;if(l>0)r-=d.n*l*(g-(d.a0+b)/2);}rhs.push(r);}
+ const n=unk.length,A=rows.map((r,i)=>[...r,rhs[i]]);
+ for(let k=0,row=0;k<n;k++,row++){let m=row;for(let i=row;i<A.length;i++)if(!A[m]||Math.abs(A[i][k])>Math.abs(A[m][k]))m=i;[A[row],A[m]]=[A[m],A[row]];
+  if(Math.abs(A[row][k])<1e-9){unk[k].free=true;row--;continue;}
+  for(let i=0;i<A.length;i++)if(i!==row){const f=A[i][k]/A[row][k];for(let j=k;j<=n;j++)A[i][j]-=f*A[row][j];}unk[k].row=row;}
+ const R=unk.map(u=>u.free?0:A[u.row][n]/A[u.row][unk.indexOf(u)]);
+ const all=[...pts,...unk.map((u,i)=>({s:u.s,a:R[i]*u.v[0],n:R[i]*u.v[1],M:u.m?R[i]:0}))];
+ const at=s=>{let N=0,Q=0,M=0;for(const p of all)if(p.s<s){N-=p.a;Q+=p.n;M+=p.n*(s-p.s)-(p.M||0);}
+  for(const d of dist){const b=Math.min(d.b,s),l=b-d.a0;if(l>0){N-=d.a*l;Q+=d.n*l;M+=d.n*l*(s-(d.a0+b)/2);}}return[N,Q,M];};
+ const br=[...new Set([0,L,...all.map(p=>p.s),...dist.flatMap(d=>[d.a0,d.b])])].filter(x=>x>=0&&x<=L).sort((a,b)=>a-b);
+ const S=[];for(let i=0;i<br.length-1;i++)for(let k=0;k<=24;k++)S.push(br[i]+(br[i+1]-br[i])*Math.min(1-1e-7,Math.max(1e-7,k/24)));
+ const V=S.map(at),curve=j=>S.map((s,i)=>[s,Math.abs(V[i][j])<1e-4?0:V[i][j]]);
+ return{name,L,ang,sups,loads,hinge,br,N:curve(0),Q:curve(1),M:curve(2),end:at(L+1e-6)};
+}
+// ---------- falsche, aber plausible Verläufe ----------
+const val=(c,s)=>{let i=c.findIndex(p=>p[0]>=s);if(i<=0)return c[i<0?c.length-1:0][1];const[a,u]=c[i-1],[b,v]=c[i];return b===a?v:u+(v-u)*(s-a)/(b-a);};
+const amp=c=>Math.max(...c.map(p=>Math.abs(p[1])));
+const norm=c=>{const m=amp(c)||1;return c.map(p=>[p[0],p[1]/m]);};
+const differ=(a,b,L)=>{const x=norm(a),y=norm(b);if(!amp(a)!==!amp(b))return true;let d=0;for(let i=0;i<=80;i++){const s=L*(i+.5)/81;d+=Math.abs(val(x,s)-val(y,s));}return d/81>.13;};
+function options(t,key){
+ const c=t[key],L=t.L,neg=x=>x.map(p=>[p[0],-p[1]]),mir=x=>x.map(p=>[L-p[0],p[1]]).reverse();
+ const bend=x=>c.map((p,i)=>{const k=t.br.findIndex(b=>b>p[0])-1,a=t.br[k],b=t.br[k+1],u=(p[0]-a)/(b-a),y0=val(x,a+1e-5),y1=val(x,b-1e-5),lin=y0+(y1-y0)*u,dev=val(x,(a+b)/2)-(y0+y1)/2;
+  return[p[0],Math.abs(dev)>.02*amp(x)?lin:lin+(amp(x)*.3)*4*u*(1-u)*(y0+y1>=0?1:-1)];});
+ const flat=v=>[[0,v],[L,v]];
+ const list=amp(c)<1e-6?[flat(1),flat(-1),t.Q,[[0,1],[L,0]],neg(t.Q)]:[neg(c),mir(c),bend(c),neg(mir(c)),key==="M"?t.Q:key==="Q"?t.M:t.Q,key==="Q"?neg(t.M):flat(amp(c)),[[0,0],[L,0]]];
+ const out=[c];for(const x of shuffle(list.slice(0,3)).concat(shuffle(list.slice(3))))if(out.length<4&&out.every(y=>differ(x,y,L)))out.push(x);
+ for(const x of[flat(1),flat(-1),[[0,0],[L,1]],[[0,1],[L,-1]],[[0,0],[L/2,1],[L,0]],[[0,0],[L,0]]])if(out.length<4&&out.every(y=>differ(x,y,L)))out.push(x);
+ return shuffle(out.map((c,i)=>({c,ok:i===0})));
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+// ---------- Zeichnen ----------
+const W=640,X0=70,X1=570;
+function geo(t){const a=t.ang*Math.PI/180,len=t.ang===90?150:t.ang?Math.min(500,150/Math.sin(a)*1.0):X1-X0;
+ const ux=Math.cos(a),uy=-Math.sin(a),ox=t.ang===90?W/2:t.ang?W/2-len*ux/2:X0,oy=t.ang===90?196:t.ang?182:105;
+ return{pos:s=>[ox+ux*len*s/t.L,oy+uy*len*s/t.L],ux,uy,nx:uy,ny:-ux};}
+const line=(a,b,c,d,o="")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#111" ${o}/>`;
+function arrow(x,y,dx,dy,len,wd=2){const sx=x-dx*len,sy=y-dy*len;return line(sx,sy,x,y,`stroke-width="${wd}"`)+`<path d="M${x} ${y}L${x-dx*9-dy*4.5} ${y-dy*9+dx*4.5}L${x-dx*9+dy*4.5} ${y-dy*9-dx*4.5}Z" fill="#111"/>`;}
+const text=(x,y,s,o="")=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3" ${o}>${s}</text>`;
+// Das System steht im selben Maßstab und unter demselben x wie die Verläufe in den Walzen darunter
+function alignSystem(t){const v=$("ssvg"),view=Object.values(drums)[0]?.view;if(!view||!view.clientWidth)return;
+ const w=view.clientWidth-2,sc=Math.min(w/W,94/(t.ang===90?190:t.ang?210:152)),b=v.getBBox(),H=Math.max(132,Math.ceil((b.height+16)*sc)),vw=w/sc,vh=H/sc;
+ v.style.width=w+"px";v.style.height=$("sys").style.height=H+"px";v.style.margin="0 auto";v.setAttribute("viewBox",`${W/2-vw/2} ${b.y+b.height/2-vh/2} ${vw} ${vh}`);
+ const fs=Math.min(26,Math.max(14,10.5/sc));v.querySelectorAll("text").forEach(e=>e.style.fontSize=fs+"px");}
+function drawSystem(t){
+ const g=geo(t),[ax,ay]=g.pos(0),[bx,by]=g.pos(t.L);let o="";
+ for(const l of t.loads){
+  if(l.k==="P"){const[x,y]=g.pos(l.s),m=Math.hypot(l.fx,l.fy),dx=l.fx/m,dy=-l.fy/m;
+   if(!t.ang&&!l.fy){const d=Math.sign(l.fx),out=(l.s===t.L&&d>0)||(l.s===0&&d<0);
+    if(out)o+=arrow(x+d*48,y,d,0,42)+text(x+d*30-4,y-9,"H");else if(l.s===0||l.s===t.L)o+=arrow(x+d*-4,y,d,0,42)+text(x-d*30-4,y-9,"H");else o+=arrow(x+d*20,y-13,d,0,40)+line(x,y,x,y-13)+text(x-d*4-4,y-19,"H");}
+   else if(l.fx&&l.fy&&t.ang===90){o+=arrow(x+52,y,1,0,50)+text(x+58,y+5,"H")+arrow(x,y-5,0,1,38)+text(x+7,y-26,"G");}
+   else{const len=46,tx=x-dx*5,ty=y-dy*5;o+=arrow(tx,ty,dx,dy,len)+text(tx-dx*len+(dx?-4:6),ty-dy*len+(dy>.5?(t.ang===90?15:10):-4),t.ang===90&&l.fy?"G":!l.fy?"H":"F");}}
+  else if(t.ang===90&&l.qy){const[x]=g.pos(0),top=g.pos(l.b)[1];for(let i=0;i<6;i++)o+=arrow(x+22,top+(i+1)*(g.pos(l.a)[1]-top)/6-5,0,1,17,1.2);o+=text(x+32,(top+g.pos(l.a)[1])/2,"g");}
+  else{const horiz=l.qx!==0,n=horiz&&t.ang&&t.ang<90?5:Math.max(3,Math.round((l.b-l.a)/t.L*18)),off=30,dx=horiz?1:0,dy=horiz?0:1,pts=[];
+   for(let i=0;i<=n;i++){const[x,y]=g.pos(l.a+(l.b-l.a)*i/n);pts.push([x-dx*(off+4),y-dy*(off+4)]);o+=arrow(x-dx*4,y-dy*4,dx,dy,off,1);}
+   o+=line(...pts[0],...pts[n]);const m=pts[n>>1];o+=horiz?text(m[0]-18,m[1]+5,"w"):text(m[0]-3,m[1]-6,"q");}
+ }
+ o+=line(ax,ay,bx,by,'stroke-width="5" stroke-linecap="round"');
+ o+=line(ax-g.nx*8,ay-g.ny*8,bx-g.nx*8,by-g.ny*8,'stroke-width="1" stroke-dasharray="5 4"');
+ for(const s of t.sups){const[x,y]=g.pos(s.s);
+  if(s.t==="fix"){const vert=t.ang===90;if(vert){o+=line(x-22,y,x+22,y,'stroke-width="2"');for(let u=-20;u<=18;u+=7)o+=line(x+u,y+9,x+u+8,y);}
+   else{const d=s.s===0?-1:1;o+=line(x,y-24,x,y+24,'stroke-width="2"');for(let u=-22;u<=18;u+=7)o+=line(x,y+u+6,x+d*9,y+u-2);}}
+  else{o+=`<path d="M${x} ${y+3}l-11 18h22Z" fill="#fff" stroke="#111" stroke-width="1.6"/>`;if(s.t==="rol")o+=line(x-13,y+26,x+13,y+26,'stroke-width="1.6"');else{o+=line(x-15,y+21,x+15,y+21);for(let u=-13;u<=9;u+=6)o+=line(x+u,y+27,x+u+6,y+21);}}}
+ if(t.hinge!==undefined){const[x,y]=g.pos(t.hinge);o+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#111" stroke-width="2"/>`+text(x-20,y+24,"Gelenk");}
+ $("ssvg").setAttribute("viewBox",t.ang===90?"0 0 640 220":t.ang?"0 0 640 215":"0 48 640 112");$("ssvg").innerHTML=o;
+ alignSystem(t);
+}
+function diagram(t,key,c,values){
+ // Verlauf senkrecht zur Stabachse, im selben Maßstab und unter demselben x wie das System
+ const vert=t.ang===90,h=vert?190:152,a=t.ang*Math.PI/180,len=vert?150:t.ang?Math.min(500,150/Math.sin(a)):X1-X0;
+ let pos,nx,ny,H_=h;
+ if(vert){pos=s=>[W/2,172-150*s/t.L];nx=-1;ny=0;}
+ else if(t.ang){H_=210;const ux=Math.cos(a),uy=-Math.sin(a),ox=W/2-len*ux/2;pos=s=>[ox+ux*len*s/t.L,180+uy*len*s/t.L];nx=uy;ny=-ux;}
+ else{pos=s=>[X0+len*s/t.L,90];nx=0;ny=-1;}
+ const fs=vert?26:t.ang?27:21,k=(vert?90:t.ang?30:46)/(amp(c)||1),dir=key==="M"?-1:1,
+  xy=([s,v])=>{const[x,y]=pos(s);return[x+nx*v*k*dir,y+ny*v*k*dir];};
+ const col={N:"#6b6b6b",Q:"#1f5fbf",M:"#c0392b"}[key];
+ let o="",[ax,ay]=pos(0),[bx,by]=pos(t.L);
+ const pts=[[ax,ay],...c.map(xy),[bx,by]].map(p=>p.map(v=>v.toFixed(1)).join()).join(" ");
+ o+=`<polygon points="${pts}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+ o+=line(ax,ay,bx,by,'stroke-width="2.5"');
+ // Vorzeichen je Bereich
+ let run=[];const flush=()=>{if(run.length>2){const m=run.reduce((p,q)=>Math.abs(q[1])>Math.abs(p[1])?q:p);if(Math.abs(m[1])>.12*amp(c)){const mid=run[run.length>>1],s=Math.abs(mid[1])>.35*Math.abs(m[1])?mid:m,[x,y]=xy([s[0],s[1]*.5]);o+=text(x,y+5,m[1]>0?"+":"−",`text-anchor="middle" style="font-size:${fs}px"`);}}run=[];};
+ const fine=[];for(let i=0;i<=200;i++){const s=t.L*(i+.5)/201;fine.push([s,val(c,s)]);}
+ for(const p of fine){if(run.length&&Math.sign(p[1])!==Math.sign(run[0][1]))flush();run.push(p);}flush();
+ if(!amp(c))o+=text(vert?W/2+30:W/2,vert?90:pos(t.L/2)[1]-10,"null",`text-anchor="middle" style="font-size:${fs}px"`);
+ if(values&&amp(c)){const unit=key==="M"?"kNm":"kN",done=[];
+  const show=p=>{if(Math.abs(p[1])<.05*amp(c))return;const[x,y]=xy(p);if(done.some(d=>Math.hypot(d[0]-x,d[1]-y)<46))return;done.push([x,y]);o+=text(Math.max(34,Math.min(W-34,x)),Math.max(14,Math.min(H_-5,y+(y<pos(p[0])[1]?-4:14))),(Math.round(p[1]*10)/10).toString().replace(".",",").replace("-","−")+" "+unit,`text-anchor="middle" style="font-size:${Math.max(12,fs-3)}px"`);};
+  show(c.reduce((p,q)=>q[1]>p[1]?q:p));show(c.reduce((p,q)=>q[1]<p[1]?q:p));for(const b of t.br){show([b+(b?-1e-6:1e-6),val(c,b+(b?-1e-4:1e-4))]);}}
+ return`<svg viewBox="0 0 ${W} ${H_}" preserveAspectRatio="xMidYMid meet">${o}</svg>`;
+}
+// ---------- Walzen ----------
+const KEYS=[["N","Normalkraft N"],["Q","Querkraft Q"],["M","Biegemoment M"]];
+let T,drums={},order=[];
+for(const[key,label]of KEYS){
+ const r=document.createElement("div");r.className="drumrow";r.id="row"+key;
+ r.innerHTML=`<div class="view"><span class="tag">${label}</span><span class="dots"></span><div class="drum"></div></div><div class="keys"><button aria-label="${label} nach oben drehen">▲</button><button aria-label="${label} nach unten drehen">▼</button></div>`;
+ $("drums").appendChild(r);const view=r.children[0],d=drums[key]={row:r,view,el:view.querySelector(".drum"),step:0,opts:[]};
+ const[up,down]=r.querySelectorAll(".keys button");up.onclick=()=>turn(key,1);down.onclick=()=>turn(key,-1);
+ let x0=null,y0=0;view.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;view.setPointerCapture(e.pointerId);};
+ view.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;const m=Math.abs(dy)>Math.abs(dx)?dy:dx,b=view.getBoundingClientRect();turn(key,m<-20?1:m>20?-1:e.clientY<b.top+b.height/2?1:-1);};
+}
+const sel=d=>((d.step%4)+4)%4;
+function place(d){const h=d.view.clientHeight;d.el.style.transform=`translateZ(${-h/2}px) rotateX(${d.step*90}deg)`;d.view.querySelector(".dots").textContent=(sel(d)+1)+" von 4";
+ [...d.el.children].forEach((f,i)=>f.style.transform=`rotateX(${-i*90}deg) translateZ(${h/2}px)`);}
+// der ganze Automat passt immer auf den Bildschirm
+function fit(){const m=document.querySelector("main"),c=m.querySelector(".cab");m.style.zoom=1;m.style.zoom=Math.max(.5,Math.min(1,(innerHeight-14)/c.offsetHeight));}
+function size(){for(const k in drums){const d=drums[k];d.view.style.height=d.el.style.height="96px";d.el.style.transition="none";place(d);d.el.offsetWidth;d.el.style.transition="";}if(T&&$("ssvg").childNodes.length)alignSystem(T);fit();}
+function turn(key,n){const d=drums[key];if(solved)return;for(const e of Object.values(drums))e.row.classList.remove("no");tone(520,.03,"square",.03);d.row.classList.remove("ok","no");$("msg").textContent="";d.step+=n;place(d);}
+function fill(d,key,values){d.el.innerHTML=d.opts.map(o=>`<div class="face">${diagram(T,key,o.c,values&&o.ok)}</div>`).join("");}
+// ---------- Ton und Licht ----------
+let ac=null,muted=false;
+function tone(f,dur,type="sine",vol=.15,at=0){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+const fanfare=big=>{[523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",.2,i*.09));if(big)[1319,1568,2093,1568,2093].forEach((f,i)=>tone(f,.18,"sine",.12,.42+i*.08));};
+const buzz=()=>{tone(150,.18,"sawtooth",.1);tone(110,.3,"sawtooth",.1,.16);};
+// Mechanik aus gefiltertem Rauschen: Klacken, Rasten, Anschlag
+let nbuf;
+function click(at=0,freq=2500,dur=.02,vol=.3,q=3,type="bandpass"){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+ const t=ac.currentTime+at,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nbuf;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f).connect(g).connect(ac.destination);n.start(t,Math.random()*.2);n.stop(t+dur+.02);}catch(e){}}
+const clack=(at=0)=>{click(at,1800,.045,.7,2);click(at,320,.09,.8,1,"lowpass");click(at+.012,4200,.02,.3,6);};
+function leverSound(){
+ for(let i=0;i<9;i++){const at=.26*Math.pow(i/9,.8);click(at,2100+i*120,.018,.45,5);click(at,700,.02,.25,2);}   // Sperrklinke
+ click(.28,180,.16,1.2,1,"lowpass");clack(.285);tone(2350,.18,"sine",.025,.29);                                   // Anschlag
+ for(let i=0;i<5;i++)click(.38+i*.035,3000-i*200,.014,.22,6);clack(.57);}                                         // Feder zurück
+const rattle=()=>{let at=0;for(let i=0;i<30;i++){click(at,2600,.014,.3,4);click(at,900,.018,.18,2);at+=.028+i*i*.0001;}};
+function confetti(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const P=[...Array(n)].map(()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,c:["#ffc400","#e53935","#1e88e5","#43a047","#111"][Math.random()*5|0],r:Math.random()*6}));
+ let f=0;const step=()=>{x.clearRect(0,0,c.width,c.height);if(++f>100)return;for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.98;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-5,-3,10,6);x.restore();}requestAnimationFrame(step);};step();}
+function pop(txt){const p=$("pop");p.textContent=txt;p.classList.remove("go");p.offsetWidth;p.classList.add("go");}
+// ---------- Spiel ----------
+const ROUNDS=20;
+const levelOf=n=>n<=PLAN[0]?0:n<=PLAN[0]+PLAN[1]?1:2;let round=0,points=0,streak=0,tries=0,jokers=2,nextJoker=2000,helped=false,solved=false,t0=0,perfect=0;
+const store={get(){try{return+localStorage.getItem("slot-best2")||0;}catch(e){return 0;}},set(v){try{localStorage.setItem("slot-best2",v);}catch(e){}}};
+// 100 Punkte sind fest (bei richtiger Lösung), dazu bis zu 40 Zeitbonus, der in zwei Minuten abfließt
+const timeLeft=()=>Math.max(0,Math.min(1,1-(Date.now()-t0)/120000));
+function worth(k=timeLeft()){const f=100+40*k,mult=tries===0&&!helped?Math.min(3,streak+1):1,att=[1,.6,.3][tries]??.15;return Math.round(f*att*mult*(helped?.5:1)*(levelOf(round)+1));}
+function potShow(){if(solved||!round)return;const k=timeLeft(),w=worth(k);$("flow").style.width=(k*100)+"%";const base=worth(0);$("potval").textContent=base+" Punkte";$("bonusval").textContent="+"+(w-base);$("pot").classList.toggle("boost",tries===0&&!helped&&streak>0);}
+setInterval(potShow,100);
+function hud(){$("round").textContent=round;$("level").textContent=levelOf(round)+1;$("pts").textContent=points;const m=Math.min(3,streak+1);$("streak").textContent=streak?`Serie ×${m}`:"";requestAnimationFrame(fit);const b=store.get();$("best").textContent=b&&!streak?"Rekord "+b:"";
+ $("joker").innerHTML=`Joker (${jokers})<small>+1 bei ${nextJoker}</small>`;$("joker").disabled=solved||!jokers;$("check").disabled=solved;$("solve").disabled=solved;$("lever").classList.toggle("ready",solved);$("back").disabled=round<2;$("next").textContent=!solved?"Überspringen":round<ROUNDS?"Nächstes System drehen":"Ergebnis zeigen";}
+const rows=()=>KEYS.map(([k])=>drums[k]);
+function rollSystem(t,dir=1){const box=$("sys"),v=$("ssvg");box.querySelectorAll(".ghost").forEach(e=>e.remove());
+ const h=box.clientHeight,old=v.cloneNode(true),others=shuffle(LEVELS.flat().slice()).slice(0,2).map(d=>{drawSystem(solve(d));return v.cloneNode(true);});drawSystem(t);
+ const ghosts=[...others,old];ghosts.forEach((g,i)=>{g.removeAttribute("id");g.setAttribute("class","ghost");g.style.top=dir*(i+1)*h+"px";box.appendChild(g);});
+ const o={duration:850,easing:"cubic-bezier(.25,.75,.3,1.04)"};for(const e of [v,...ghosts])e.animate([{transform:`translateY(${-3*dir*h}px)`},{transform:"translateY(0)"}],o);
+ const n=$("name");n.style.opacity=0;setTimeout(()=>{ghosts.forEach(g=>g.remove());n.style.opacity=1;clack();},870);}
+// Verlauf der Runde: zurückblättern, ohne dass es doppelt Punkte gibt
+let hist=[];
+function save(){hist[round-1]={T,opts:Object.fromEntries(KEYS.map(([k])=>[k,drums[k].opts])),step:Object.fromEntries(KEYS.map(([k])=>[k,drums[k].step])),cls:Object.fromEntries(KEYS.map(([k])=>[k,drums[k].row.className.replace(" win","")])),tries,wrong,helped,solved,used:Math.max(0,Date.now()-t0),msg:$("msg").textContent,pot:[$("potval").textContent,$("bonusval").textContent,$("flow").style.width]};}
+function show(n){const h=hist[n-1],dir=n<round?-1:1;round=n;T=h.T;tries=h.tries;wrong=h.wrong;helped=h.helped;solved=h.solved;$("name").textContent=T.name;rollSystem(T,dir);rattle();t0=Date.now()-h.used;
+ for(const[k]of KEYS){const d=drums[k];d.opts=h.opts[k];d.step=h.step[k];fill(d,k,false);d.row.className=h.cls[k];
+  const i=KEYS.findIndex(x=>x[0]===k);d.el.style.transition="none";d.step-=dir*4*(1+i);place(d);d.el.offsetWidth;d.el.style.transition="";d.el.style.transitionDuration=(.6+i*.25)+"s";d.step=h.step[k];place(d);setTimeout(()=>{d.el.style.transitionDuration="";clack();},600+i*250);}
+ $("msg").textContent=solved?(h.msg||"Schon gelöst."):"Noch offen. Sie können jetzt lösen.";size();hud();cracks(wrong);
+ if(solved){$("potval").textContent=h.pot[0];$("bonusval").textContent=h.pot[1];$("flow").style.width=h.pot[2];}else potShow();}
+let wrong=0;
+function cracks(n,neu){let g=$("cracks");if(!g){g=document.createElementNS("http://www.w3.org/2000/svg","svg");g.id="cracks";g.setAttribute("aria-hidden","true");$("drums").appendChild(g);}
+ const w=g.clientWidth,h=g.clientHeight,lv=Math.max(0,Math.min(3,n-2));let seed=7,o="";const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ [[.9,.1],[.08,.86],[.8,.58]].slice(0,lv).forEach(([fx,fy],i)=>{const x=fx*w,y=fy*h,first=[],rays=9+i;
+  for(let a=0;a<rays;a++){let px=x,py=y,ang=a/rays*6.283+rnd()*.5,d="M"+x+" "+y;const steps=2+(rnd()*3|0);for(let k=0;k<steps;k++){ang+=(rnd()-.5)*.7;const l=9+rnd()*(i===2?34:24);px+=Math.cos(ang)*l;py+=Math.sin(ang)*l;d+=`L${px.toFixed(1)} ${py.toFixed(1)}`;if(!k)first.push([px,py]);}o+=`<path d="${d}"/>`;}
+  first.forEach((p,k)=>{const q=first[(k+1)%first.length];if(rnd()<.7)o+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}"/>`;});
+  o+=`<circle cx="${x}" cy="${y}" r="2.5"/>`;});
+ g.innerHTML=`<g class="sh">${o}</g><g class="hl">${o}</g>`;
+ if(neu&&lv){click(0,6500,.09,.9,1,"highpass");click(.03,4200,.05,.6,8);for(let k=0;k<6;k++)click(.06+k*.028,5200+k*500,.02,.25,12);}}
+function next(spin){
+ round++;const lv=levelOf(round);
+ if(!order.length){let base=0;order=LEVELS.flatMap((L,k)=>{const pick=shuffle(L.map((_,i)=>base+i)).slice(0,PLAN[k]);base+=L.length;return pick;});}
+ T=solve(SYS[order.shift()]);if(round>1&&lv>levelOf(round-1)){pop("LEVEL "+(lv+1));confetti(120);setTimeout(()=>fanfare(true),200);}tries=0;wrong=0;cracks(0);helped=false;solved=false;$("name").textContent=T.name;$("msg").textContent="Stellen Sie die Kombination ein.";
+ if(spin&&round>1)rollSystem(T);else drawSystem(T);t0=Date.now()+(spin?1600:0);
+ for(const[key]of KEYS){const d=drums[key];d.row.classList.remove("ok","no","win");d.opts=options(T,key);d.step=Math.random()*4|0;fill(d,key,false);}
+ if(rows().every(d=>d.opts[sel(d)].ok))drums.M.step++;
+ size();hud();potShow();
+ if(spin){rattle();KEYS.forEach(([key],i)=>{const d=drums[key];d.el.style.transition="none";d.step-=4*(2+i);place(d);d.el.offsetWidth;d.el.style.transition="";d.el.style.transitionDuration=(.9+i*.35)+"s";d.step+=4*(2+i);place(d);setTimeout(()=>{d.el.style.transitionDuration="";clack();},900+i*350);});}
+}
+function reveal(){for(const[key]of KEYS){const d=drums[key];fill(d,key,false);let k=d.opts.findIndex(o=>o.ok)-sel(d);if(k>2)k-=4;if(k<-2)k+=4;d.step+=k;d.row.classList.remove("no");d.row.classList.add("ok");place(d);}}
+$("check").onclick=()=>{if(solved)return;tries++;let n=0;for(const d of rows())n+=d.opts[sel(d)].ok;
+ if(n<3){streak=0;wrong++;buzz();cracks(wrong,true);for(const d of rows()){d.row.classList.remove("ok");d.row.classList.add("no");}const m=$("drums");m.classList.remove("shake");m.offsetWidth;m.classList.add("shake");$("msg").textContent="Noch nicht richtig. Das Schloss bleibt zu.";hud();return;}
+ for(const d of rows()){d.row.classList.remove("no");d.row.classList.add("ok");}
+ const first=tries===1&&!helped;tries--;const bonus=Math.round(40*timeLeft()),att=[1,.6,.3][tries]??.15,serie=first?Math.min(3,streak+1):1,p=worth();tries++;
+ const calc=`(100${bonus?" + "+bonus+" Zeit":""})`+(att<1?` × ${att*100} %`:"")+(serie>1?` × ${serie} Serie`:"")+(helped?" × ½ Joker":"")+(levelOf(round)?` × ${levelOf(round)+1} Level`:"")+` = ${p}`;solved=true;points+=p;let neu=false;while(points>=nextJoker){nextJoker+=2000;if(jokers<3){jokers++;neu=true;}}
+ if(first){streak++;perfect++;}else streak=0;
+ reveal();for(const d of rows())d.row.classList.add("win");$("potval").textContent="+"+p;$("bonusval").textContent="";
+ fanfare(first);if(neu)setTimeout(()=>{[660,880,1100,1320].forEach((f,i)=>tone(f,.16,"triangle",.14,i*.07));$("joker").classList.remove("new");$("joker").offsetWidth;$("joker").classList.add("new");$("msg").textContent+=" Neuer Joker freigeschaltet!";},650);confetti(first?170:70);pop((first?"JACKPOT ":"Richtig! ")+"+"+p);
+ $("msg").textContent="Richtig! "+calc;hud();};
+$("joker").onclick=()=>{if(solved||!jokers)return;const d=rows().find(d=>!d.opts[sel(d)].ok);if(!d)return;jokers--;helped=true;streak=0;d.step+=((d.opts.findIndex(o=>o.ok)-sel(d))+4)%4;place(d);d.row.classList.remove("no");d.row.classList.add("ok");tone(880,.2,"sine",.15);tone(1175,.3,"sine",.15,.12);hud();};
+$("solve").onclick=()=>{if(solved)return;solved=true;streak=0;reveal();$("potval").textContent="0 Punkte";$("bonusval").textContent="";$("flow").style.width="0";$("msg").textContent="Das ist die Lösung, ohne Punkte. Weiter mit dem Hebel.";hud();};
+const board={get(){try{return JSON.parse(localStorage.getItem("slot-top5"))||[];}catch(e){return [];}},add(e){const l=[...board.get(),e].sort((a,b)=>b.p-a.p).slice(0,5);try{localStorage.setItem("slot-top5",JSON.stringify(l));}catch(x){}}};
+let opened=0;
+$("help").onclick=()=>{opened=Date.now();const l=board.get();$("top").innerHTML=l.length?l.map(e=>`<li><b>${e.p}</b> Punkte<span>${e.n} im ersten Versuch · ${e.d}</span></li>`).join(""):"<li class=leer>Noch kein Spiel beendet.</li>";$("info").hidden=false;};
+$("close").onclick=()=>{$("info").hidden=true;if(!solved&&opened)t0+=Date.now()-opened;};
+function finish(){const rec=points>store.get();if(rec)store.set(points);if(points)board.add({p:points,n:perfect,d:new Date().toLocaleDateString("de-DE")});const stars=1+(points>=2000)+(points>=5000)+(points>=9000);
+ $("stars").textContent="★".repeat(stars)+"☆".repeat(4-stars);$("rank").textContent=["Lehrling am Bau","Polierin und Polier","Tragwerksplanung","Meisterklasse Statik"][stars-1];
+ $("sum").textContent=`${points} Punkte, ${perfect} von ${ROUNDS} im ersten Versuch.${rec?" Neuer Rekord!":""}`;$("end").hidden=false;fanfare(true);confetti(220);hud();}
+$("next").onclick=()=>{if(!solved)streak=0;save();if(round<hist.length)show(round+1);else if(round>=ROUNDS)finish();else next(true);};
+$("back").onclick=()=>{if(round<2||$("back").disabled)return;save();clack();show(round-1);$("back").disabled=true;setTimeout(()=>$("back").disabled=round<2,1200);};
+$("lever").onclick=()=>{const l=$("lever");if(l.classList.contains("pull")||Date.now()<t0)return;l.classList.add("pull");setTimeout(()=>l.classList.remove("pull"),550);leverSound();
+ setTimeout(()=>$("next").click(),320);};
+$("again").onclick=()=>{$("end").hidden=true;round=points=streak=perfect=0;order=[];hist=[];jokers=2;nextJoker=2000;next(true);};
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";};
+addEventListener("resize",size);
+next(false);
+</script></body></html>
